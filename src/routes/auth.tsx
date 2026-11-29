@@ -83,7 +83,7 @@ function AuthPage() {
       setReferralStatus("idle");
       return;
     }
-    if (!/^[a-z0-9-]{4,32}$/.test(normalized)) {
+    if (!/^[a-z0-9-]{1,32}$/.test(normalized)) {
       setReferralStatus("invalid");
       return;
     }
