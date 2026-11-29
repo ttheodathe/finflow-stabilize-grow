@@ -63,10 +63,10 @@ export function clearPendingReferralCode(): void {
 export function captureReferralFromUrl(): void {
   if (typeof window === "undefined") return;
   const params = new URLSearchParams(window.location.search);
-  const code = params.get("ref");
-  if (!code) return;
+  const code = (params.get("ref") ?? "").trim().toLowerCase();
+  if (!/^[a-z0-9-]{4,32}$/.test(code)) return;
 
-  localStorage.setItem(PENDING_REFERRAL_KEY, code);
+  setPendingReferralCode(code);
   const visitorId = getOrCreateVisitorId();
 
   fetch("/api/public/partners/track-click", {
