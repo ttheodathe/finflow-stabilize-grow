@@ -14,11 +14,19 @@ import {
  * Call this once, right after a company is created (see companies.tsx).
  */
 export async function attributePendingReferralToCompany(companyId: string): Promise<void> {
-  const code = getPendingReferralCode();
-  if (!code) return;
-
   const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user) return;
+  const user = userData.user;
+  if (!user) return;
+
+  // Local storage preserves referral links in the current browser. Auth
+  // metadata is a fallback for email-confirmation flows completed on another
+  // device; it is still treated as untrusted input and revalidated below.
+  const metadataCode =
+    typeof user.user_metadata?.referral_code === "string"
+      ? user.user_metadata.referral_code
+      : null;
+  const code = getPendingReferralCode() ?? metadataCode;
+  if (!code) return;
 
   try {
     const { data: partner } = await supabase
