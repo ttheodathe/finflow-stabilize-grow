@@ -191,7 +191,11 @@ function AuthPage() {
           password,
           options: {
             emailRedirectTo: `${window.location.origin}/onboarding`,
-            data: { full_name: fullName, plan: plan ?? "free" },
+            data: {
+              full_name: fullName,
+              plan: plan ?? "free",
+              referral_code: normalizedCode || null,
+            },
           },
         });
         if (error) throw error;
