@@ -65,7 +65,9 @@ function AuthPage() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [referralCode, setReferralCode] = useState("");
-  const [referralStatus, setReferralStatus] = useState<"idle" | "checking" | "valid" | "invalid">("idle");
+  const [referralStatus, setReferralStatus] = useState<
+    "idle" | "checking" | "valid" | "invalid"
+  >("idle");
 
   useEffect(() => setMode(initialMode), [initialMode]);
 
@@ -142,7 +144,9 @@ function AuthPage() {
           const valid = await validateReferralCode(normalizedCode);
           if (!valid) {
             setReferralStatus("invalid");
-            throw new Error("That referral code is invalid or inactive. Check it or remove it to continue.");
+            throw new Error(
+              "That referral code is invalid or inactive. Check it or remove it to continue.",
+            );
           }
           setPendingReferralCode(normalizedCode);
         } else {
@@ -307,7 +311,11 @@ function AuthPage() {
                   className="h-11"
                   aria-describedby="referral-code-help"
                 />
-                <p id="referral-code-help" className="mt-1 text-xs text-muted-foreground" aria-live="polite">
+                <p
+                  id="referral-code-help"
+                  className="mt-1 text-xs text-muted-foreground"
+                  aria-live="polite"
+                >
                   {referralStatus === "checking"
                     ? "Checking referral code…"
                     : referralStatus === "valid"
