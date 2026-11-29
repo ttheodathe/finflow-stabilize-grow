@@ -22,9 +22,7 @@ export async function attributePendingReferralToCompany(companyId: string): Prom
   // metadata is a fallback for email-confirmation flows completed on another
   // device; it is still treated as untrusted input and revalidated below.
   const metadataCode =
-    typeof user.user_metadata?.referral_code === "string"
-      ? user.user_metadata.referral_code
-      : null;
+    typeof user.user_metadata?.referral_code === "string" ? user.user_metadata.referral_code : null;
   const code = getPendingReferralCode() ?? metadataCode;
   if (!code) return;
 
