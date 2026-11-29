@@ -9,6 +9,11 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { resolveNextRoute } from "@/lib/auth-flow";
 import { trackEvent } from "@/lib/analytics";
+import {
+  getPendingReferralCode,
+  setPendingReferralCode,
+  validateReferralCode,
+} from "@/lib/referral";
 
 function getSafeNextPath(value?: string): string | null {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
@@ -59,8 +64,44 @@ function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [referralCode, setReferralCode] = useState("");
+  const [referralStatus, setReferralStatus] = useState<"idle" | "checking" | "valid" | "invalid">("idle");
 
   useEffect(() => setMode(initialMode), [initialMode]);
+
+  useEffect(() => {
+    const pendingCode = getPendingReferralCode();
+    if (pendingCode) setReferralCode(pendingCode.toUpperCase());
+  }, []);
+
+  useEffect(() => {
+    if (mode !== "signup") return;
+    const normalized = referralCode.trim().toLowerCase();
+    if (!normalized) {
+      setReferralStatus("idle");
+      return;
+    }
+    if (!/^[a-z0-9-]{4,32}$/.test(normalized)) {
+      setReferralStatus("invalid");
+      return;
+    }
+
+    let active = true;
+    setReferralStatus("checking");
+    const timeout = window.setTimeout(async () => {
+      try {
+        const valid = await validateReferralCode(normalized);
+        if (active) setReferralStatus(valid ? "valid" : "invalid");
+      } catch {
+        if (active) setReferralStatus("idle");
+      }
+    }, 350);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
+  }, [mode, referralCode]);
 
   useEffect(() => {
     let cancelled = false;
@@ -95,6 +136,19 @@ function AuthPage() {
     trackEvent("auth_started", { method: "google", mode });
     setGoogleLoading(true);
     try {
+      if (mode === "signup") {
+        const normalizedCode = referralCode.trim().toLowerCase();
+        if (normalizedCode) {
+          const valid = await validateReferralCode(normalizedCode);
+          if (!valid) {
+            setReferralStatus("invalid");
+            throw new Error("That referral code is invalid or inactive. Check it or remove it to continue.");
+          }
+          setPendingReferralCode(normalizedCode);
+        } else {
+          setPendingReferralCode(null);
+        }
+      }
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
@@ -120,6 +174,18 @@ function AuthPage() {
     setLoading(true);
     try {
       if (mode === "signup") {
+        const normalizedCode = referralCode.trim().toLowerCase();
+        if (normalizedCode) {
+          const valid = await validateReferralCode(normalizedCode);
+          if (!valid) {
+            setReferralStatus("invalid");
+            throw new Error("That referral code is invalid or inactive. Check it or remove it to continue.");
+          }
+          setPendingReferralCode(normalizedCode);
+        } else {
+          setPendingReferralCode(null);
+        }
+
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -222,6 +288,32 @@ function AuthPage() {
             </div>
           </div>
           <form onSubmit={handleSubmit} className="space-y-4">
+            {mode === "signup" && (
+              <div>
+                <Label htmlFor="referralCode">Referral code (optional)</Label>
+                <Input
+                  id="referralCode"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  maxLength={32}
+                  placeholder="Enter a partner code"
+                  value={referralCode}
+                  onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                  className="h-11"
+                  aria-describedby="referral-code-help"
+                />
+                <p id="referral-code-help" className="mt-1 text-xs text-muted-foreground" aria-live="polite">
+                  {referralStatus === "checking"
+                    ? "Checking referral code…"
+                    : referralStatus === "valid"
+                      ? "Referral code accepted."
+                      : referralStatus === "invalid"
+                        ? "Code not recognized or inactive. Check it or leave the field empty."
+                        : "Optional. You can create an account without a referral code."}
+                </p>
+              </div>
+            )}
             {mode === "signup" && (
               <div>
                 <Label htmlFor="name">Full name</Label>
