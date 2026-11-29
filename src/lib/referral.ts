@@ -39,7 +39,7 @@ export function setPendingReferralCode(code: string | null): void {
 
 export async function validateReferralCode(code: string): Promise<boolean> {
   const normalized = code.trim().toLowerCase();
-  if (!/^[a-z0-9-]{4,32}$/.test(normalized)) return false;
+  if (!/^[a-z0-9-]{1,32}$/.test(normalized)) return false;
 
   const response = await fetch(
     `/api/public/partners/track-click?code=${encodeURIComponent(normalized)}`,
@@ -63,8 +63,14 @@ export function clearPendingReferralCode(): void {
 export function captureReferralFromUrl(): void {
   if (typeof window === "undefined") return;
   const params = new URLSearchParams(window.location.search);
-  const code = (params.get("ref") ?? "").trim().toLowerCase();
-  if (!/^[a-z0-9-]{4,32}$/.test(code)) return;
+  const rawCode = params.get("ref");
+  if (rawCode === null) return;
+
+  const code = rawCode.trim().toLowerCase();
+  if (!/^[a-z0-9-]{1,32}$/.test(code)) {
+    setPendingReferralCode(null);
+    return;
+  }
 
   setPendingReferralCode(code);
   const visitorId = getOrCreateVisitorId();
