@@ -3,6 +3,36 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/api/public/partners/track-click")({
   server: {
     handlers: {
+      GET: async ({ request }) => {
+        const url = new URL(request.url);
+        const code = (url.searchParams.get("code") ?? "").trim().toLowerCase();
+        if (!/^[a-z0-9-]{1,32}$/.test(code)) {
+          return Response.json(
+            { valid: false },
+            { status: 200, headers: { "Cache-Control": "no-store" } },
+          );
+        }
+
+        const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
+        // The endpoint reveals only whether a code is currently usable.
+        // Partner identity and commission details remain private.
+        const { data: partner, error } = await admin
+          .from("partners")
+          .select("id")
+          .eq("referral_code", code)
+          .eq("status", "active")
+          .maybeSingle();
+
+        if (error) {
+          console.error("[partner-referral] code validation failed:", error);
+          return Response.json({ valid: false }, { status: 503 });
+        }
+
+        return Response.json(
+          { valid: Boolean(partner) },
+          { status: 200, headers: { "Cache-Control": "no-store" } },
+        );
+      },
       POST: async ({ request }) => {
         let body: {
           code?: string;

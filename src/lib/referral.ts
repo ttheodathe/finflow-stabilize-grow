@@ -28,6 +28,28 @@ export function getPendingReferralCode(): string | null {
   return localStorage.getItem(PENDING_REFERRAL_KEY);
 }
 
+export function setPendingReferralCode(code: string | null): void {
+  if (typeof window === "undefined") return;
+  if (!code) {
+    localStorage.removeItem(PENDING_REFERRAL_KEY);
+    return;
+  }
+  localStorage.setItem(PENDING_REFERRAL_KEY, code.trim().toLowerCase());
+}
+
+export async function validateReferralCode(code: string): Promise<boolean> {
+  const normalized = code.trim().toLowerCase();
+  if (!/^[a-z0-9-]{1,32}$/.test(normalized)) return false;
+
+  const response = await fetch(
+    `/api/public/partners/track-click?code=${encodeURIComponent(normalized)}`,
+    { method: "GET", headers: { Accept: "application/json" }, cache: "no-store" },
+  );
+  if (!response.ok) return false;
+  const result = (await response.json()) as { valid?: boolean };
+  return result.valid === true;
+}
+
 export function clearPendingReferralCode(): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(PENDING_REFERRAL_KEY);
@@ -41,10 +63,16 @@ export function clearPendingReferralCode(): void {
 export function captureReferralFromUrl(): void {
   if (typeof window === "undefined") return;
   const params = new URLSearchParams(window.location.search);
-  const code = params.get("ref");
-  if (!code) return;
+  const rawCode = params.get("ref");
+  if (rawCode === null) return;
 
-  localStorage.setItem(PENDING_REFERRAL_KEY, code);
+  const code = rawCode.trim().toLowerCase();
+  if (!/^[a-z0-9-]{1,32}$/.test(code)) {
+    setPendingReferralCode(null);
+    return;
+  }
+
+  setPendingReferralCode(code);
   const visitorId = getOrCreateVisitorId();
 
   fetch("/api/public/partners/track-click", {
