@@ -183,7 +183,9 @@ function AuthPage() {
           const valid = await validateReferralCode(normalizedCode);
           if (!valid) {
             setReferralStatus("invalid");
-            throw new Error("That referral code is invalid or inactive. Check it or remove it to continue.");
+            throw new Error(
+              "That referral code is invalid or inactive. Check it or remove it to continue.",
+            );
           }
           setPendingReferralCode(normalizedCode);
         } else {
