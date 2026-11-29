@@ -6,7 +6,7 @@ export const Route = createFileRoute("/api/public/partners/track-click")({
       GET: async ({ request }) => {
         const url = new URL(request.url);
         const code = (url.searchParams.get("code") ?? "").trim().toLowerCase();
-        if (!/^[a-z0-9-]{4,32}$/.test(code)) {
+        if (!/^[a-z0-9-]{1,32}$/.test(code)) {
           return Response.json(
             { valid: false },
             { status: 200, headers: { "Cache-Control": "no-store" } },
