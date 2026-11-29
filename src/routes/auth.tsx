@@ -65,9 +65,9 @@ function AuthPage() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [referralCode, setReferralCode] = useState("");
-  const [referralStatus, setReferralStatus] = useState<
-    "idle" | "checking" | "valid" | "invalid"
-  >("idle");
+  const [referralStatus, setReferralStatus] = useState<"idle" | "checking" | "valid" | "invalid">(
+    "idle",
+  );
 
   useEffect(() => setMode(initialMode), [initialMode]);
 
