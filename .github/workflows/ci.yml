@@ -333,12 +333,6 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Show normalized article formatting
-        if: github.event_name == 'pull_request'
-        run: |
-          npx prettier "content/operations/article-production/track-small-business-expenses-rwanda/manual-review-2026-12-01/article.md" > "$RUNNER_TEMP/normalized-article.md"
-          cat "$RUNNER_TEMP/normalized-article.md"
-
       - name: Check formatting of changed files
         if: github.event_name == 'pull_request'
         run: |
