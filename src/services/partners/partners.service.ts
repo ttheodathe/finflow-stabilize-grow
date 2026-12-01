@@ -44,7 +44,7 @@ export async function getPartnerDashboardStats(partnerId: string): Promise<Partn
   const uniqueVisitors = new Set(clicks.map((c) => c.visitor_id)).size;
   const commissions = (commissionsRes.data ?? []) as Pick<
     PartnerCommission,
-    "status" | "commission_amount" | "currency"
+    "status" | "commission_amount" | "currency" | "company_id" | "tier"
   >[];
   const currencies = new Set(commissions.map((commission) => commission.currency.toUpperCase()));
   const totalUpgrades = new Set(
