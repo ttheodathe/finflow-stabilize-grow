@@ -3,7 +3,7 @@
   "status": "DRAFT_PREPARED_FOR_EDITORIAL_REVIEW",
   "generatedAt": "2026-12-01T13:20:00.000Z",
   "wordCount": 1284,
-  "h2Count": 0,
+  "h2Count": 8,
   "brief": {
     "title": "How to Track Small Business Expenses: A Simple Daily Method",
     "targetQuery": "track small business expenses",
@@ -31,7 +31,7 @@
   "quality": {
     "wordCountPass": true,
     "minimumWordCount": 1200,
-    "structurePass": false,
+    "structurePass": true,
     "sourceLinksPresent": true,
     "internalLinksPresent": true,
     "automatedOriginalityScreen": "NOT_RUN",
