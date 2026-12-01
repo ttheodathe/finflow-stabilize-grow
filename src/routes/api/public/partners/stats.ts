@@ -39,23 +39,23 @@ export const Route = createFileRoute("/api/public/partners/stats")({
         const partnerId = keyRow.partner_id;
         const [partnerRes, clicksRes, attributionsRes, commissionsRes] =
           await Promise.all([
-          admin
-            .from("partners")
-            .select("business_name, referral_code, status, commission_rate")
-            .eq("id", partnerId)
-            .maybeSingle(),
-          admin
-            .from("partner_referral_clicks")
-            .select("visitor_id")
-            .eq("partner_id", partnerId),
-          admin
-            .from("partner_referral_attributions")
-            .select("id", { count: "exact", head: true })
-            .eq("last_touch_partner_id", partnerId),
-          admin
-            .from("partner_commissions")
-            .select("status, commission_amount, currency, company_id, tier")
-            .eq("partner_id", partnerId),
+            admin
+              .from("partners")
+              .select("business_name, referral_code, status, commission_rate")
+              .eq("id", partnerId)
+              .maybeSingle(),
+            admin
+              .from("partner_referral_clicks")
+              .select("visitor_id")
+              .eq("partner_id", partnerId),
+            admin
+              .from("partner_referral_attributions")
+              .select("id", { count: "exact", head: true })
+              .eq("last_touch_partner_id", partnerId),
+            admin
+              .from("partner_commissions")
+              .select("status, commission_amount, currency, company_id, tier")
+              .eq("partner_id", partnerId),
           ]);
 
         const commissions = commissionsRes.data ?? [];
