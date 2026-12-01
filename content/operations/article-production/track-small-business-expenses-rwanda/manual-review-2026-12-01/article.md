@@ -52,10 +52,10 @@ Keep personal spending separate from business spending. If a payment has both pe
 Use the same short process each day.
 
 1. **Record it when you pay.** Add the transaction as close to the payment as practical. Do not rely on remembering it later.
-1. **Write the essential details.** Record the date, amount and currency, what the payment was for, and how you paid (cash, mobile money, bank, or card).
-1. **Keep supporting proof.** Save a receipt, supplier invoice, or payment confirmation when available. If you do not receive a document, write a clear note explaining the transaction. Do not create or guess a receipt.
-1. **Check before closing.** Compare the day's entries with the cash and payment activity you can review. Add any genuine business payment you missed while the details are still fresh.
-1. **Review once a week.** Look at totals and repeated costs. The purpose is to understand the spending, not simply to make the list longer.
+2. **Write the essential details.** Record the date, amount and currency, what the payment was for, and how you paid (cash, mobile money, bank, or card).
+3. **Keep supporting proof.** Save a receipt, supplier invoice, or payment confirmation when available. If you do not receive a document, write a clear note explaining the transaction. Do not create or guess a receipt.
+4. **Check before closing.** Compare the day's entries with the cash and payment activity you can review. Add any genuine business payment you missed while the details are still fresh.
+5. **Review once a week.** Look at totals and repeated costs. The purpose is to understand the spending, not simply to make the list longer.
 
 A basic record could look like this:
 
