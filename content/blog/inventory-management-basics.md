@@ -89,6 +89,7 @@ For a spreadsheet-based approach, see [How to Track Product Sales in Excel](/blo
 A reorder level is a signal to review whether more stock should be purchased. It is not automatically the same as the ideal order quantity.
 
 A simple starting point is to consider:
+
 - How quickly the product normally sells
 - How long the supplier usually takes to deliver
 - Whether demand varies by season
@@ -116,6 +117,7 @@ Do not count goods that have not arrived as physically available. Keep expected 
 ## 6. Handle returns, damage, and adjustments carefully
 
 Returns should not simply be added back into saleable stock without review. A returned item may be:
+
 - Suitable for resale
 - Damaged and awaiting inspection
 - Returned to a supplier
@@ -146,6 +148,7 @@ Do not change the system balance just because the count differs. First check for
 ## 8. Track slow-moving and high-risk inventory
 
 Not all products need the same level of attention. Consider reviewing:
+
 - Items that have not sold for a long time
 - Products that frequently run out
 - Goods with short shelf lives
@@ -170,18 +173,21 @@ Before choosing a tool, test it with the way your business really operates. Chec
 ## 10. A simple daily and weekly stock routine
 
 **During the day**
+
 1. Record purchases when stock is received.
 2. Record sales and dispatches close to the transaction.
 3. Record returns, damage, and transfers with a reason.
 4. Keep expected deliveries separate from goods already received.
 
 **At the end of the day**
+
 1. Review unusual or negative stock balances.
 2. Check products with unexpected movements.
 3. Investigate sales or purchases that have not updated the stock record.
 4. Identify items approaching their reorder levels.
 
 **Each week**
+
 1. Review fast-moving and slow-moving products.
 2. Check open purchase orders and delayed deliveries.
 3. Review stock adjustments and returns.
