@@ -239,6 +239,10 @@ Check free-plan limits for:
 - Automation
 - Storage
 
+## How Much Does Small Business Accounting Software Cost?- Storage
+
+For a focused comparison of free plans and their practical limits, see [Free Accounting Software for Small Business: Features and Limits](/blog/free-accounting-software-for-small-business). It covers invoicing, expense tracking, reports, regional eligibility, and what each provider reserves for paid plans.
+
 ## How Much Does Small Business Accounting Software Cost?
 
 Pricing varies by provider, market, plan, and business requirements.
