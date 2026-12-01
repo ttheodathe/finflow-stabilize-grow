@@ -14,6 +14,8 @@ tags:
   - small business finance
 draft: false
 featured: false
+coverImage: "/images/blog/accounts-payable-management.svg"
+coverImageAlt: "A supplier invoice workflow showing bill review, scheduling, and payment checks."
 ---
 
 # Accounts Payable Management for Small Business
