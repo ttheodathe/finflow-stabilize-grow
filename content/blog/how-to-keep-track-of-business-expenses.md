@@ -15,6 +15,8 @@ tags:
   - business finance
 featured: false
 draft: false
+coverImage: "/images/blog/how-to-keep-track-of-business-expenses.svg"
+coverImageAlt: "A business expense receipt with categorized transaction rows and a recorded total."
 ---
 
 # How to Keep Track of Business Expenses: A Simple System for Small Businesses

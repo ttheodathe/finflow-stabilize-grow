@@ -52,11 +52,21 @@ export const Route = createFileRoute("/blog_/$slug")({
         { property: "og:description", content: article.excerpt },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
-        ...(image ? [{ property: "og:image", content: image }] : []),
+        ...(image
+          ? [
+              { property: "og:image", content: image },
+              { property: "og:image:alt", content: article.coverImageAlt ?? article.title },
+            ]
+          : []),
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: article.title },
         { name: "twitter:description", content: article.excerpt },
-        ...(image ? [{ name: "twitter:image", content: image }] : []),
+        ...(image
+          ? [
+              { name: "twitter:image", content: image },
+              { name: "twitter:image:alt", content: article.coverImageAlt ?? article.title },
+            ]
+          : []),
         { property: "article:published_time", content: article.publishedAt },
         { property: "article:modified_time", content: article.updatedAt },
       ],
@@ -213,6 +223,24 @@ function BlogArticlePage() {
           </div>
         </div>
       </header>
+
+      {/* Topic-specific cover image: visible in HTML for readers and image crawlers. */}
+      {article.coverImage && (
+        <div className="mx-auto max-w-6xl px-6 pt-10">
+          <figure className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
+            <img
+              src={article.coverImage}
+              alt={article.coverImageAlt ?? article.title}
+              width={1200}
+              height={675}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+          </figure>
+        </div>
+      )}
 
       {/* Body */}
       <div className="mx-auto max-w-6xl px-6 py-16">

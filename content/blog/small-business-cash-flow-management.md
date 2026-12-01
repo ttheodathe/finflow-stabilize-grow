@@ -15,6 +15,8 @@ tags:
   - cash flow tips
 draft: false
 featured: false
+coverImage: "/images/blog/small-business-cash-flow-management.svg"
+coverImageAlt: "A cash-management dashboard comparing expected receipts, scheduled payments, and available cash."
 ---
 
 # Cash Flow Management for Small Business: 7 Practical Steps

@@ -16,6 +16,8 @@ tags:
   - financial planning
 featured: false
 draft: false
+coverImage: "/images/blog/cash-flow-forecasting-small-business.svg"
+coverImageAlt: "A cash forecast chart showing a projected balance line and weekly money movements."
 ---
 
 # Cash Flow Forecasting for Small Business: A Step-by-Step Guide

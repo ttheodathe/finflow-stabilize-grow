@@ -11,6 +11,8 @@ tags:
   - small business
 featured: false
 draft: false
+coverImage: "/images/blog/what-is-accounting-software.svg"
+coverImageAlt: "A desktop accounting workspace showing organized business records and financial reporting panels."
 ---
 
 Accounting software automates the recording, organizing, and reporting of financial data — tasks many businesses start out doing manually in spreadsheets.

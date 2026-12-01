@@ -12,6 +12,8 @@ tags:
   - accounting software
 featured: false
 draft: false
+coverImage: "/images/blog/how-to-create-professional-invoices.svg"
+coverImageAlt: "A clean professional invoice layout with itemized charges and a confirmed payment mark."
 ---
 
 A well-structured invoice does more than look professional — it removes friction from the payment process, which means you get paid faster.

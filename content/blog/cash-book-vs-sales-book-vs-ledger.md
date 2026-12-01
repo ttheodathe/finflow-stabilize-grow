@@ -14,6 +14,8 @@ tags:
   - small business bookkeeping
 draft: false
 featured: false
+coverImage: "/images/blog/cash-book-vs-sales-book-vs-ledger.svg"
+coverImageAlt: "Three distinct bookkeeping records represented by a cash record, sales register, and ledger."
 ---
 
 # Cash Book vs. Sales Book vs. Ledger: What's the Difference?

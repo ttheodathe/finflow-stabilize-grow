@@ -15,6 +15,8 @@ tags:
   - small business finance
 featured: false
 draft: false
+coverImage: "/images/blog/small-business-bookkeeping.svg"
+coverImageAlt: "An open bookkeeping journal with organized transaction rows and a connected review symbol."
 ---
 
 Small business bookkeeping is the process of recording, organizing, categorizing, and reviewing a company's financial transactions. Done consistently, it gives business owners a clearer picture of revenue, expenses, cash flow, unpaid invoices, and overall financial performance.

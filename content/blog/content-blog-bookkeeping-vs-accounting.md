@@ -14,6 +14,8 @@ tags:
   - financial management
 featured: false
 draft: false
+coverImage: "/images/blog/bookkeeping-vs-accounting.svg"
+coverImageAlt: "A visual comparison of transaction recording and financial analysis in bookkeeping and accounting."
 ---
 
 # Bookkeeping vs Accounting: What's the Difference?

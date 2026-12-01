@@ -14,6 +14,8 @@ tags:
   - cash flow
 featured: true
 draft: false
+coverImage: "/images/blog/complete-guide-to-small-business-accounting.svg"
+coverImageAlt: "An overview of small-business accounting linking transactions, statements, and cash-flow reporting."
 ---
 
 Accounting is the process of recording, organizing, checking, and understanding the financial activity of a business. It is not only a year-end task or something to think about when a tax deadline approaches. A consistent accounting system helps an owner understand what the business earns, what it spends, what customers still owe, and whether enough cash is available for upcoming obligations.

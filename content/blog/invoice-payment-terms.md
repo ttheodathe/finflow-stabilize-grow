@@ -15,6 +15,8 @@ tags:
   - small business invoicing
 featured: false
 draft: false
+coverImage: "/images/blog/invoice-payment-terms.svg"
+coverImageAlt: "An invoice paired with a payment calendar and a clearly marked due-date checkpoint."
 ---
 
 # Invoice Payment Terms: Examples, Net 30, and How to Choose

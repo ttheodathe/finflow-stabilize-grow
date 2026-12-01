@@ -15,6 +15,8 @@ tags:
   - bookkeeping
 featured: false
 draft: false
+coverImage: "/images/blog/balance-sheet-for-small-business.svg"
+coverImageAlt: "A balance sheet visual balancing business assets against liabilities and equity."
 ---
 
 # Small Business Balance Sheet: Example, Format and How to Read It

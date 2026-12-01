@@ -15,6 +15,8 @@ tags:
   - accounting software
 draft: false
 featured: false
+coverImage: "/images/blog/free-accounting-software-for-small-business.svg"
+coverImageAlt: "A small-business accounting application interface with invoicing, expenses, and reports."
 ---
 
 # Free Accounting Software for Small Business: Features, Limits and Guide

@@ -15,6 +15,8 @@ tags:
   - bookkeeping
 featured: false
 draft: false
+coverImage: "/images/blog/profit-and-loss-statement-small-business.svg"
+coverImageAlt: "A profit and loss statement layout connecting revenue, operating costs, and net income."
 ---
 
 # Small Business Profit and Loss Statement: Example and How to Read It

@@ -248,7 +248,9 @@ function BlogPage() {
               {featuredArticle.coverImage ? (
                 <img
                   src={featuredArticle.coverImage}
-                  alt={featuredArticle.title}
+                  alt={featuredArticle.coverImageAlt ?? featuredArticle.title}
+                  width={1200}
+                  height={675}
                   loading="eager"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover"
@@ -383,7 +385,9 @@ function BlogPage() {
                   {article.coverImage ? (
                     <img
                       src={article.coverImage}
-                      alt={article.title}
+                      alt={article.coverImageAlt ?? article.title}
+                      width={1200}
+                      height={675}
                       loading="lazy"
                       decoding="async"
                       className="absolute inset-0 h-full w-full object-cover"

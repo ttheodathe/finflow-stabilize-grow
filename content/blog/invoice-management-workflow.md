@@ -18,6 +18,8 @@ tags:
 
 draft: false
 featured: false
+coverImage: "/images/blog/invoice-management-workflow.svg"
+coverImageAlt: "An invoice workflow from customer billing through payment recording and outstanding-balance review."
 ---
 
 # Invoice Management Workflow: From Customer to Outstanding Balance

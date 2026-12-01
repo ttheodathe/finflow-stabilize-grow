@@ -14,6 +14,8 @@ tags:
   - product sales
 featured: false
 draft: false
+coverImage: "/images/blog/inventory-management-basics.svg"
+coverImageAlt: "A stock-control shelf showing product boxes arranged by location and quantity."
 ---
 
 # Inventory Management Basics for Growing Businesses

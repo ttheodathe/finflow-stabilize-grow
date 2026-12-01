@@ -14,6 +14,8 @@ tags:
   - Excel sales register
 draft: false
 featured: false
+coverImage: "/images/blog/track-product-sales-in-excel.svg"
+coverImageAlt: "A spreadsheet sales tracker with product rows, quantities, totals, and a summary chart."
 ---
 
 # How to Track Product Sales in Excel for a Small Business

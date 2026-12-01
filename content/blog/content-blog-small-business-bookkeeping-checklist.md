@@ -15,6 +15,8 @@ tags:
   - financial records
 featured: false
 draft: false
+coverImage: "/images/blog/small-business-bookkeeping-checklist.svg"
+coverImageAlt: "A bookkeeping checklist with completed daily, weekly, and monthly review tasks."
 ---
 
 # Small Business Bookkeeping Checklist: Daily, Weekly, Monthly & Year-End Tasks

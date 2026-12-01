@@ -16,6 +16,8 @@ tags:
   - profitability
 featured: false
 draft: false
+coverImage: "/images/blog/break-even-analysis-small-business.svg"
+coverImageAlt: "A break-even chart where revenue and total-cost lines meet at the sales threshold."
 ---
 
 # Break-Even Analysis for Small Business: How to Calculate Your Break-Even Point

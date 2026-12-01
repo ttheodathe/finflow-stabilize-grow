@@ -15,6 +15,8 @@ tags:
   - cash flow
 draft: false
 featured: false
+coverImage: "/images/blog/accounts-receivable-management.svg"
+coverImageAlt: "Customer invoices moving through payment collection and into cash received."
 ---
 
 # Accounts Receivable Management: How Small Businesses Can Get Paid Faster
