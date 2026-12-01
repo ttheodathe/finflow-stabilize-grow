@@ -15,6 +15,8 @@ tags:
   - payments
 featured: false
 draft: false
+coverImage: "/images/blog/how-to-create-an-invoice.svg"
+coverImageAlt: "A structured business invoice with line items, an amount due, and a payment confirmation."
 ---
 
 # How to Create an Invoice: A Complete Small Business Guide
