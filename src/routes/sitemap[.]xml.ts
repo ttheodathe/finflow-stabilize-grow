@@ -49,7 +49,12 @@ export const Route = createFileRoute("/sitemap.xml")({
         }));
 
         const escapeXml = (value: string) =>
-          value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+          value
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&apos;");
 
         const blogEntries = blogPosts.map((post) => ({
           loc: `${baseUrl}/blog/${post.slug}`,
@@ -72,16 +77,23 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
 xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
 ${entries
-  .map(
-    (entry) => `
+  .map((entry) => {
+    const imageXml = entry.image
+      ? `<image:image>` +
+        `<image:loc>${escapeXml(entry.image)}</image:loc>` +
+        `<image:title>${escapeXml(entry.imageTitle)}</image:title>` +
+        `</image:image>`
+      : "";
+
+    return `
 <url>
   <loc>${entry.loc}</loc>
   ${entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ""}
   <changefreq>${entry.changefreq}</changefreq>
   <priority>${entry.priority}</priority>
-  ${entry.image ? `<image:image><image:loc>${escapeXml(entry.image)}</image:loc><image:title>${escapeXml(entry.imageTitle)}</image:title></image:image>` : ""}
-</url>`,
-  )
+  ${imageXml}
+</url>`;
+  })
   .join("")}
 
 </urlset>`;
