@@ -61,9 +61,9 @@ The following is an illustrative example only. It is not a real business transac
 
 | Date   | Reference | Description   | Sale total | Received | Balance | Status      |
 | ------ | --------- | ------------- | ---------: | -------: | ------: | ----------- |
-| 27 Nov | SALE-014  | Water bottles | $24.00     | $24.00   | $0.00   | Paid        |
-| 27 Nov | SALE-015  | Notebooks     | $20.00     | $5.00    | $15.00  | Partly paid |
-| 27 Nov | SALE-016  | Pen sets      | $15.00     | $0.00    | $15.00  | Unpaid      |
+| 27 Nov | SALE-014  | Water bottles |     $24.00 |   $24.00 |   $0.00 | Paid        |
+| 27 Nov | SALE-015  | Notebooks     |     $20.00 |    $5.00 |  $15.00 | Partly paid |
+| 27 Nov | SALE-016  | Pen sets      |     $15.00 |    $0.00 |  $15.00 | Unpaid      |
 
 This register shows $59.00 in sales, $29.00 received, and $30.00 still outstanding in the example. The sales total and the amount received are different measures; do not report them as though they were the same.
 
@@ -75,9 +75,9 @@ When one customer buys several products, use one sale reference and record a sep
 
 | Sale reference | Product      | Quantity | Unit price | Line total |
 | -------------- | ------------ | -------: | ---------: | ---------: |
-| SALE-017       | Water bottle | 2        | $8.00      | $16.00     |
-| SALE-017       | Notebook     | 3        | $4.00      | $12.00     |
-| SALE-017       | Pen set      | 1        | $5.00      | $5.00      |
+| SALE-017       | Water bottle |        2 |      $8.00 |     $16.00 |
+| SALE-017       | Notebook     |        3 |      $4.00 |     $12.00 |
+| SALE-017       | Pen set      |        1 |      $5.00 |      $5.00 |
 
 In this illustrative example, SALE-017 has a subtotal of $33.00 before any applicable discounts or taxes.
 
