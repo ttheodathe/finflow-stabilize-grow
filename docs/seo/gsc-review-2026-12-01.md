@@ -7,12 +7,12 @@
 
 ## Site-level performance
 
-| Window | Clicks | Impressions | CTR | Average position |
-| --- | ---: | ---: | ---: | ---: |
-| 4–31 October | 13 | 1,218 | 1.07% | — |
-| 1–28 November | 15 | 3,168 | 0.47% | — |
-| 16–22 November | 4 | 685 | 0.58% | 22.2 |
-| 23–29 November | 4 | 1,676 | 0.24% | 39.3 |
+| Window         | Clicks | Impressions |   CTR | Average position |
+| -------------- | -----: | ----------: | ----: | ---------------: |
+| 4–31 October   |     13 |       1,218 | 1.07% |                — |
+| 1–28 November  |     15 |       3,168 | 0.47% |                — |
+| 16–22 November |      4 |         685 | 0.58% |             22.2 |
+| 23–29 November |      4 |       1,676 | 0.24% |             39.3 |
 
 November impressions were up about 160% against the preceding 28-day period, while clicks increased about 15%. In the latest complete week, impressions rose sharply but clicks remained at four. The wider reach is therefore not yet converting into proportionate traffic; much of the new visibility is at weak average positions.
 
@@ -20,27 +20,27 @@ Average position is a blended measure across queries and should not be interpret
 
 ## Pages to monitor or improve
 
-| Page | 1–28 Nov clicks | Impressions | CTR | Average position | Decision |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Free accounting software for small business | 1 | 775 | 0.13% | 12.8 | Comparison/snippet update was already shipped on 28 Nov. Do not rewrite the title again immediately; add relevant internal links and measure. |
-| Invoice payment terms | 0 | 461 | 0% | 37.6 | Published 22 Nov; allow the new page more time to settle before making another large rewrite. |
-| Small business cash flow management | 0 | 431 | 0% | 78.5 | Expanded and refreshed in PR #171; merged and deployed on 1 Dec. Measure after the new page has had time to be crawled. |
-| Accounts payable aging report | 1 | 190 | 0.53% | 21.8 | Monitor query-level positions and engagement; the article was recently published. |
-| Profit and loss statement for small business | 0 | 110 | 0% | 8.9 | Page-level visibility is meaningful, but the filtered query report returned no visible rows. Avoid unsupported title changes until query evidence improves. |
-| Balance sheet for small business | 0 | 70 | 0% | 10.0 | Only five impressions appeared in the visible query rows; monitor rather than expand without clearer demand. |
-| Daily sales record guide | 0 | 13 | 0% | 12.2 | Early impressions only; the supporting daily-sales cluster is now deployed. Monitor. |
+| Page                                         | 1–28 Nov clicks | Impressions |   CTR | Average position | Decision                                                                                                                                                    |
+| -------------------------------------------- | --------------: | ----------: | ----: | ---------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Free accounting software for small business  |               1 |         775 | 0.13% |             12.8 | Comparison/snippet update was already shipped on 28 Nov. Do not rewrite the title again immediately; add relevant internal links and measure.               |
+| Invoice payment terms                        |               0 |         461 |    0% |             37.6 | Published 22 Nov; allow the new page more time to settle before making another large rewrite.                                                               |
+| Small business cash flow management          |               0 |         431 |    0% |             78.5 | Expanded and refreshed in PR #171; merged and deployed on 1 Dec. Measure after the new page has had time to be crawled.                                     |
+| Accounts payable aging report                |               1 |         190 | 0.53% |             21.8 | Monitor query-level positions and engagement; the article was recently published.                                                                           |
+| Profit and loss statement for small business |               0 |         110 |    0% |              8.9 | Page-level visibility is meaningful, but the filtered query report returned no visible rows. Avoid unsupported title changes until query evidence improves. |
+| Balance sheet for small business             |               0 |          70 |    0% |             10.0 | Only five impressions appeared in the visible query rows; monitor rather than expand without clearer demand.                                                |
+| Daily sales record guide                     |               0 |          13 |    0% |             12.2 | Early impressions only; the supporting daily-sales cluster is now deployed. Monitor.                                                                        |
 
 ## Free accounting software page: query evidence
 
 The page received 775 impressions, one click, and an average position of 12.8 in the complete 28-day window. Visible query examples include:
 
-| Search query | Impressions | Average position |
-| --- | ---: | ---: |
-| free business accounting apps worth considering | 47 | 9.7 |
-| is it free bookkeeping platforms with reporting features? | 29 | 9.0 |
-| which free accounting programs can track invoices? | 26 | 10.8 |
-| what should a small business know about small business software free trials? | 17 | 10.8 |
-| free accounting solutions for a growing small business | 10 | 7.8 |
+| Search query                                                                 | Impressions | Average position |
+| ---------------------------------------------------------------------------- | ----------: | ---------------: |
+| free business accounting apps worth considering                              |          47 |              9.7 |
+| is it free bookkeeping platforms with reporting features?                    |          29 |              9.0 |
+| which free accounting programs can track invoices?                           |          26 |             10.8 |
+| what should a small business know about small business software free trials? |          17 |             10.8 |
+| free accounting solutions for a growing small business                       |          10 |              7.8 |
 
 The page's comparison was already moved higher and its snippet aligned with comparison intent in the 28 November update. The correct next action is to strengthen contextual internal links from broader accounting-software guides and measure the updated page, not repeatedly change its title or create another overlapping comparison article.
 
