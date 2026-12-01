@@ -15,6 +15,8 @@ tags:
   - small business expenses
 featured: false
 draft: false
+coverImage: "/images/blog/weekly-expense-tracking-for-freelancers.svg"
+coverImageAlt: "A weekly expense review board with daily entries and categorized spending checks."
 ---
 
 # Weekly Expense Tracking for Freelancers: A Practical 20-Minute Routine
