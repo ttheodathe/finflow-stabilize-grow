@@ -16,6 +16,8 @@ tags:
   - budgeting
 featured: false
 draft: false
+coverImage: "/images/blog/how-to-create-a-business-budget.svg"
+coverImageAlt: "A business budget allocation shown as a segmented chart and category totals."
 ---
 
 # How to Create a Business Budget: A Practical Guide for Small Businesses
