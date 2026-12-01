@@ -14,6 +14,8 @@ tags:
   - cash flow planning
   - cash shortage
 featured: false
+coverImage: "/images/blog/13-week-cash-flow-forecast-template.svg"
+coverImageAlt: "A 13-week cash flow forecast with weekly inflows, outflows, and projected closing balances."
 draft: false
 ---
 
