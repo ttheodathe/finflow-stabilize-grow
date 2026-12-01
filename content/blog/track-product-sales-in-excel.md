@@ -74,9 +74,9 @@ Use a separate row for each product line:
 
 | Sale reference | Product code | Product name | Quantity | Unit price | Line total |
 | -------------- | ------------ | ------------ | -------: | ---------: | ---------: |
-| SALE-001       | BTL-01       | Water bottle | 2        | $8.00      | $16.00     |
-| SALE-001       | NOTE-02      | Notebook     | 3        | $4.00      | $12.00     |
-| SALE-002       | PEN-03       | Pen set      | 1        | $5.00      | $5.00      |
+| SALE-001       | BTL-01       | Water bottle |        2 |      $8.00 |     $16.00 |
+| SALE-001       | NOTE-02      | Notebook     |        3 |      $4.00 |     $12.00 |
+| SALE-002       | PEN-03       | Pen set      |        1 |      $5.00 |      $5.00 |
 
 The figures are examples only. A line total can be calculated as quantity multiplied by unit price (for example, `=D2*E2` if quantity is in D and unit price is in E). Keep discounts and taxes at the transaction or line level consistently, depending on how your business prices its sales.
 
@@ -89,7 +89,7 @@ A sale can be paid immediately, partly paid, or settled later. Record each recei
 | Payment date | Sale reference | Amount | Currency | Method        | Reference |
 | ------------ | -------------- | -----: | -------- | ------------- | --------- |
 | 27 Nov       | SALE-001       | $28.00 | USD      | Cash          | Example   |
-| 28 Nov       | SALE-002       | $2.00  | USD      | Bank transfer | Example   |
+| 28 Nov       | SALE-002       |  $2.00 | USD      | Bank transfer | Example   |
 
 These are illustrative entries only. The payment total for a sale should be calculated from payment rows linked to that sale reference and currency. If a customer makes two payments, keep two payment records rather than overwriting the first one.
 
@@ -137,6 +137,7 @@ Avoid deleting historical transactions to hide a mistake. Record an appropriate 
 ## 7. Review the spreadsheet before relying on it
 
 Test it with a few clearly labeled example transactions before entering live records. Confirm that:
+
 - A fully paid sale shows no balance.
 - An unpaid sale keeps the full amount outstanding.
 - A partial payment reduces the balance but does not change the original sale amount.
