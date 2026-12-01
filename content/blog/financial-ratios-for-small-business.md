@@ -17,6 +17,8 @@ tags:
   - business metrics
 featured: false
 draft: false
+coverImage: "/images/blog/financial-ratios-for-small-business.svg"
+coverImageAlt: "A financial-ratio gauge with separate liquidity, profitability, and efficiency indicators."
 ---
 
 # Financial Ratios for Small Business: 10 Key Metrics Every Owner Should Know
