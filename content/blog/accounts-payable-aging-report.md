@@ -14,6 +14,8 @@ tags:
   - small business accounting
 draft: false
 featured: false
+coverImage: "/images/blog/accounts-payable-aging-report.svg"
+coverImageAlt: "Supplier balances grouped into overdue aging buckets in an accounts payable report."
 ---
 
 # Accounts Payable Aging Report: How to Prepare and Read One
