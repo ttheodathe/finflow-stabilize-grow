@@ -319,6 +319,8 @@ When comparing plans, check:
 
 A free plan can be a sensible starting point when it supports the business's actual workflow.
 
+For a side-by-side look at no-cost options, compare the included invoicing, expense tracking, reporting, eligibility, and country limits in [Free Accounting Software for Small Business: Features and Limits](/blog/free-accounting-software-for-small-business).
+
 A paid plan may become appropriate when the business needs more users, companies, automation, inventory, advanced reporting, or other capabilities.
 
 ## How Much Does Small Business Accounting Software Cost?
