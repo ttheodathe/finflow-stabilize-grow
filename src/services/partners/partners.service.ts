@@ -30,7 +30,7 @@ export async function getPartnerDashboardStats(partnerId: string): Promise<Partn
       .eq("last_touch_partner_id", partnerId),
     supabase
       .from("partner_commissions")
-      .select("status, commission_amount, currency")
+      .select("status, commission_amount, currency, company_id, tier")
       .eq("partner_id", partnerId),
   ]);
 
@@ -47,6 +47,9 @@ export async function getPartnerDashboardStats(partnerId: string): Promise<Partn
     "status" | "commission_amount" | "currency"
   >[];
   const currencies = new Set(commissions.map((commission) => commission.currency.toUpperCase()));
+  const totalUpgrades = new Set(
+    commissions.filter((commission) => commission.tier === 1).map((commission) => commission.company_id),
+  ).size;
   const sum = (statuses: PartnerCommission["status"][]) =>
     commissions
       .filter((c) => statuses.includes(c.status))
@@ -59,6 +62,7 @@ export async function getPartnerDashboardStats(partnerId: string): Promise<Partn
     totalClicks: clicks.length,
     uniqueVisitors,
     totalSignups: attributionsRes.data?.length ?? 0,
+    totalUpgrades,
     pendingCommissions: singleCurrency ? sum(["pending"]) : 0,
     approvedCommissions: singleCurrency ? sum(["approved"]) : 0,
     paidCommissions: singleCurrency ? sum(["paid"]) : 0,
