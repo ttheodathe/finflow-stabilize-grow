@@ -29,10 +29,10 @@ This guide gives you a practical system for managing cash flow in a small busine
 
 ## A simple cash flow management checklist
 
-| When | What to review | Why it matters |
-| --- | --- | --- |
-| Each day | Record sales, receipts, bills, expenses, and cash movements | Keeps the starting information accurate |
-| Each week | Compare expected receipts with upcoming payments | Shows timing gaps while there is time to act |
+| When       | What to review                                                                         | Why it matters                                        |
+| ---------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Each day   | Record sales, receipts, bills, expenses, and cash movements                            | Keeps the starting information accurate               |
+| Each week  | Compare expected receipts with upcoming payments                                       | Shows timing gaps while there is time to act          |
 | Each month | Reconcile accounts, review overdue balances, and compare actual cash with the forecast | Helps identify patterns and improve the next forecast |
 
 The routine can be short. A consistent 20-minute review is more useful than a detailed spreadsheet that nobody updates.
@@ -56,12 +56,12 @@ Cash flow management is not simply checking a bank balance. A bank balance shows
 
 These measures answer different questions:
 
-| Measure | What it tells you | What it does not prove |
-| --- | --- | --- |
-| Sales or revenue | The value of goods or services sold under the business's accounting process | That customers have paid |
-| Profit | Revenue less the expenses recognised for a period | That enough cash is available today |
-| Cash flow | Money received and paid during a period | That the business is profitable overall |
-| Cash balance | Cash recorded at a particular date and time | That future bills can be paid without planning |
+| Measure          | What it tells you                                                           | What it does not prove                         |
+| ---------------- | --------------------------------------------------------------------------- | ---------------------------------------------- |
+| Sales or revenue | The value of goods or services sold under the business's accounting process | That customers have paid                       |
+| Profit           | Revenue less the expenses recognised for a period                           | That enough cash is available today            |
+| Cash flow        | Money received and paid during a period                                     | That the business is profitable overall        |
+| Cash balance     | Cash recorded at a particular date and time                                 | That future bills can be paid without planning |
 
 Imagine a service business completes work and issues an invoice for $5,000 in March. The invoice may be recorded as revenue in March, but the customer does not pay until May. If rent, contractor costs, and other bills are due in March and April, the business may face a cash shortage while waiting for payment.
 
@@ -151,11 +151,11 @@ A buffer helps absorb volatility; it does not replace accurate records or a fore
 The following example is illustrative only. It assumes one currency and does not include financing, tax adjustments, or other unusual transactions.
 
 | Week | Opening cash | Expected receipts | Planned payments | Projected closing cash |
-| --- | ---: | ---: | ---: | ---: |
-| 1 | $4,000 | $5,500 | $6,100 | $3,400 |
-| 2 | $3,400 | $3,800 | $4,500 | $2,700 |
-| 3 | $2,700 | $6,000 | $4,200 | $4,500 |
-| 4 | $4,500 | $3,200 | $4,400 | $3,300 |
+| ---- | -----------: | ----------------: | ---------------: | ---------------------: |
+| 1    |       $4,000 |            $5,500 |           $6,100 |                 $3,400 |
+| 2    |       $3,400 |            $3,800 |           $4,500 |                 $2,700 |
+| 3    |       $2,700 |            $6,000 |           $4,200 |                 $4,500 |
+| 4    |       $4,500 |            $3,200 |           $4,400 |                 $3,300 |
 
 The lowest projected balance in this example is $2,700 in Week 2. That is the week to review before it arrives. The owner could confirm the expected customer receipts, check whether any supplier payment dates are flexible under the agreed terms, and avoid optional purchases that are not yet needed.
 
