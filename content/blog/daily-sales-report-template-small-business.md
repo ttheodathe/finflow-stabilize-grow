@@ -16,6 +16,8 @@ tags:
   - small business bookkeeping
 draft: false
 featured: false
+coverImage: "/images/blog/daily-sales-report-template-small-business.svg"
+coverImageAlt: "A daily sales report with item rows, payment totals, and a summary chart."
 ---
 
 # Daily Sales Report for a Small Business: Template and Example
