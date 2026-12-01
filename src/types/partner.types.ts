@@ -111,6 +111,7 @@ export interface PartnerDashboardStats {
   totalClicks: number;
   uniqueVisitors: number;
   totalSignups: number;
+  totalUpgrades: number;
   pendingCommissions: number;
   approvedCommissions: number;
   paidCommissions: number;

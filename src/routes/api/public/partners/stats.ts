@@ -39,21 +39,26 @@ export const Route = createFileRoute("/api/public/partners/stats")({
             .select("business_name, referral_code, status, commission_rate")
             .eq("id", partnerId)
             .maybeSingle(),
-          admin
-            .from("partner_referral_clicks")
-            .select("id", { count: "exact", head: true })
-            .eq("partner_id", partnerId),
+          admin.from("partner_referral_clicks").select("visitor_id").eq("partner_id", partnerId),
           admin
             .from("partner_referral_attributions")
             .select("id", { count: "exact", head: true })
             .eq("last_touch_partner_id", partnerId),
           admin
             .from("partner_commissions")
-            .select("status, commission_amount, currency")
+            .select("status, commission_amount, currency, company_id, tier")
             .eq("partner_id", partnerId),
         ]);
 
         const commissions = commissionsRes.data ?? [];
+        const views = new Set(
+          (clicksRes.data ?? []).map((click: { visitor_id: string }) => click.visitor_id),
+        ).size;
+        const upgrades = new Set(
+          commissions
+            .filter((commission: { tier: number }) => commission.tier === 1)
+            .map((commission: { company_id: string }) => commission.company_id),
+        ).size;
         const sum = (statuses: string[]) =>
           commissions
             .filter((c: { status: string }) => statuses.includes(c.status))
@@ -64,8 +69,10 @@ export const Route = createFileRoute("/api/public/partners/stats")({
 
         return Response.json({
           partner: partnerRes.data,
-          clicks: clicksRes.count ?? 0,
+          views,
+          clicks: clicksRes.data?.length ?? 0,
           signups: attributionsRes.count ?? 0,
+          upgrades,
           commissions: {
             pending: sum(["pending"]),
             approved: sum(["approved"]),
