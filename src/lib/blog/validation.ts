@@ -24,9 +24,18 @@ export const blogFrontmatterSchema = z.object({
   tags: z.array(z.string().trim().min(1)).default([]),
   featured: z.boolean().default(false),
   coverImage: z.string().trim().min(1).optional(),
+  coverImageAlt: z.string().trim().min(1).optional(),
   readingTime: z.number().int().positive().optional(),
   canonicalUrl: z.string().trim().min(1).optional(),
   draft: z.boolean().default(false),
+}).superRefine((frontmatter, context) => {
+  if (frontmatter.coverImage && !frontmatter.coverImageAlt) {
+    context.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["coverImageAlt"],
+      message: "coverImageAlt is required when coverImage is set",
+    });
+  }
 });
 
 export type BlogFrontmatterInput = z.infer<typeof blogFrontmatterSchema>;
