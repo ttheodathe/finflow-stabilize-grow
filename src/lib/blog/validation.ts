@@ -9,7 +9,7 @@ const isoDateString = z.string().refine((value) => !Number.isNaN(Date.parse(valu
  * article in content/blog/*.md is missing required fields or has malformed metadata,
  * per the "fail clearly rather than ship bad SEO pages" requirement.
  */
-export const blogFrontmatterSchema = z.object({
+const blogFrontmatterBaseSchema = z.object({
   title: z.string().trim().min(1, "title is required"),
   description: z.string().trim().min(1, "description is required"),
   slug: z
@@ -28,7 +28,9 @@ export const blogFrontmatterSchema = z.object({
   readingTime: z.number().int().positive().optional(),
   canonicalUrl: z.string().trim().min(1).optional(),
   draft: z.boolean().default(false),
-}).superRefine((frontmatter, context) => {
+});
+
+export const blogFrontmatterSchema = blogFrontmatterBaseSchema.superRefine((frontmatter, context) => {
   if (frontmatter.coverImage && !frontmatter.coverImageAlt) {
     context.addIssue({
       code: z.ZodIssueCode.custom,
