@@ -1,10 +1,10 @@
 ---
-title: "Free Accounting Software for Small Business: Features & Limits"
-description: "Compare free accounting software for small businesses. Explore invoicing, expenses, sales tracking, reports, plan limits and country availability."
+title: "Free Accounting Software: Small Business Plans & Limits"
+description: "Compare free accounting software for small businesses: invoicing, expenses, reports, plan limits and regional availability."
 slug: "free-accounting-software-for-small-business"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-09-23"
-updatedAt: "2026-11-28"
+updatedAt: "2026-12-01"
 category: "accounting-software"
 tags:
   - free accounting software

@@ -1,10 +1,10 @@
 ---
-title: "Daily Sales Record Book Format: A Practical Small Business Template"
-description: "See what to write in a daily sales record book, how to total sales, track unpaid transactions, and review cash and digital payments."
+title: "Daily Sales Record Book Format for Small Businesses"
+description: "Use a daily sales record book to log transactions, total sales, track unpaid amounts and review payments."
 slug: "daily-sales-record-book-format"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-11-27"
+updatedAt: "2026-12-01"
 category: "small-business-finance"
 tags:
   - daily sales record book format
