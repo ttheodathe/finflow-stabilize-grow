@@ -12,6 +12,8 @@ tags:
   - small business
 featured: false
 draft: false
+coverImage: "/images/blog/understanding-cash-flow-basics.svg"
+coverImageAlt: "A basic cash-flow diagram separating money received from money paid out."
 ---
 
 It's possible to be profitable on paper and still run out of cash. That gap is exactly what cash flow measures: the actual timing of money moving in and out of your business.
