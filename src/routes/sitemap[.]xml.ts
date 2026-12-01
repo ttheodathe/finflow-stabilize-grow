@@ -44,6 +44,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           lastmod: "",
           changefreq: "weekly",
           priority: page === "/" ? "1.0" : "0.8",
+          image: undefined as string | undefined,
+          imageTitle: "",
         }));
 
         const escapeXml = (value: string) =>
