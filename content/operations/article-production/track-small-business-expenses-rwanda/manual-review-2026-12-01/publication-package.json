@@ -49,10 +49,7 @@
   ],
   "publicationReadiness": {
     "status": "BLOCKED_PENDING_APPROVED_AUTHOR_AND_PUBLICATION_DATE",
-    "missingFields": [
-      "approved_author",
-      "publication_date_at_publish_step"
-    ]
+    "missingFields": ["approved_author", "publication_date_at_publish_step"]
   },
   "publication": {
     "status": "DISABLED",
