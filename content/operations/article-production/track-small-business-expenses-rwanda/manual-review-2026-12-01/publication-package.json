@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "DRAFT_PREPARED_FOR_EDITORIAL_REVIEW",
   "generatedAt": "2026-12-01T13:20:00.000Z",
-  "wordCount": 1,
+  "wordCount": 1284,
   "h2Count": 0,
   "brief": {
     "title": "How to Track Small Business Expenses: A Simple Daily Method",
@@ -29,14 +29,15 @@
     "duplicateRisk": "REVIEW_REQUIRED — close topical neighbor exists; local intent differentiation is proposed but GSC query/page overlap has not been checked."
   },
   "quality": {
-    "wordCountPass": false,
+    "wordCountPass": true,
     "minimumWordCount": 1200,
     "structurePass": false,
     "sourceLinksPresent": true,
     "internalLinksPresent": true,
     "automatedOriginalityScreen": "NOT_RUN",
     "GSCOpportunityVerification": "NOT_RUN",
-    "semanticFactCheck": "HUMAN_REVIEW_REQUIRED"
+    "semanticFactCheck": "HUMAN_REVIEW_REQUIRED",
+    "wordCountMethod": "Unicode word-token count over Markdown body, excluding frontmatter"
   },
   "blockers": [
     "AUTOMATED_ORIGINALITY_SCREEN_NOT_RUN",
@@ -58,4 +59,4 @@
     "productionWriteAllowed": false,
     "publishEnabled": false
   }
-}\n
+}
