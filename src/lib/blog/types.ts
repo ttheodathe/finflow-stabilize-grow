@@ -15,6 +15,8 @@ export interface BlogFrontmatter {
   tags: string[];
   featured: boolean;
   coverImage?: string;
+  /** Descriptive alt text for the cover image, used in article cards and the image sitemap. */
+  coverImageAlt?: string;
   /** Manual override, in minutes. When omitted, reading time is computed from word count. */
   readingTime?: number;
   canonicalUrl?: string;
