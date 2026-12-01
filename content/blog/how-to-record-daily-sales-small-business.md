@@ -16,6 +16,8 @@ tags:
   - inventory management
 draft: false
 featured: false
+coverImage: "/images/blog/how-to-record-daily-sales-small-business.svg"
+coverImageAlt: "Daily product sales captured in a register and summarized in a sales chart."
 ---
 
 # How to Record Daily Sales for a Small Business
