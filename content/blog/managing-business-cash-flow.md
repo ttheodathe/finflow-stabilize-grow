@@ -12,6 +12,8 @@ tags:
   - finance
 featured: false
 draft: false
+coverImage: "/images/blog/managing-business-cash-flow.svg"
+coverImageAlt: "A business cash-flow illustration showing incoming funds, outgoing payments, and a changing balance."
 ---
 
 Healthy cash flow isn't about how much revenue you generate — it's about whether cash arrives in time to cover what's due.
