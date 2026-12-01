@@ -10,13 +10,9 @@ export const Route = createFileRoute("/api/public/partners/stats")({
     handlers: {
       GET: async ({ request }) => {
         const apiKey = request.headers.get("X-API-Key");
-        if (!apiKey) {
-          return new Response("Missing X-API-Key header", { status: 401 });
-        }
+        if (!apiKey) return new Response("Missing X-API-Key header", { status: 401 });
 
-        const { supabaseAdmin: _admin } = await import(
-          "@/integrations/supabase/client.server"
-        );
+        const { supabaseAdmin: _admin } = await import("@/integrations/supabase/client.server");
         // biome-ignore lint/suspicious/noExplicitAny: service-role client typed loosely, matches pattern used elsewhere
         const admin = _admin as any;
 
@@ -37,26 +33,25 @@ export const Route = createFileRoute("/api/public/partners/stats")({
           .eq("id", keyRow.id);
 
         const partnerId = keyRow.partner_id;
-        const [partnerRes, clicksRes, attributionsRes, commissionsRes] =
-          await Promise.all([
-            admin
-              .from("partners")
-              .select("business_name, referral_code, status, commission_rate")
-              .eq("id", partnerId)
-              .maybeSingle(),
-            admin
-              .from("partner_referral_clicks")
-              .select("visitor_id")
-              .eq("partner_id", partnerId),
-            admin
-              .from("partner_referral_attributions")
-              .select("id", { count: "exact", head: true })
-              .eq("last_touch_partner_id", partnerId),
-            admin
-              .from("partner_commissions")
-              .select("status, commission_amount, currency, company_id, tier")
-              .eq("partner_id", partnerId),
-          ]);
+        const [partnerRes, clicksRes, attributionsRes, commissionsRes] = await Promise.all([
+          admin
+            .from("partners")
+            .select("business_name, referral_code, status, commission_rate")
+            .eq("id", partnerId)
+            .maybeSingle(),
+          admin
+            .from("partner_referral_clicks")
+            .select("visitor_id")
+            .eq("partner_id", partnerId),
+          admin
+            .from("partner_referral_attributions")
+            .select("id", { count: "exact", head: true })
+            .eq("last_touch_partner_id", partnerId),
+          admin
+            .from("partner_commissions")
+            .select("status, commission_amount, currency, company_id, tier")
+            .eq("partner_id", partnerId),
+        ]);
 
         const commissions = commissionsRes.data ?? [];
         const views = new Set(
