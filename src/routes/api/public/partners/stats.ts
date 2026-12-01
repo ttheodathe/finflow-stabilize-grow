@@ -54,9 +54,12 @@ export const Route = createFileRoute("/api/public/partners/stats")({
         ]);
 
         const commissions = commissionsRes.data ?? [];
-        const views = new Set((clicksRes.data ?? []).map((click: { visitor_id: string }) => click.visitor_id)).size;
+        const views = new Set(
+          (clicksRes.data ?? []).map((click: { visitor_id: string }) => click.visitor_id),
+        ).size;
         const upgrades = new Set(
-          commissions.filter((commission: { tier: number }) => commission.tier === 1)
+          commissions
+            .filter((commission: { tier: number }) => commission.tier === 1)
             .map((commission: { company_id: string }) => commission.company_id),
         ).size;
         const sum = (statuses: string[]) =>
