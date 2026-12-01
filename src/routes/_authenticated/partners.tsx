@@ -21,6 +21,8 @@ import {
   Copy,
   ExternalLink,
   HandCoins,
+  Eye,
+  TrendingUp,
   KeyRound,
   MousePointerClick,
   ShieldCheck,
@@ -172,10 +174,16 @@ function PartnersPage() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StatCard
+          icon={Eye}
+          label="Views (unique visitors)"
+          value={stats?.uniqueVisitors}
+          loading={statsLoading}
+        />
         <StatCard
           icon={MousePointerClick}
-          label="Clicks"
+          label="Referral clicks"
           value={stats?.totalClicks}
           loading={statsLoading}
         />
@@ -183,6 +191,12 @@ function PartnersPage() {
           icon={Users}
           label="Referred signups"
           value={stats?.totalSignups}
+          loading={statsLoading}
+        />
+        <StatCard
+          icon={TrendingUp}
+          label="Upgrades (paying customers)"
+          value={stats?.totalUpgrades}
           loading={statsLoading}
         />
         <StatCard
@@ -198,6 +212,8 @@ function PartnersPage() {
           loading={statsLoading}
         />
       </div>
+
+      <p className="text-xs text-muted-foreground">Views are distinct visitors who arrived through your referral link. Clicks count tracked referral-link visits. Upgrades count distinct referred companies with a successful paid order; repeat billing cycles do not increase this number.</p>
 
       <Card>
         <CardHeader>
