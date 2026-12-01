@@ -76,6 +76,11 @@ jobs:
       - name: Verify dependency ReDoS mitigation
         run: npm run test:security
 
+      - name: Generate fixed cross-spawn lock entry
+        run: |
+          npm update cross-spawn --package-lock-only --ignore-scripts --no-audit
+          node --input-type=commonjs -e 'const lock = require("./package-lock.json"); console.log("CROSS_SPAWN_ENTRY_JSON=" + JSON.stringify(lock.packages["node_modules/cross-spawn"]));'
+
       - name: Dependency audit report
         run: |
           npm audit --json > npm-audit.json || true
