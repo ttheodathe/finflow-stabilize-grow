@@ -16,6 +16,8 @@ tags:
   - financial reporting
 draft: false
 featured: false
+coverImage: "/images/blog/small-business-accounting-software.svg"
+coverImageAlt: "An accounting-software dashboard combining transaction records, invoices, and financial reports."
 ---
 
 # Small Business Accounting Software: Complete Guide to Choosing the Right System
