@@ -15,6 +15,8 @@ tags:
   - accounting software features
 draft: false
 featured: false
+coverImage: "/images/blog/best-accounting-software-for-small-business.svg"
+coverImageAlt: "A small-business accounting dashboard with connected invoicing, expense, and reporting panels."
 ---
 
 # Best Accounting Software for Small Business: Features, Costs and Selection Guide
