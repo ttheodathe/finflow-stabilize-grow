@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+<defs><linearGradient id="bg" x1="80" y1="40" x2="1120" y2="640" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f3ff"/><stop offset="1" stop-color="#f8faf9"/></linearGradient><linearGradient id="glow" x1="260" y1="80" x2="980" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#ede9fe" stop-opacity=".95"/><stop offset="1" stop-color="#f5f3ff" stop-opacity=".25"/></linearGradient></defs>
+<rect width="1200" height="675" rx="40" fill="url(#bg)"/>
+<circle cx="1060" cy="88" r="200" fill="#ede9fe" opacity=".78"/>
+<circle cx="105" cy="600" r="175" fill="#ede9fe" opacity=".55"/>
+<path d="M0 515C185 440 215 690 465 640s410-70 735-15v50H0z" fill="url(#glow)"/>
+<path d="M170 108c85-53 158-54 225-5" stroke="#0d9488" stroke-width="4" stroke-linecap="round" opacity=".23"/>
+<circle cx="170" cy="108" r="9" fill="#7c3aed" opacity=".5"/>
+<circle cx="995" cy="565" r="13" fill="#f59e0b" opacity=".55"/>
+<g opacity=".95"><path d="M290 335C390 180 515 490 620 335S810 180 925 335" fill="none" stroke="#d8e8df" stroke-width="22" stroke-linecap="round"/><g><circle cx="315" cy="292" r="70" fill="#f5f8f6" stroke="#7c3aed" stroke-width="8"/><circle cx="315" cy="292" r="28" fill="#7c3aed"/><path d="M300 292h30M315 277v30" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="510" cy="380" r="70" fill="#ede9fe" stroke="#0d9488" stroke-width="8"/><circle cx="510" cy="380" r="28" fill="#0d9488"/><path d="M495 380h30M510 365v30" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="710" cy="290" r="70" fill="#f5f8f6" stroke="#f59e0b" stroke-width="8"/><circle cx="710" cy="290" r="28" fill="#f59e0b"/><path d="M695 290h30M710 275v30" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="900" cy="365" r="70" fill="#ede9fe" stroke="#7c3aed" stroke-width="8"/><circle cx="900" cy="365" r="28" fill="#7c3aed"/><path d="M885 365h30M900 350v30" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g></g>
+<g opacity=".72"><circle cx="205" cy="525" r="8" fill="#7c3aed"/><circle cx="230" cy="550" r="5" fill="#0d9488"/><circle cx="1005" cy="145" r="7" fill="#f59e0b"/></g>
+</svg>
