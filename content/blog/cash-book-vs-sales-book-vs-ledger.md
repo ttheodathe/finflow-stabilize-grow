@@ -29,6 +29,7 @@ The distinction matters when a business sells goods on credit, receives a deposi
 A sales book is a record of sales made by the business. Depending on the accounting system, it may focus on credit sales, while cash sales may be summarized through a cash register or cash receipts record.
 
 Useful sales information includes:
+
 - Date of sale
 - Invoice or receipt reference
 - Customer
@@ -45,6 +46,7 @@ For a small shop, a daily sales register can include both immediately paid and u
 A cash book records movements in the business's cash and bank accounts. It can include receipts from customers, payments to suppliers, bank charges, owner contributions, and other transactions that affect cash or bank balances.
 
 A simple cash book entry may include:
+
 - Transaction date
 - Receipt or payment reference
 - Description
@@ -71,6 +73,7 @@ When the customer later pays, that receipt is recorded as a separate event. It r
 The general ledger groups journal entries into accounts such as cash, bank, accounts receivable, sales revenue, inventory, cost of goods sold, and operating expenses.
 
 It helps answer questions such as:
+
 - How much revenue has been recorded?
 - What is the balance of accounts receivable?
 - How much cash or bank balance is recorded?
