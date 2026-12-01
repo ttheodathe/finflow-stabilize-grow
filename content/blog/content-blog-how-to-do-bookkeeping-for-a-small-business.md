@@ -15,6 +15,8 @@ tags:
   - financial management
 featured: false
 draft: false
+coverImage: "/images/blog/how-to-do-bookkeeping-for-a-small-business.svg"
+coverImageAlt: "A small-business bookkeeping ledger linking daily entries, reconciled records, and monthly review."
 ---
 
 # How to Do Bookkeeping for a Small Business: Step-by-Step Guide
