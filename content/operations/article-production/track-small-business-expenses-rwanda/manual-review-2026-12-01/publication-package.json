@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_PREPARED_FOR_EDITORIAL_REVIEW",
+  "generatedAt": "2026-12-01T13:20:00.000Z",
+  "wordCount": 1284,
+  "h2Count": 9,
+  "brief": {
+    "title": "How to Track Small Business Expenses: A Simple Daily Method",
+    "targetQuery": "track small business expenses",
+    "relatedQueries": [
+      "record business expenses",
+      "small business expense tracking Rwanda",
+      "business expense categories",
+      "daily expense record"
+    ],
+    "searchIntent": "Informational how-to with light tool-seeking intent",
+    "audience": "Owner-operated micro and small businesses in Rwanda",
+    "articleAngle": "A daily expense-capture habit for small payments, using RWF examples and scoped Rwanda recordkeeping context",
+    "sources": [
+      "https://www.rra.gov.rw/en/taxes-fees/domestic-taxes/income-tax/personal-income-tax-pit-1",
+      "https://www.finflowtrack.com/pricing"
+    ],
+    "internalLinks": [
+      "how-to-keep-track-of-business-expenses",
+      "weekly-expense-tracking-for-freelancers",
+      "track-product-sales-in-excel",
+      "/pricing"
+    ],
+    "duplicateRisk": "REVIEW_REQUIRED — close topical neighbor exists; local intent differentiation is proposed but GSC query/page overlap has not been checked."
+  },
+  "quality": {
+    "wordCountPass": true,
+    "minimumWordCount": 1200,
+    "structurePass": true,
+    "sourceLinksPresent": true,
+    "internalLinksPresent": true,
+    "automatedOriginalityScreen": "NOT_RUN",
+    "GSCOpportunityVerification": "NOT_RUN",
+    "semanticFactCheck": "HUMAN_REVIEW_REQUIRED",
+    "wordCountMethod": "Unicode word-token count over Markdown body, excluding frontmatter"
+  },
+  "blockers": [
+    "AUTOMATED_ORIGINALITY_SCREEN_NOT_RUN",
+    "CURRENT_GSC_QUERY_AND_LANDING_PAGE_OVERLAP_NOT_VERIFIED",
+    "EXACT_REVISION_HUMAN_APPROVAL_REQUIRED",
+    "APPROVED_AUTHOR_REQUIRED",
+    "PUBLICATION_DATE_MUST_BE_ASSIGNED_AT_PUBLICATION",
+    "PRODUCTION_BUILD_AND_PUBLIC_URL_VERIFICATION_REQUIRED"
+  ],
+  "publicationReadiness": {
+    "status": "BLOCKED_PENDING_APPROVED_AUTHOR_AND_PUBLICATION_DATE",
+    "missingFields": ["approved_author", "publication_date_at_publish_step"]
+  },
+  "publication": {
+    "status": "DISABLED",
+    "productionWriteAllowed": false,
+    "publishEnabled": false
+  }
+}
