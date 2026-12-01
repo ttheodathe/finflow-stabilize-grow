@@ -52,18 +52,18 @@ Keep personal spending separate from business spending. If a payment has both pe
 Use the same short process each day.
 
 1. **Record it when you pay.** Add the transaction as close to the payment as practical. Do not rely on remembering it later.
-2. **Write the essential details.** Record the date, amount and currency, what the payment was for, and how you paid (cash, mobile money, bank, or card).
-3. **Keep supporting proof.** Save a receipt, supplier invoice, or payment confirmation when available. If you do not receive a document, write a clear note explaining the transaction. Do not create or guess a receipt.
-4. **Check before closing.** Compare the day's entries with the cash and payment activity you can review. Add any genuine business payment you missed while the details are still fresh.
-5. **Review once a week.** Look at totals and repeated costs. The purpose is to understand the spending, not simply to make the list longer.
+1. **Write the essential details.** Record the date, amount and currency, what the payment was for, and how you paid (cash, mobile money, bank, or card).
+1. **Keep supporting proof.** Save a receipt, supplier invoice, or payment confirmation when available. If you do not receive a document, write a clear note explaining the transaction. Do not create or guess a receipt.
+1. **Check before closing.** Compare the day's entries with the cash and payment activity you can review. Add any genuine business payment you missed while the details are still fresh.
+1. **Review once a week.** Look at totals and repeated costs. The purpose is to understand the spending, not simply to make the list longer.
 
 A basic record could look like this:
 
-| Date | Description | Category | Amount (RWF) | Payment method | Proof or note |
-| --- | --- | --- | ---: | --- | --- |
-| 1 Dec | Transport to customer | Transport | 1,500 | Cash | Customer visit |
-| 1 Dec | Business airtime | Phone and data | 2,000 | Mobile money | Payment confirmation |
-| 1 Dec | Packaging for orders | Packaging | 3,000 | Cash | Supplier note |
+| Date  | Description           | Category        | Amount (RWF) | Payment method | Proof or note          |
+| ----- | --------------------- | --------------- | -----------: | -------------- | ---------------------- |
+| 1 Dec | Transport to customer | Transport       |        1,500 | Cash           | Customer visit         |
+| 1 Dec | Business airtime      | Phone and data  |        2,000 | Mobile money   | Payment confirmation   |
+| 1 Dec | Packaging for orders  | Packaging       |        3,000 | Cash           | Supplier note          |
 
 Choose categories that make sense for your business and use them consistently. You do not need dozens of categories to get started.
 
@@ -91,11 +91,11 @@ Read the current [RRA guidance on personal income tax and simplified accounting]
 
 The best tool is the one you can use consistently and check when needed.
 
-| Tool | Advantages | Limitations |
-| --- | --- | --- |
-| Notebook | Low cost, quick to start, works without a device | Totals and searches take time; pages can be lost |
-| Spreadsheet | Flexible; can calculate totals and filter entries | You must maintain the layout and formulas |
-| Accounting software | Can keep expenses alongside other business records and reports | Features, limits, and availability vary by product and plan |
+| Tool                | Advantages                                                     | Limitations                                                   |
+| ------------------- | -------------------------------------------------------------- | ------------------------------------------------------------- |
+| Notebook             | Low cost, quick to start, works without a device               | Totals and searches take time; pages can be lost               |
+| Spreadsheet          | Flexible; can calculate totals and filter entries              | You must maintain the layout and formulas                      |
+| Accounting software  | Can keep expenses alongside other business records and reports | Features, limits, and availability vary by product and plan   |
 
 If you use a notebook, give each transaction its own line and total the entries regularly. If you use a spreadsheet, keep the same columns and avoid changing category names from week to week.
 
