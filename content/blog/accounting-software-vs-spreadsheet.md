@@ -14,6 +14,8 @@ tags:
   - bookkeeping
 draft: false
 featured: false
+coverImage: "/images/blog/accounting-software-vs-spreadsheet.svg"
+coverImageAlt: "A side-by-side illustration comparing a manual spreadsheet with accounting software dashboards."
 ---
 
 # Accounting Software vs. Spreadsheet: When Should a Small Business Switch?
