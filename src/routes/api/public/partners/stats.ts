@@ -39,10 +39,7 @@ export const Route = createFileRoute("/api/public/partners/stats")({
             .select("business_name, referral_code, status, commission_rate")
             .eq("id", partnerId)
             .maybeSingle(),
-          admin
-            .from("partner_referral_clicks")
-            .select("visitor_id")
-            .eq("partner_id", partnerId),
+          admin.from("partner_referral_clicks").select("visitor_id").eq("partner_id", partnerId),
           admin
             .from("partner_referral_attributions")
             .select("id", { count: "exact", head: true })
