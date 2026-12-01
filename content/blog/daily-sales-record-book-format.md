@@ -14,6 +14,8 @@ tags:
   - cash sales
 draft: false
 featured: false
+coverImage: "/images/blog/daily-sales-record-book-format.svg"
+coverImageAlt: "A daily sales register showing transaction rows and a checked end-of-day total."
 ---
 
 # Daily Sales Record Book Format: What to Write and How to Use It
