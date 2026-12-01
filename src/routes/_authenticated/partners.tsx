@@ -213,7 +213,11 @@ function PartnersPage() {
         />
       </div>
 
-      <p className="text-xs text-muted-foreground">Views are distinct visitors who arrived through your referral link. Clicks count tracked referral-link visits. Upgrades count distinct referred companies with a successful paid order; repeat billing cycles do not increase this number.</p>
+      <p className="text-xs text-muted-foreground">
+        Views are distinct visitors who arrived through your referral link. Clicks count tracked
+        referral-link visits. Upgrades count distinct referred companies with a successful paid
+        order; repeat billing cycles do not increase this number.
+      </p>
 
       <Card>
         <CardHeader>
