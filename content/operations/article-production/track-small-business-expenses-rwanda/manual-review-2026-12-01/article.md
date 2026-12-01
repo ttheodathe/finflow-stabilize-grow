@@ -59,11 +59,11 @@ Use the same short process each day.
 
 A basic record could look like this:
 
-| Date  | Description           | Category        | Amount (RWF) | Payment method | Proof or note          |
-| ----- | --------------------- | --------------- | -----------: | -------------- | ---------------------- |
-| 1 Dec | Transport to customer | Transport       |        1,500 | Cash           | Customer visit         |
-| 1 Dec | Business airtime      | Phone and data  |        2,000 | Mobile money   | Payment confirmation   |
-| 1 Dec | Packaging for orders  | Packaging       |        3,000 | Cash           | Supplier note          |
+| Date  | Description           | Category       | Amount (RWF) | Payment method | Proof or note          |
+| ----- | --------------------- | -------------- | -----------: | -------------- | ---------------------- |
+| 1 Dec | Transport to customer | Transport      |        1,500 | Cash           | Customer visit         |
+| 1 Dec | Business airtime      | Phone and data |        2,000 | Mobile money   | Payment confirmation   |
+| 1 Dec | Packaging for orders  | Packaging      |        3,000 | Cash           | Supplier note          |
 
 Choose categories that make sense for your business and use them consistently. You do not need dozens of categories to get started.
 
@@ -93,9 +93,9 @@ The best tool is the one you can use consistently and check when needed.
 
 | Tool                | Advantages                                                     | Limitations                                                   |
 | ------------------- | -------------------------------------------------------------- | ------------------------------------------------------------- |
-| Notebook             | Low cost, quick to start, works without a device               | Totals and searches take time; pages can be lost               |
-| Spreadsheet          | Flexible; can calculate totals and filter entries              | You must maintain the layout and formulas                      |
-| Accounting software  | Can keep expenses alongside other business records and reports | Features, limits, and availability vary by product and plan   |
+| Notebook            | Low cost, quick to start, works without a device               | Totals and searches take time; pages can be lost              |
+| Spreadsheet         | Flexible; can calculate totals and filter entries              | You must maintain the layout and formulas                     |
+| Accounting software | Can keep expenses alongside other business records and reports | Features, limits, and availability vary by product and plan   |
 
 If you use a notebook, give each transaction its own line and total the entries regularly. If you use a spreadsheet, keep the same columns and avoid changing category names from week to week.
 
