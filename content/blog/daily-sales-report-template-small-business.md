@@ -1,10 +1,10 @@
 ---
-title: "Daily Sales Report for a Small Business: Template and Example"
+title: "Daily Sales Report Template for Small Business"
 description: "Build a useful daily sales report for your small business. See what to include, a worked example, spreadsheet formulas, and end-of-day checks."
 slug: "daily-sales-report-template-small-business"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-11-27"
+updatedAt: "2026-12-02"
 category: "small-business-finance"
 tags:
   - daily sales report
@@ -20,7 +20,7 @@ coverImage: "/images/blog/daily-sales-report-template-small-business.svg"
 coverImageAlt: "A daily sales report with item rows, payment totals, and a summary chart."
 ---
 
-# Daily Sales Report for a Small Business: Template and Example
+# Daily Sales Report Template for Small Business
 
 A daily sales report gives a business owner a clear summary of what happened during a trading day: how much was sold, which products or services contributed to sales, how customers paid, what remains unpaid, and whether the recorded cash agrees with the amount counted.
 
