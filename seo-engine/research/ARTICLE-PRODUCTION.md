@@ -106,30 +106,3 @@ activation. No user-level tracking or personal visitor data is added by this sta
 4. Select and test a provider endpoint/model. Do not set a paid API key or enable generation without explicit budget approval.
 5. Run Scheduler 3 against genuine page-level GSC and GA4 data and independently read back article snapshots.
 6. Keep the feature in draft-only mode until the acceptance checks pass.
-
-## 30-day editorial calendar and scheduled release
-
-The 30-day calendar is committed at
-`content/operations/editorial-calendar/30-day-calendar.md`; the publisher reads its
-machine-readable release slots from `content/operations/editorial-calendar/publishing-schedule.json`.
-The period is December 3, 2026 through January 1, 2027. Releases are targeted for 05:00
-Africa/Kigali (03:00 UTC) on the six dates specified in that file.
-
-The scheduled publisher checks the calendar in Kigali time and passes the exact expected
-slug and date to the production Edge Function. A queued approval for a different slug is
-not substituted. The existing authenticated exact-revision approval, approved-author
-allowlist, minimum content validation, complete production build, Vercel deployment
-check, public URL, canonical, indexability, and sitemap verification remain mandatory.
-Only one next-in-line calendar article should be approved at a time.
-
-The workflow remains disabled unless repository variable
-`ARTICLE_PUBLISHING_ENABLED` is set to `true`. The production
-`seo-article-publisher` Supabase Edge Function must also be redeployed with the
-`schedule` event added to its GitHub OIDC allowlist. This repository change does not
-change repository variables, deploy the function, approve article revisions, or
-publish content. GitHub scheduled events are best-effort rather than an exact-time SLA.
-
-The Stage C research/drafting pipeline remains draft-only. Stage D scheduled release is
-a separate path and cannot bypass source checks, authenticated exact-revision approval,
-author allowlisting, build validation, or public URL verification.
-
