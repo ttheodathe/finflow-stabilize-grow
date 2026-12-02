@@ -5,9 +5,39 @@ const supabase = _sb as any; // untyped-db
 
 export type NextRoute =
   | { to: "/auth"; search: { mode: "login" } }
-  | { to: "/verify-email"; search: { email?: string } }
+  | { to: "/verify-email" }
   | { to: "/onboarding" }
   | { to: "/dashboard" };
+
+const PENDING_VERIFICATION_EMAIL_KEY = "finflow:pending-verification-email";
+
+/** Keep the resend address in this tab, never in a URL or analytics payload. */
+export function rememberVerificationEmail(email?: string | null): void {
+  if (typeof window === "undefined" || !email?.trim()) return;
+  try {
+    window.sessionStorage.setItem(PENDING_VERIFICATION_EMAIL_KEY, email.trim());
+  } catch {
+    // Verification still works when storage is unavailable; only resend is affected.
+  }
+}
+
+export function getPendingVerificationEmail(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage.getItem(PENDING_VERIFICATION_EMAIL_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function clearPendingVerificationEmail(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(PENDING_VERIFICATION_EMAIL_KEY);
+  } catch {
+    // Nothing else depends on this local convenience value.
+  }
+}
 
 /**
  * Ground-truth check: has the user completed onboarding?
@@ -93,7 +123,8 @@ export async function getPendingPlan(
 export async function resolveNextRoute(user: User | null): Promise<NextRoute> {
   if (!user) return { to: "/auth", search: { mode: "login" } };
   if (!user.email_confirmed_at) {
-    return { to: "/verify-email", search: { email: user.email ?? undefined } };
+    rememberVerificationEmail(user.email);
+    return { to: "/verify-email" };
   }
   const done = await hasCompletedOnboarding(user.id);
   return done ? { to: "/dashboard" } : { to: "/onboarding" };
