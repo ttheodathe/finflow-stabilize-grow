@@ -26,7 +26,7 @@ async function verifyPublisherIdentity(request: Request) {
     "ttheodathe/finflow-stabilize-grow/.github/workflows/seo-publisher.yml@refs/heads/main";
 
   const { payload } = await jwtVerify(token, jwks, { issuer, audience });
-  const allowedEvents = ["workflow_dispatch"];
+  const allowedEvents = ["workflow_dispatch", "schedule"];
   if (
     payload.repository !== allowedRepository ||
     String(payload.repository_id || "") !== allowedRepositoryId ||
@@ -44,8 +44,9 @@ async function verifyPublisherIdentity(request: Request) {
 Deno.serve(async (request: Request) => {
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
+  let identity: Awaited<ReturnType<typeof verifyPublisherIdentity>>;
   try {
-    await verifyPublisherIdentity(request);
+    identity = await verifyPublisherIdentity(request);
   } catch (error) {
     return json(
       { error: error instanceof Error ? error.message : "Publisher identity rejected" },
@@ -76,12 +77,30 @@ Deno.serve(async (request: Request) => {
     const claimId = typeof body.claimId === "string" ? body.claimId : "";
     if (!/^[0-9a-f-]{36}$/i.test(claimId)) return json({ error: "Invalid claim id" }, 400);
 
+    const isScheduled = String(identity.event_name || "") === "schedule";
+    const expectedSlug = typeof body.expectedSlug === "string" ? body.expectedSlug : "";
+    const scheduledDate = typeof body.scheduledDate === "string" ? body.scheduledDate : "";
+    if (
+      isScheduled &&
+      (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(expectedSlug) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(scheduledDate) ||
+        scheduledDate !== new Date().toISOString().slice(0, 10))
+    ) {
+      return json({ error: "Scheduled publishing requires today's calendar date and its exact expected slug." }, 400);
+    }
+
     const { data, error } = await admin.rpc("seo_ops_claim_next_article_for_publication", {
       p_claim_id: claimId,
     });
     if (error)
       return json({ error: "Publication claim failed", code: error.code || "CLAIM_FAILED" }, 409);
     if (!data) return json({ claimed: false });
+
+    // The database claim has a 20-minute lease. On a slug mismatch, let that
+    // lease expire and publish nothing; never substitute another calendar item.
+    if (isScheduled && data.slug !== expectedSlug) {
+      return json({ claimed: false, reason: "APPROVED_QUEUE_SLUG_DOES_NOT_MATCH_TODAYS_CALENDAR_SLOT" });
+    }
 
     // The claim RPC returns only an author already verified against the private active allowlist.
     return json({
