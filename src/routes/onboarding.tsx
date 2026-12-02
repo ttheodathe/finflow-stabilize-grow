@@ -84,41 +84,60 @@ function OnboardingPage() {
   // Resume from the last incomplete step instead of restarting.
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const [progressRes, memberRes, profileRes] = await Promise.all([
-        supabase.from("onboarding_progress").select("*").eq("user_id", user.id).maybeSingle(),
-        supabase
-          .from("company_members")
-          .select("company_id")
-          .eq("user_id", user.id)
-          .limit(1)
-          .maybeSingle(),
-        supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
-      ]);
-      if (cancelled) return;
+    setResuming(true);
+    setResumeError("");
 
-      if (memberRes.data) {
-        // Ground truth: user already has a company. Onboarding is done.
-        navigate({ to: "/dashboard" });
-        return;
+    async function resumeSetup() {
+      try {
+        const [progressRes, memberRes, profileRes] = await Promise.all([
+          supabase.from("onboarding_progress").select("*").eq("user_id", user.id).maybeSingle(),
+          supabase
+            .from("company_members")
+            .select("company_id")
+            .eq("user_id", user.id)
+            .limit(1)
+            .maybeSingle(),
+          supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
+        ]);
+        if (cancelled) return;
+
+        // A failed membership lookup is not proof that the user has no
+        // workspace. Stop here rather than accidentally creating a duplicate.
+        if (progressRes.error || memberRes.error || profileRes.error) {
+          throw new Error("Setup data could not be loaded");
+        }
+
+        if (memberRes.data) {
+          navigate({ to: "/dashboard", replace: true });
+          return;
+        }
+
+        if (profileRes.data?.full_name && !fullName) {
+          setFullName(profileRes.data.full_name);
+        }
+
+        const p = progressRes.data;
+        let nextStep: Step = "profile";
+        if (p?.company_completed) nextStep = "plan";
+        else if (p?.profile_completed || profileRes.data?.full_name) nextStep = "company";
+        setStep(nextStep);
+        setResuming(false);
+      } catch (error) {
+        if (cancelled) return;
+        console.error("[onboarding] Could not resume setup:", error);
+        setResumeError(
+          "We couldn't load your saved setup. Your information has not been changed. Please try again.",
+        );
+        setResuming(false);
       }
+    }
 
-      if (profileRes.data?.full_name && !fullName) {
-        setFullName(profileRes.data.full_name);
-      }
-
-      const p = progressRes.data;
-      let nextStep: Step = "profile";
-      if (p?.company_completed) nextStep = "plan";
-      else if (p?.profile_completed || profileRes.data?.full_name) nextStep = "company";
-      setStep(nextStep);
-      setResuming(false);
-    })();
+    void resumeSetup();
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user.id]);
+  }, [user.id, resumeAttempt]);
 
   async function saveCompany(): Promise<boolean> {
     if (!companyName.trim()) {
