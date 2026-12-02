@@ -185,12 +185,17 @@ function OnboardingPage() {
       setSaving(false);
       return void toast.error(error.message);
     }
-    await supabase
+    const { error: progressError } = await supabase
       .from("onboarding_progress")
       .upsert(
         { user_id: user.id, profile_completed: true, current_step: "company" },
         { onConflict: "user_id" },
       );
+    if (progressError) {
+      setSaving(false);
+      console.error("[onboarding] Could not save profile progress:", progressError);
+      return void toast.error("We couldn't save your setup progress. Please try again.");
+    }
     if (typeof window !== "undefined") localStorage.setItem("onboardingGoal", goal);
     await createCompanyThenContinue();
   }
@@ -314,6 +319,21 @@ function OnboardingPage() {
         {resuming ? (
           <div className="flex items-center justify-center py-24 text-muted-foreground">
             <Loader2 className="h-5 w-5 animate-spin mr-2" /> Loading your setup…
+          </div>
+        ) : resumeError ? (
+          <div
+            role="alert"
+            className="mx-auto max-w-md rounded-2xl border bg-card p-6 text-center shadow-elevated"
+          >
+            <h1 className="text-xl font-semibold">Your setup couldn't load</h1>
+            <p className="mt-2 text-sm text-muted-foreground">{resumeError}</p>
+            <Button
+              type="button"
+              className="mt-5 w-full"
+              onClick={() => setResumeAttempt((attempt) => attempt + 1)}
+            >
+              Try again
+            </Button>
           </div>
         ) : (
           <>
