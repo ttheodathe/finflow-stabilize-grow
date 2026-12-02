@@ -39,9 +39,9 @@ import { PLANS, type PlanKey } from "@/lib/paddle/config";
  * drift from what each plan actually unlocks.
  */
 
-const PAGE_TITLE = "FinFlow Track Features — Invoicing, Sales, Inventory & Accounting";
+const PAGE_TITLE = "FinFlow Track Features: Invoicing, Inventory & Accounting";
 const PAGE_DESC =
-  "Explore FinFlow Track features for small businesses: multi-product quick sales, inventory tracking, invoicing, payment recording, expenses and financial reports.";
+  "Explore invoicing, expenses, quick sales, inventory, and financial reports for small businesses. Check which features are included in each plan.";
 
 export const Route = createFileRoute("/features")({
   component: FeaturesPage,
