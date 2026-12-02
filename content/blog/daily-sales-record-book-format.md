@@ -1,10 +1,10 @@
 ---
-title: "Daily Sales Record Book Format: A Practical Small Business Template"
+title: "Daily Sales Record Book Format: Business Template"
 description: "See what to write in a daily sales record book, how to total sales, track unpaid transactions, and review cash and digital payments."
 slug: "daily-sales-record-book-format"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-11-27"
+updatedAt: "2026-12-02"
 category: "small-business-finance"
 tags:
   - daily sales record book format
@@ -18,7 +18,7 @@ coverImage: "/images/blog/daily-sales-record-book-format.svg"
 coverImageAlt: "A daily sales register showing transaction rows and a checked end-of-day total."
 ---
 
-# Daily Sales Record Book Format: What to Write and How to Use It
+# Daily Sales Record Book Format for Small Business
 
 A daily sales record book should make it easy to answer four questions: what did the business sell, how much was charged, how much has been received, and what remains unpaid?
 
