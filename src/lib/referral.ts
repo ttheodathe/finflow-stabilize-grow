@@ -37,17 +37,27 @@ export function setPendingReferralCode(code: string | null): void {
   localStorage.setItem(PENDING_REFERRAL_KEY, code.trim().toLowerCase());
 }
 
-export async function validateReferralCode(code: string): Promise<boolean> {
-  const normalized = code.trim().toLowerCase();
-  if (!/^[a-z0-9-]{1,32}$/.test(normalized)) return false;
+export type ReferralCodeStatus = "valid" | "invalid" | "unavailable";
 
-  const response = await fetch(
-    `/api/public/partners/track-click?code=${encodeURIComponent(normalized)}`,
-    { method: "GET", headers: { Accept: "application/json" }, cache: "no-store" },
-  );
-  if (!response.ok) return false;
-  const result = (await response.json()) as { valid?: boolean };
-  return result.valid === true;
+/**
+ * Referral checks are informational only. Network/API failures are distinct
+ * from an invalid code so a temporary outage is never presented as a typo.
+ */
+export async function validateReferralCode(code: string): Promise<ReferralCodeStatus> {
+  const normalized = code.trim().toLowerCase();
+  if (!/^[a-z0-9-]{1,32}$/.test(normalized)) return "invalid";
+
+  try {
+    const response = await fetch(
+      `/api/public/partners/track-click?code=${encodeURIComponent(normalized)}`,
+      { method: "GET", headers: { Accept: "application/json" }, cache: "no-store" },
+    );
+    if (!response.ok) return "unavailable";
+    const result = (await response.json()) as { valid?: boolean };
+    return result.valid === true ? "valid" : "invalid";
+  } catch {
+    return "unavailable";
+  }
 }
 
 export function clearPendingReferralCode(): void {
