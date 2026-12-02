@@ -7,7 +7,12 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/forgot-password")({
-  head: () => ({ meta: [{ title: "Reset password — FinFlow Track" }] }),
+  head: () => ({
+    meta: [
+      { title: "Reset password — FinFlow Track" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: ForgotPassword,
 });
 
