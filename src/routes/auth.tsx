@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { resolveNextRoute } from "@/lib/auth-flow";
+import { rememberVerificationEmail, resolveNextRoute } from "@/lib/auth-flow";
 import {
   clearOAuthSignupAttempt,
   rememberOAuthSignupAttempt,
@@ -15,7 +15,6 @@ import {
   trackEventOnce,
   wasAccountCreatedDuringAttempt,
 } from "@/lib/analytics";
-import { rememberVerificationEmail } from "@/lib/auth-flow";
 import {
   getPendingReferralCode,
   setPendingReferralCode,
