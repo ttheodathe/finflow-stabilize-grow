@@ -37,6 +37,21 @@ function getSafeNextPath(value?: string): string | null {
   return value;
 }
 
+function getAuthenticationErrorMessage(error: unknown, mode: "login" | "signup"): string {
+  const message = error instanceof Error ? error.message : "Authentication failed";
+  const indicatesExistingAccount =
+    /already registered|already exists|user exists|email.*taken|email.*already|user_already_exists|duplicate key/i.test(
+      message,
+    );
+
+  // Never confirm whether an email already belongs to an account.
+  if (mode === "signup" && indicatesExistingAccount) {
+    return "We couldn't complete that signup request. Try signing in or requesting a password reset.";
+  }
+
+  return message;
+}
+
 const searchSchema = z.object({
   mode: z.enum(["login", "signup"]).optional().default("login"),
   plan: z.enum(["free", "starter", "pro", "business", "enterprise"]).optional(),
@@ -247,7 +262,7 @@ function AuthPage() {
         }
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Authentication failed");
+      toast.error(getAuthenticationErrorMessage(err, mode));
     } finally {
       setLoading(false);
     }
