@@ -86,7 +86,13 @@ Deno.serve(async (request: Request) => {
         !/^\d{4}-\d{2}-\d{2}$/.test(scheduledDate) ||
         scheduledDate !== new Date().toISOString().slice(0, 10))
     ) {
-      return json({ error: "Scheduled publishing requires today's calendar date and its exact expected slug." }, 400);
+      return json(
+        {
+          error:
+            "Scheduled publishing requires today's calendar date and its exact expected slug.",
+        },
+        400,
+      );
     }
 
     const { data, error } = await admin.rpc("seo_ops_claim_next_article_for_publication", {
@@ -99,7 +105,10 @@ Deno.serve(async (request: Request) => {
     // The database claim has a 20-minute lease. On a slug mismatch, let that
     // lease expire and publish nothing; never substitute another calendar item.
     if (isScheduled && data.slug !== expectedSlug) {
-      return json({ claimed: false, reason: "APPROVED_QUEUE_SLUG_DOES_NOT_MATCH_TODAYS_CALENDAR_SLOT" });
+      return json({
+        claimed: false,
+        reason: "APPROVED_QUEUE_SLUG_DOES_NOT_MATCH_TODAYS_CALENDAR_SLOT",
+      });
     }
 
     // The claim RPC returns only an author already verified against the private active allowlist.
