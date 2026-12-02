@@ -206,6 +206,7 @@ function AuthPage() {
         });
         if (error) throw error;
         if (data.user) trackEvent("auth_completed", { method: "email", mode: "signup" });
+        if (data.user) trackEvent("sign_up", { method: "email" });
         // If Supabase requires email confirmation there is no session yet.
         if (!data.session) {
           toast.success("Account created — check your email to verify.");
