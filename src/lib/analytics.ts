@@ -38,6 +38,16 @@ export function rememberOAuthSignupAttempt(): number | null {
   }
 }
 
+/** Clear the current tab's Google signup marker when OAuth cannot start. */
+export function clearOAuthSignupAttempt(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(OAUTH_SIGNUP_ATTEMPT_STORAGE_KEY);
+  } catch {
+    // Ignore storage restrictions; no signup will be counted without a marker.
+  }
+}
+
 /** Consume the current tab's Google signup attempt marker exactly once. */
 export function consumeOAuthSignupAttempt(): number | null {
   if (typeof window === "undefined") return null;
