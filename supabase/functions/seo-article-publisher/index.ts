@@ -88,8 +88,7 @@ Deno.serve(async (request: Request) => {
     ) {
       return json(
         {
-          error:
-            "Scheduled publishing requires today's calendar date and its exact expected slug.",
+          error: "Scheduled publishing requires today's calendar date and its exact expected slug.",
         },
         400,
       );
