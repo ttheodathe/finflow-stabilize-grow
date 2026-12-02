@@ -1,10 +1,10 @@
 ---
 title: "How to Record Daily Sales for a Small Business"
-description: "Learn how to record daily sales, track products and quantities, mark payments, and keep small-business sales records organized without relying on scattered notebooks or spreadsheets."
+description: "Learn how to record daily sales, track products and quantities, record payments, and reconcile cash and digital totals at day-end."
 slug: "how-to-record-daily-sales-small-business"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-11-27"
+updatedAt: "2026-12-02"
 category: "small-business-finance"
 tags:
   - how to record daily sales
