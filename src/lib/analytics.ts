@@ -1,5 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 
+export const OAUTH_SIGNUP_ATTEMPT_STORAGE_KEY = "finflow:oauth-signup-attempt";
+
 type AnalyticsValue = string | number | boolean;
 type AnalyticsParams = Record<string, AnalyticsValue | Array<Record<string, AnalyticsValue>>>;
 
@@ -18,6 +20,56 @@ export function trackEvent(eventName: string, params: AnalyticsParams = {}): boo
   if (typeof window === "undefined" || typeof window.gtag !== "function") return false;
   window.gtag("event", eventName, params);
   return true;
+}
+
+/**
+ * Record the start of an explicit Google signup attempt. The timestamp stays
+ * in session storage and is used only to distinguish a newly created account
+ * from a returning user who selected the signup tab.
+ */
+export function rememberOAuthSignupAttempt(): number | null {
+  if (typeof window === "undefined") return null;
+  const startedAt = Date.now();
+  try {
+    window.sessionStorage.setItem(OAUTH_SIGNUP_ATTEMPT_STORAGE_KEY, String(startedAt));
+    return startedAt;
+  } catch {
+    return null;
+  }
+}
+
+/** Consume the current tab's Google signup attempt marker exactly once. */
+export function consumeOAuthSignupAttempt(): number | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(OAUTH_SIGNUP_ATTEMPT_STORAGE_KEY);
+    window.sessionStorage.removeItem(OAUTH_SIGNUP_ATTEMPT_STORAGE_KEY);
+    if (!raw) return null;
+    const startedAt = Number(raw);
+    return Number.isFinite(startedAt) ? startedAt : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Supabase's user creation timestamp is the reliable client-visible signal
+ * available after OAuth. Only count a signup when the user was created during
+ * this tab's explicit signup attempt. Be conservative: undercount rather than
+ * turn a returning user into a false acquisition.
+ */
+export function wasAccountCreatedDuringAttempt(
+  createdAt: string | undefined,
+  startedAt: number | null,
+  now = Date.now(),
+): boolean {
+  if (startedAt === null || !Number.isFinite(startedAt)) return false;
+  const elapsed = now - startedAt;
+  if (elapsed < 0 || elapsed > 30 * 60 * 1000) return false;
+
+  const createdAtMs = Date.parse(createdAt ?? "");
+  if (!Number.isFinite(createdAtMs)) return false;
+  return createdAtMs >= startedAt - 2 * 60 * 1000 && createdAtMs <= now + 2 * 60 * 1000;
 }
 
 /**
