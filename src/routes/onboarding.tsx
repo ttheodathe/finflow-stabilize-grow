@@ -26,7 +26,7 @@ export const Route = createFileRoute("/onboarding")({
   }),
   beforeLoad: async () => {
     const { data, error } = await supabase.auth.getUser();
-    if (error) {
+    if (error && error.name !== "AuthSessionMissingError") {
       throw new Error("We couldn't verify your sign-in. Refresh the page and try again.");
     }
     if (!data.user) throw redirect({ to: "/auth", search: { mode: "login" } });
