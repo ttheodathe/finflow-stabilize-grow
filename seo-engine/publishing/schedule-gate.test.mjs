@@ -68,3 +68,37 @@ test("rejects multiple releases on the same calendar date", () => {
     now: new Date("2026-12-09T03:00:00.000Z"),
   }), /Multiple publication slots/);
 });
+
+test("rejects an unsupported event instead of treating it as publishable", () => {
+  const result = getScheduleDecision({
+    calendar,
+    eventName: "push",
+    now: new Date("2026-12-09T03:00:00.000Z"),
+  });
+  assert.equal(result.run, false);
+  assert.equal(result.reason, "unsupported-event");
+});
+
+test("rejects a calendar configured with a different timezone", () => {
+  assert.throws(() => getScheduleDecision({
+    calendar: {
+      ...calendar,
+      period: { ...calendar.period, timeZone: "UTC" },
+    },
+    eventName: "schedule",
+    now: new Date("2026-12-09T03:00:00.000Z"),
+  }), /timezone is invalid/);
+});
+
+test("rejects a malformed slug in a due release slot", () => {
+  assert.throws(() => getScheduleDecision({
+    calendar: {
+      ...calendar,
+      releaseSlots: [
+        { date: "2026-12-09", slug: "../unexpected", operation: "EXISTING_ARTICLE_UPDATE" },
+      ],
+    },
+    eventName: "schedule",
+    now: new Date("2026-12-09T03:00:00.000Z"),
+  }), /invalid slug/);
+});
