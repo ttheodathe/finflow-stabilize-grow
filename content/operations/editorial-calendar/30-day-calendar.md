@@ -1,86 +1,155 @@
 # FinFlow Track: 30-Day SEO Content Calendar
 
-**Window:** December 3, 2026 – January 1, 2027 (30 days)  
-**Timezone:** Africa/Kigali  
-**Scheduled release time:** 05:00 Kigali (03:00 UTC)  
-**Release cadence:** Six existing-URL updates, with daily research, writing, QA, review, or measurement tasks between releases.
+**Window:** December 3, 2026 – January 1, 2027 (30 days)
+
+**Timezone:** Africa/Kigali
+
+**Scheduled release time:** 05:00 Kigali (03:00 UTC)
+
+**Release cadence:** Six existing-URL updates, supported by daily research, writing, QA, review,
+and measurement tasks.
 
 ## Editorial strategy
 
-The Search Console evidence favors refreshing pages that already receive impressions rather than creating 30 new URLs. This calendar prioritizes:
+Refresh pages that already receive Search Console impressions before creating new URLs.
+The evidence favors these six existing-page opportunities:
 
 1. **Free accounting software:** 1,084 impressions, 3 clicks, 0.277% CTR, average position 15.12.
 2. **Business expense tracking:** 978 impressions, 0 clicks, average position 30.4.
-3. **Overdue invoice follow-up:** rewrite the existing thin article at the same slug.
-4. **Accounts receivable management:** clarify aging and collection actions rather than publish another generic invoicing article.
-5. **Cash-flow forecasting:** improve the 13-week method and answer “how far ahead?” queries.
-6. **Invoice payment terms:** strengthen definitions and examples on the existing URL.
+3. **Overdue invoice follow-up:** rewrite the existing thin article at the same URL.
+4. **Accounts receivable:** clarify aging and collection actions instead of another generic invoice page.
+5. **Cash-flow forecasting:** strengthen the 13-week method and answer forecast-horizon questions.
+6. **Invoice payment terms:** improve definitions and practical examples on the existing URL.
 
-GSC evidence window for the recorded page/query figures: **August 29–November 29, 2026**. These figures are a prioritization baseline, not a ranking forecast. Do not invent keyword volumes or promise a ranking/CTR outcome.
+The GSC evidence window is August 29–November 29, 2026. These figures prioritize work; they do
+not guarantee rankings or a particular CTR. Do not invent search volumes.
 
 ## Publication schedule
 
-| Kigali date and time | Action | Existing URL |
-|---|---|---|
-| Dec 9, 2026 · 05:00 | Refresh free-accounting comparison | [/blog/free-accounting-software-for-small-business](https://www.finflowtrack.com/blog/free-accounting-software-for-small-business) |
-| Dec 14, 2026 · 05:00 | Refresh expense-tracking guide | [/blog/how-to-keep-track-of-business-expenses](https://www.finflowtrack.com/blog/how-to-keep-track-of-business-expenses) |
-| Dec 19, 2026 · 05:00 | Rewrite overdue-invoice follow-up guide on the same URL | [/blog/reducing-late-invoice-payments](https://www.finflowtrack.com/blog/reducing-late-invoice-payments) |
-| Dec 24, 2026 · 05:00 | Refresh accounts-receivable management | [/blog/accounts-receivable-management](https://www.finflowtrack.com/blog/accounts-receivable-management) |
-| Dec 29, 2026 · 05:00 | Refresh 13-week cash-flow forecasting guide | [/blog/cash-flow-forecasting-small-business](https://www.finflowtrack.com/blog/cash-flow-forecasting-small-business) |
-| Jan 1, 2027 · 05:00 | Refresh invoice payment terms | [/blog/invoice-payment-terms](https://www.finflowtrack.com/blog/invoice-payment-terms) |
+### December 9, 2026 — Free accounting software
+
+Refresh the existing comparison page:
+
+[Free Accounting Software for Small Business](https://www.finflowtrack.com/blog/free-accounting-software-for-small-business)
+
+The page has 1,084 impressions, 3 clicks, 0.277% CTR, and average position 15.12. Focus on the
+difference between genuinely free plans and trials, invoice and expense features, reporting,
+country availability, and plan limits.
+
+### December 14, 2026 — Business expense tracking
+
+Refresh the existing guide:
+
+[How to Track Business Expenses](https://www.finflowtrack.com/blog/how-to-keep-track-of-business-expenses)
+
+The page has 978 impressions and no clicks, with average position 30.4. Prioritize transaction
+capture, categorization, receipts, and a weekly review. Exclude business-bank-account comparison
+intent because it does not match this page's software and bookkeeping purpose.
+
+### December 19, 2026 — Overdue invoice follow-up
+
+Rewrite the existing thin guide without changing its URL:
+
+[How to Follow Up on Late Invoice Payments](https://www.finflowtrack.com/blog/reducing-late-invoice-payments)
+
+Build a practical guide around reminder timing and professional email templates. Do not create a
+competing late-payment URL or make unsupported legal claims.
+
+### December 24, 2026 — Accounts receivable management
+
+Refresh the existing guide:
+
+[Accounts Receivable Management](https://www.finflowtrack.com/blog/accounts-receivable-management)
+
+Add a clearly labeled aging example, collection priorities, and a repeatable weekly review. Keep
+this page distinct from the invoice payment terms guide.
+
+### December 29, 2026 — Cash-flow forecasting
+
+Refresh the existing 13-week guide:
+
+[Cash Flow Forecasting for Small Business](https://www.finflowtrack.com/blog/cash-flow-forecasting-small-business)
+
+Strengthen the worked 13-week example and answer how far ahead a small business should forecast.
+Label all illustrative numbers and assumptions.
+
+### January 1, 2027 — Invoice payment terms
+
+Refresh the existing guide:
+
+[Invoice Payment Terms](https://www.finflowtrack.com/blog/invoice-payment-terms)
+
+Clarify common terms, due-date examples, and how to choose understandable terms. Do not create
+separate near-duplicate Net 15, Net 30, or Net 60 articles.
 
 ## Daily execution calendar
 
-| Date | Work | Required output |
-|---|---|---|
-| Thu Dec 3 | Capture GSC baseline; verify target URLs, canonicals, titles, and content inventory. | Baseline snapshot and confirmed target list. |
-| Fri Dec 4 | Brief free-accounting comparison: free vs. trial, invoice/expense/report capabilities, country availability, plan limits. | Evidence-backed brief; competitor claims checked against current official pages. |
-| Sat Dec 5 | Revise the free-accounting comparison and add a useful comparison table. | Draft on the existing URL. |
-| Sun Dec 6 | Answer leading GSC questions near the top; add original visual/table and internal links. | Complete revised article. |
-| Mon Dec 7 | Fact-check current vendor details, product claims, links, metadata, and build validity. | QA-ready revision. |
-| Tue Dec 8 | Human review and exact-revision approval for Dec 9. Do not approve later articles early. | Hash-bound approval. |
-| Wed Dec 9 | **PUBLISH** free-accounting update at 05:00 Kigali. | Vercel deployment, public URL, canonical, and sitemap verified. |
-| Thu Dec 10 | Verify publication and decide whether indexing inspection/request is appropriate. | Verification log and preserved baseline. |
-| Fri Dec 11 | Brief expense guide around capture, categorization, evidence, and weekly review. | GSC-aligned outline. |
-| Sat Dec 12 | Revise the expense article for the core how-to queries; exclude bank-account comparison intent. | Draft on the existing URL. |
-| Sun Dec 13 | Add an expense-log example, receipt workflow, checklist, FAQs, and links. | Complete revised article. |
-| Mon Dec 14 | **PUBLISH** expense-tracking update at 05:00 Kigali. | Production URL, canonical, sitemap, and deployment verified. |
-| Tue Dec 15 | Check deployment and compare query mix with baseline. | Verification and intent observations. |
-| Wed Dec 16 | Rewrite the thin late-invoice article on its existing URL. | Full draft with reminder timing and professional templates. |
-| Thu Dec 17 | Add templates by invoice stage; avoid unsupported legal claims. | Reusable email templates, fact-checked. |
-| Fri Dec 18 | Complete source, tone, link, and slug QA; approve exact revision for Dec 19. | Hash-bound approval. |
-| Sat Dec 19 | **PUBLISH** overdue-invoice rewrite at 05:00 Kigali. | Production URL, canonical, sitemap, and deployment verified. |
-| Sun Dec 20 | Verify and strengthen contextual links from invoice terms and receivables guides. | Internal-link and deployment note. |
-| Mon Dec 21 | Brief receivables content around amount owed, age, and next collection action. | Aging-focused outline. |
-| Tue Dec 22 | Add illustrative aging buckets: current, 1–30, 31–60, 61–90, and 90+ days. | Worked table with checked arithmetic. |
-| Wed Dec 23 | Verify aging logic, receivables/payables distinction, FAQs, and links. | QA-complete, approved revision. |
-| Thu Dec 24 | **PUBLISH** receivables update at 05:00 Kigali. | Production URL, canonical, sitemap, and deployment verified. |
-| Fri Dec 25 | Brief cash-flow guide around the 13-week forecast and forecast horizon. | Forecast-focused outline; examples labeled illustrative. |
-| Sat Dec 26 | Add a weekly cash-in/cash-out example and variance-review method. | Revised draft on existing URL. |
-| Sun Dec 27 | Add setup checklist, concise answers, internal links, and original visual/table. | Complete article. |
-| Mon Dec 28 | Verify calculations, sources, links, metadata, and build; approve exact revision. | Hash-bound approval. |
-| Tue Dec 29 | **PUBLISH** cash-flow update at 05:00 Kigali. | Production URL, canonical, sitemap, and deployment verified. |
-| Wed Dec 30 | Revise invoice-terms guide with plain-language Net 15/30/60 examples. | Draft on existing URL. |
-| Thu Dec 31 | Validate definitions, date examples, links, and metadata; approve exact revision. | Hash-bound approval for Jan 1. |
-| Fri Jan 1 | **PUBLISH** invoice-terms update at 05:00 Kigali; record 30-day baseline and next-cycle recommendations. | Production verification and directional early-performance report. |
+### December 3–9: Free accounting software
+
+- **Dec 3:** Capture GSC baseline; confirm target URL, canonical, title, and existing article inventory.
+- **Dec 4:** Brief free-plan versus trial intent, invoice and expense features, reports, and plan limits.
+- **Dec 5:** Revise the comparison and add a useful, evidence-backed feature table.
+- **Dec 6:** Answer leading GSC questions near the top; add an original visual and relevant internal links.
+- **Dec 7:** Verify competitor details, FinFlow capabilities, sources, links, metadata, and build validity.
+- **Dec 8:** Complete human review and approve only the exact revision scheduled for December 9.
+- **Dec 9:** Publish the approved refresh at 05:00 Kigali; verify Vercel, URL, canonical, and sitemap.
+
+### December 10–15: Expense tracking
+
+- **Dec 10:** Verify the released page and preserve the pre-update GSC baseline.
+- **Dec 11:** Brief a workflow covering transaction capture, categorization, receipts, and weekly review.
+- **Dec 12:** Revise the page for core how-to queries; exclude bank-account comparison intent.
+- **Dec 13:** Add an expense-log example, receipt workflow, checklist, FAQs, and internal links.
+- **Dec 14:** Publish the approved refresh at 05:00 Kigali and verify the deployment and public URL.
+- **Dec 15:** Compare the query mix with the baseline and record intent observations.
+
+### December 16–20: Overdue invoice follow-up
+
+- **Dec 16:** Rewrite the existing thin article around reminder timing and professional messages.
+- **Dec 17:** Add templates for pre-due, due-date, 1–7 day, 8–30 day, and older overdue stages.
+- **Dec 18:** Check sources, tone, links, slug, and exact-revision approval.
+- **Dec 19:** Publish the approved rewrite at 05:00 Kigali and verify deployment and canonical.
+- **Dec 20:** Add or confirm contextual links from the invoice terms and receivables guides.
+
+### December 21–24: Accounts receivable
+
+- **Dec 21:** Brief the page around what is owed, how long it is outstanding, and the next action.
+- **Dec 22:** Add an illustrative aging table with current, 1–30, 31–60, 61–90, and 90+ day buckets.
+- **Dec 23:** Verify the example arithmetic, receivables/payables distinction, FAQs, and internal links.
+- **Dec 24:** Publish the approved refresh at 05:00 Kigali and verify deployment, canonical, and sitemap.
+
+### December 25–29: Cash-flow forecasting
+
+- **Dec 25:** Brief the article around the 13-week forecast and choosing a useful forecast horizon.
+- **Dec 26:** Add a weekly cash-in/cash-out example and a simple variance-review method.
+- **Dec 27:** Add a setup checklist, concise query answers, internal links, and an original visual.
+- **Dec 28:** Verify calculations, sources, links, metadata, and exact-revision approval.
+- **Dec 29:** Publish the approved refresh at 05:00 Kigali and verify deployment and public URL.
+
+### December 30–January 1: Invoice payment terms
+
+- **Dec 30:** Revise the guide with plain-language Net 15, Net 30, and Net 60 examples.
+- **Dec 31:** Verify definitions, date examples, links, metadata, and exact-revision approval.
+- **Jan 1:** Publish the approved refresh at 05:00 Kigali and record the 30-day execution baseline.
 
 ## Automated release rules
 
-- The repository publisher workflow checks this machine-readable calendar and runs only on the six release dates.
-- The release time is a GitHub Actions target, not a delivery SLA; GitHub may delay scheduled events.
-- The publisher can release only the exact article revision that has passed the existing authenticated editorial approval and active-author checks.
-- The scheduled publisher checks that the claimed slug matches the calendar's slug for that date. A mismatch results in no publication.
-- Keep only the next scheduled item approved in the queue. Approve each item after its full review, not weeks in advance.
-- The workflow remains gated by the repository variable `ARTICLE_PUBLISHING_ENABLED=true` and production GitHub OIDC identity verification.
-- The production Supabase Edge Function must be redeployed with scheduled-event authorization before scheduled runs can publish. A repository merge alone does not deploy that function or change repository variables.
-- If the exact article is not approved or the release checks fail, nothing is published. Do not bypass the approval gate to meet a date.
+- The publisher checks this machine-readable calendar and runs only on the six listed dates.
+- GitHub Actions targets 03:00 UTC, equivalent to 05:00 in Kigali. Scheduled runs may be delayed.
+- Only the exact article revision with authenticated editorial and active-author approval can publish.
+- The publisher checks that the approved slug matches the exact slug scheduled for that date.
+- Keep only the next scheduled article approved. Approve each revision after review, not weeks early.
+- The workflow requires the `ARTICLE_PUBLISHING_ENABLED=true` repository variable and production OIDC.
+- The production Supabase Edge Function must be redeployed with scheduled-event authorization.
+- If approval, build, deployment, or public URL checks fail, nothing is reported as published.
 
 ## Editorial and measurement standards
 
-- Preserve existing slugs and canonical URLs for refreshes.
-- Recheck competitor pricing, country availability, and product capabilities against current official sources immediately before approval.
-- Never claim unsupported FinFlow functionality. Use the verified capability guardrails in `content/operations/research/verified-product-capabilities.json`.
-- Use original tables, examples, or diagrams that help readers complete the task; do not add decorative stock images.
-- Add internal links only when contextually useful; use one clear, relevant product CTA.
-- Update `updatedAt` only after substantive changes. Do not add new URLs for topics already covered.
-- Track GSC impressions, clicks, CTR, and average position by page/query before and after release. Treat the first 30 days as an observation window, not proof of causation.
+- Preserve existing slugs and canonical URLs for all six refreshes.
+- Check competitor pricing, country availability, and product capabilities against official sources.
+- Never claim unsupported FinFlow functionality; use the verified capability guardrails.
+- Use original examples, tables, or diagrams that help readers complete the task.
+- Add internal links only when they are contextually useful and include one clear product CTA.
+- Update `updatedAt` only after substantive changes.
+- Measure GSC impressions, clicks, CTR, and average position by page and query.
+- Treat the first 30 days as an observation window, not proof that a specific revision caused a result.
