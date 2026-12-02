@@ -112,6 +112,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
+      statuses: read
     env:
       SEO_PUBLISHER_URL: https://zjaamxvqjiymgfujrtjm.supabase.co/functions/v1/seo-article-publisher
       SEO_PUBLISHER_AUDIENCE: finflowtrack-seo-publisher
