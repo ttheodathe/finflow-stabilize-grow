@@ -218,6 +218,7 @@ function RootComponent() {
               ? "signup"
               : "login";
           trackEvent("auth_completed", { method: provider, mode });
+          if (mode === "signup") trackEvent("sign_up", { method: provider });
         }
       }
       if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
