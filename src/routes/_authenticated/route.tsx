@@ -8,7 +8,11 @@ import {
 import { AppSidebar } from "@/components/app-sidebar";
 import { MobileHeader } from "@/components/mobile-header";
 import { NotificationBell } from "@/components/NotificationBell";
-import { hasCompletedOnboarding, getPendingPlan } from "@/lib/auth-flow";
+import {
+  hasCompletedOnboarding,
+  getPendingPlan,
+  rememberVerificationEmail,
+} from "@/lib/auth-flow";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -25,6 +29,7 @@ export const Route = createFileRoute("/_authenticated")({
     let user: Awaited<ReturnType<typeof supabase.auth.getUser>>["data"]["user"];
     try {
       const result = await supabase.auth.getUser();
+      if (result.error && result.error.name !== "AuthSessionMissingError") throw result.error;
       user = result.data.user;
     } catch (err) {
       console.error("[auth] Failed to check session — not treating as signed-out:", err);
@@ -42,12 +47,8 @@ export const Route = createFileRoute("/_authenticated")({
     }
 
     if (!user.email_confirmed_at) {
-      throw redirect({
-        to: "/verify-email",
-        search: {
-          email: user.email ?? undefined,
-        },
-      });
+      rememberVerificationEmail(user.email);
+      throw redirect({ to: "/verify-email" });
     }
 
     // A user is considered onboarded once they belong to at least one company.
