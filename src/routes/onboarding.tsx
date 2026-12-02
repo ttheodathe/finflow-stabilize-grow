@@ -18,12 +18,21 @@ import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/onboarding")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Set up your workspace — FinFlow Track" }] }),
+  head: () => ({
+    meta: [
+      { title: "Set up your workspace — FinFlow Track" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   beforeLoad: async () => {
-    const { data } = await supabase.auth.getUser();
+    const { data, error } = await supabase.auth.getUser();
+    if (error) {
+      throw new Error("We couldn't verify your sign-in. Refresh the page and try again.");
+    }
     if (!data.user) throw redirect({ to: "/auth", search: { mode: "login" } });
     if (!data.user.email_confirmed_at) {
-      throw redirect({ to: "/verify-email", search: { email: data.user.email ?? undefined } });
+      rememberVerificationEmail(data.user.email);
+      throw redirect({ to: "/verify-email" });
     }
     // If onboarding is already complete (company membership exists), never
     // show the wizard again — even after refresh, new tab, or re-login.
@@ -57,6 +66,8 @@ function OnboardingPage() {
   const [step, setStep] = useState<Step>("profile");
   const [saving, setSaving] = useState(false);
   const [resuming, setResuming] = useState(true);
+  const [resumeError, setResumeError] = useState("");
+  const [resumeAttempt, setResumeAttempt] = useState(0);
   const [goal, setGoal] = useState<Goal>("explore");
 
   const [fullName, setFullName] = useState<string>((user.user_metadata?.full_name as string) ?? "");
