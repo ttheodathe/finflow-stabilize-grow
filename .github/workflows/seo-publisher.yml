@@ -74,9 +74,8 @@ jobs:
     needs: schedule-gate
     if: >-
       needs.schedule-gate.outputs.run == 'true' &&
-      vars.ARTICLE_PUBLISHING_ENABLED == 'true' &&
       (
-        github.event_name == 'schedule' ||
+        (github.event_name == 'schedule' && vars.ARTICLE_PUBLISHING_ENABLED == 'true') ||
         (github.event_name == 'workflow_dispatch' && inputs.verify_production == true)
       )
     runs-on: ubuntu-latest
