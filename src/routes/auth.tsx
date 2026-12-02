@@ -119,7 +119,7 @@ function AuthPage() {
     async function redirectSignedInUser() {
       try {
         const { data, error } = await supabase.auth.getUser();
-        if (error) throw error;
+        if (error && error.name !== "AuthSessionMissingError") throw error;
         if (!data.user || cancelled) return;
 
         // Always enforce verification/onboarding before honoring a return path.
