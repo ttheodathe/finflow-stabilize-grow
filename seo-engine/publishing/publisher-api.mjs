@@ -51,10 +51,21 @@ if (action === "ping") {
   console.log("Publisher OIDC identity verified; no database or content changes made.");
 } else if (action === "claim") {
   const claimId = randomUUID();
-  const result = await callPublisher({ action: "claim", claimId });
+  const expectedSlug = process.env.PUBLISH_EXPECTED_SLUG || null;
+  const scheduledDate = process.env.PUBLISH_SCHEDULED_DATE || null;
+  const result = await callPublisher({
+    action: "claim",
+    claimId,
+    expectedSlug,
+    scheduledDate,
+  });
   if (!result.claimed) {
     await output("claimed", "false");
-    console.log("No editorially approved article is ready for publication.");
+    console.log(
+      result.reason
+        ? `No article published: ${result.reason}.`
+        : "No editorially approved article is ready for publication.",
+    );
   } else {
     await mkdir("seo-output", { recursive: true });
     await writeFile("seo-output/publisher-claim.json", JSON.stringify(result, null, 2), "utf8");
