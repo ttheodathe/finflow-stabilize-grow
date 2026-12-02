@@ -12,7 +12,7 @@ import { PLANS, PLAN_ORDER, type PlanKey, formatPlanPrice } from "@/lib/paddle/c
 import { getPolarProductId } from "@/lib/polar/config";
 import { toast } from "sonner";
 import { Loader2, Check, ArrowRight, Building2, CreditCard } from "lucide-react";
-import { hasCompletedOnboarding } from "@/lib/auth-flow";
+import { hasCompletedOnboarding, rememberVerificationEmail } from "@/lib/auth-flow";
 import { createFreeSubscription, createPendingSubscription } from "@/lib/billing.functions";
 import { trackEvent } from "@/lib/analytics";
 
