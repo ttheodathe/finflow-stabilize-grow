@@ -7,8 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { resolveNextRoute } from "@/lib/auth-flow";
-import { trackEvent } from "@/lib/analytics";
+import { rememberVerificationEmail, resolveNextRoute } from "@/lib/auth-flow";
+import {
+  clearOAuthSignupAttempt,
+  rememberOAuthSignupAttempt,
+  trackEvent,
+  trackEventOnce,
+  wasAccountCreatedDuringAttempt,
+} from "@/lib/analytics";
 import {
   getPendingReferralCode,
   setPendingReferralCode,
@@ -29,6 +35,21 @@ function getSafeNextPath(value?: string): string | null {
     return null;
   }
   return value;
+}
+
+function getAuthenticationErrorMessage(error: unknown, mode: "login" | "signup"): string {
+  const message = error instanceof Error ? error.message : "Authentication failed";
+  const indicatesExistingAccount =
+    /already registered|already exists|user exists|email.*taken|email.*already|user_already_exists|duplicate key/i.test(
+      message,
+    );
+
+  // Never confirm whether an email already belongs to an account.
+  if (mode === "signup" && indicatesExistingAccount) {
+    return "We couldn't complete that signup request. Try signing in or requesting a password reset.";
+  }
+
+  return message;
 }
 
 const searchSchema = z.object({
@@ -65,7 +86,9 @@ function AuthPage() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [referralCode, setReferralCode] = useState("");
-  const [referralStatus, setReferralStatus] = useState<"idle" | "checking" | "valid" | "invalid">(
+  const [referralStatus, setReferralStatus] = useState<
+    "idle" | "checking" | "valid" | "invalid" | "unavailable"
+  >(
     "idle",
   );
 
@@ -92,8 +115,8 @@ function AuthPage() {
     setReferralStatus("checking");
     const timeout = window.setTimeout(async () => {
       try {
-        const valid = await validateReferralCode(normalized);
-        if (active) setReferralStatus(valid ? "valid" : "invalid");
+        const status = await validateReferralCode(normalized);
+        if (active) setReferralStatus(status);
       } catch {
         if (active) setReferralStatus("idle");
       }
@@ -110,7 +133,7 @@ function AuthPage() {
     async function redirectSignedInUser() {
       try {
         const { data, error } = await supabase.auth.getUser();
-        if (error) throw error;
+        if (error && error.name !== "AuthSessionMissingError") throw error;
         if (!data.user || cancelled) return;
 
         // Always enforce verification/onboarding before honoring a return path.
@@ -140,19 +163,13 @@ function AuthPage() {
     try {
       if (mode === "signup") {
         const normalizedCode = referralCode.trim().toLowerCase();
-        if (normalizedCode) {
-          const valid = await validateReferralCode(normalizedCode);
-          if (!valid) {
-            setReferralStatus("invalid");
-            throw new Error(
-              "That referral code is invalid or inactive. Check it or remove it to continue.",
-            );
-          }
-          setPendingReferralCode(normalizedCode);
-        } else {
-          setPendingReferralCode(null);
-        }
+        const hasValidFormat = /^[a-z0-9-]{1,32}$/.test(normalizedCode);
+        setPendingReferralCode(hasValidFormat ? normalizedCode : null);
+        rememberOAuthSignupAttempt();
+      } else {
+        clearOAuthSignupAttempt();
       }
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
@@ -164,6 +181,7 @@ function AuthPage() {
       });
       if (error) throw error;
     } catch (err) {
+      clearOAuthSignupAttempt();
       console.error("[auth] Google OAuth failed:", err);
       toast.error(
         err instanceof Error ? err.message : "Couldn't continue with Google. Please try again.",
@@ -176,47 +194,62 @@ function AuthPage() {
     e.preventDefault();
     trackEvent("auth_started", { method: "email", mode });
     setLoading(true);
+    const normalizedEmail = email.trim().toLowerCase();
     try {
       if (mode === "signup") {
         const normalizedCode = referralCode.trim().toLowerCase();
-        if (normalizedCode) {
-          const valid = await validateReferralCode(normalizedCode);
-          if (!valid) {
-            setReferralStatus("invalid");
-            throw new Error(
-              "That referral code is invalid or inactive. Check it or remove it to continue.",
-            );
-          }
-          setPendingReferralCode(normalizedCode);
-        } else {
-          setPendingReferralCode(null);
-        }
+        const hasValidFormat = /^[a-z0-9-]{1,32}$/.test(normalizedCode);
+        setPendingReferralCode(hasValidFormat ? normalizedCode : null);
 
+        const signupStartedAt = Date.now();
         const { data, error } = await supabase.auth.signUp({
-          email,
+          email: normalizedEmail,
           password,
           options: {
             emailRedirectTo: `${window.location.origin}/onboarding`,
             data: {
-              full_name: fullName,
+              full_name: fullName.trim(),
               plan: plan ?? "free",
-              referral_code: normalizedCode || null,
+              referral_code: hasValidFormat ? normalizedCode : null,
             },
           },
         });
         if (error) throw error;
-        if (data.user) trackEvent("auth_completed", { method: "email", mode: "signup" });
-        if (data.user) trackEvent("sign_up", { method: "email" });
-        // If Supabase requires email confirmation there is no session yet.
+
+        // Supabase may return an obfuscated user for an existing address.
+        // Count a signup only when the email identity exists and the account
+        // creation timestamp falls inside this explicit signup attempt.
+        const createdEmailIdentity = data.user?.identities?.some(
+          (identity) => identity.provider === "email",
+        );
+        if (
+          data.user &&
+          createdEmailIdentity &&
+          wasAccountCreatedDuringAttempt(data.user.created_at, signupStartedAt)
+        ) {
+          trackEventOnce("sign_up", data.user.id, { method: "email" });
+        }
+        if (data.session) {
+          trackEvent("auth_completed", { method: "email", mode: "signup" });
+        }
+
+        // Keep the page copy neutral: Supabase intentionally avoids confirming
+        // whether an address already belongs to an account.
         if (!data.session) {
-          toast.success("Account created — check your email to verify.");
-          navigate({ to: "/verify-email", search: { email } });
+          rememberVerificationEmail(normalizedEmail);
+          toast.success(
+            "Check your inbox. If this address can be registered, a verification link will arrive shortly.",
+          );
+          navigate({ to: "/verify-email" });
           return;
         }
         toast.success("Account created!");
         navigate({ to: "/onboarding" });
       } else {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: normalizedEmail,
+          password,
+        });
         if (error) throw error;
         trackEvent("auth_completed", { method: "email", mode: "login" });
         toast.success("Welcome back!");
@@ -229,7 +262,7 @@ function AuthPage() {
         }
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Authentication failed");
+      toast.error(getAuthenticationErrorMessage(err, mode));
     } finally {
       setLoading(false);
     }
@@ -324,8 +357,10 @@ function AuthPage() {
                     : referralStatus === "valid"
                       ? "Referral code accepted."
                       : referralStatus === "invalid"
-                        ? "Code not recognized or inactive. Check it or leave the field empty."
-                        : "Optional. You can create an account without a referral code."}
+                        ? "Code not recognized or inactive. You can continue without it."
+                        : referralStatus === "unavailable"
+                          ? "We can't verify this code right now. You can still continue."
+                          : "Optional. You can create an account without a referral code."}
                 </p>
               </div>
             )}
@@ -350,7 +385,7 @@ function AuthPage() {
                 type="email"
                 autoComplete="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value.trimStart())}
                 required
                 className="h-11"
               />

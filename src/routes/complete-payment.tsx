@@ -7,19 +7,28 @@ const supabase = _sb as any; // untyped-db
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Loader2, CreditCard, ArrowRight } from "lucide-react";
-import { getPendingPlan } from "@/lib/auth-flow";
+import { getPendingPlan, rememberVerificationEmail } from "@/lib/auth-flow";
 import { PLANS, type PlanKey, formatPlanPrice } from "@/lib/paddle/config";
 import { getPolarProductId } from "@/lib/polar/config";
 import { createFreeSubscription } from "@/lib/billing.functions";
 
 export const Route = createFileRoute("/complete-payment")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Complete your payment — FinFlow Track" }] }),
+  head: () => ({
+    meta: [
+      { title: "Complete your payment — FinFlow Track" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   beforeLoad: async () => {
-    const { data } = await supabase.auth.getUser();
+    const { data, error } = await supabase.auth.getUser();
+    if (error && error.name !== "AuthSessionMissingError") {
+      throw new Error("We couldn't verify your sign-in. Refresh the page and try again.");
+    }
     if (!data.user) throw redirect({ to: "/auth", search: { mode: "login" } });
     if (!data.user.email_confirmed_at) {
-      throw redirect({ to: "/verify-email", search: { email: data.user.email ?? undefined } });
+      rememberVerificationEmail(data.user.email);
+      throw redirect({ to: "/verify-email" });
     }
     const pending = await getPendingPlan(data.user.id);
     // Nothing to complete — either never chose a paid plan, or already paid.

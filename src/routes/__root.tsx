@@ -16,7 +16,12 @@ import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { captureReferralFromUrl } from "@/lib/referral";
-import { trackEvent } from "@/lib/analytics";
+import {
+  consumeOAuthSignupAttempt,
+  trackEvent,
+  trackEventOnce,
+  wasAccountCreatedDuringAttempt,
+} from "@/lib/analytics";
 import { FinFlowGuide } from "@/components/FinFlowGuide";
 
 // Not needed for first paint: loaded after the page is interactive so they stay
@@ -218,7 +223,22 @@ function RootComponent() {
               ? "signup"
               : "login";
           trackEvent("auth_completed", { method: provider, mode });
-          if (mode === "signup") trackEvent("sign_up", { method: provider });
+
+          // A signup-mode callback may belong to an existing account. Only
+          // count it when Supabase says the account was created during the
+          // OAuth attempt recorded before the redirect.
+          const startedAt = consumeOAuthSignupAttempt();
+          const createdProviderIdentity = session?.user?.identities?.some(
+            (identity) => identity.provider === provider,
+          );
+          if (
+            mode === "signup" &&
+            session?.user &&
+            createdProviderIdentity &&
+            wasAccountCreatedDuringAttempt(session.user.created_at, startedAt)
+          ) {
+            trackEventOnce("sign_up", session.user.id, { method: provider });
+          }
         }
       }
       if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {

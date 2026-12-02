@@ -12,18 +12,27 @@ import { PLANS, PLAN_ORDER, type PlanKey, formatPlanPrice } from "@/lib/paddle/c
 import { getPolarProductId } from "@/lib/polar/config";
 import { toast } from "sonner";
 import { Loader2, Check, ArrowRight, Building2, CreditCard } from "lucide-react";
-import { hasCompletedOnboarding } from "@/lib/auth-flow";
+import { hasCompletedOnboarding, rememberVerificationEmail } from "@/lib/auth-flow";
 import { createFreeSubscription, createPendingSubscription } from "@/lib/billing.functions";
 import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/onboarding")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Set up your workspace — FinFlow Track" }] }),
+  head: () => ({
+    meta: [
+      { title: "Set up your workspace — FinFlow Track" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   beforeLoad: async () => {
-    const { data } = await supabase.auth.getUser();
+    const { data, error } = await supabase.auth.getUser();
+    if (error && error.name !== "AuthSessionMissingError") {
+      throw new Error("We couldn't verify your sign-in. Refresh the page and try again.");
+    }
     if (!data.user) throw redirect({ to: "/auth", search: { mode: "login" } });
     if (!data.user.email_confirmed_at) {
-      throw redirect({ to: "/verify-email", search: { email: data.user.email ?? undefined } });
+      rememberVerificationEmail(data.user.email);
+      throw redirect({ to: "/verify-email" });
     }
     // If onboarding is already complete (company membership exists), never
     // show the wizard again — even after refresh, new tab, or re-login.
@@ -57,6 +66,8 @@ function OnboardingPage() {
   const [step, setStep] = useState<Step>("profile");
   const [saving, setSaving] = useState(false);
   const [resuming, setResuming] = useState(true);
+  const [resumeError, setResumeError] = useState("");
+  const [resumeAttempt, setResumeAttempt] = useState(0);
   const [goal, setGoal] = useState<Goal>("explore");
 
   const [fullName, setFullName] = useState<string>((user.user_metadata?.full_name as string) ?? "");
@@ -73,41 +84,60 @@ function OnboardingPage() {
   // Resume from the last incomplete step instead of restarting.
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const [progressRes, memberRes, profileRes] = await Promise.all([
-        supabase.from("onboarding_progress").select("*").eq("user_id", user.id).maybeSingle(),
-        supabase
-          .from("company_members")
-          .select("company_id")
-          .eq("user_id", user.id)
-          .limit(1)
-          .maybeSingle(),
-        supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
-      ]);
-      if (cancelled) return;
+    setResuming(true);
+    setResumeError("");
 
-      if (memberRes.data) {
-        // Ground truth: user already has a company. Onboarding is done.
-        navigate({ to: "/dashboard" });
-        return;
+    async function resumeSetup() {
+      try {
+        const [progressRes, memberRes, profileRes] = await Promise.all([
+          supabase.from("onboarding_progress").select("*").eq("user_id", user.id).maybeSingle(),
+          supabase
+            .from("company_members")
+            .select("company_id")
+            .eq("user_id", user.id)
+            .limit(1)
+            .maybeSingle(),
+          supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
+        ]);
+        if (cancelled) return;
+
+        // A failed membership lookup is not proof that the user has no
+        // workspace. Stop here rather than accidentally creating a duplicate.
+        if (progressRes.error || memberRes.error || profileRes.error) {
+          throw new Error("Setup data could not be loaded");
+        }
+
+        if (memberRes.data) {
+          navigate({ to: "/dashboard", replace: true });
+          return;
+        }
+
+        if (profileRes.data?.full_name && !fullName) {
+          setFullName(profileRes.data.full_name);
+        }
+
+        const p = progressRes.data;
+        let nextStep: Step = "profile";
+        if (p?.company_completed) nextStep = "plan";
+        else if (p?.profile_completed || profileRes.data?.full_name) nextStep = "company";
+        setStep(nextStep);
+        setResuming(false);
+      } catch (error) {
+        if (cancelled) return;
+        console.error("[onboarding] Could not resume setup:", error);
+        setResumeError(
+          "We couldn't load your saved setup. Your information has not been changed. Please try again.",
+        );
+        setResuming(false);
       }
+    }
 
-      if (profileRes.data?.full_name && !fullName) {
-        setFullName(profileRes.data.full_name);
-      }
-
-      const p = progressRes.data;
-      let nextStep: Step = "profile";
-      if (p?.company_completed) nextStep = "plan";
-      else if (p?.profile_completed || profileRes.data?.full_name) nextStep = "company";
-      setStep(nextStep);
-      setResuming(false);
-    })();
+    void resumeSetup();
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user.id]);
+  }, [user.id, resumeAttempt]);
 
   async function saveCompany(): Promise<boolean> {
     if (!companyName.trim()) {
@@ -155,12 +185,17 @@ function OnboardingPage() {
       setSaving(false);
       return void toast.error(error.message);
     }
-    await supabase
+    const { error: progressError } = await supabase
       .from("onboarding_progress")
       .upsert(
         { user_id: user.id, profile_completed: true, current_step: "company" },
         { onConflict: "user_id" },
       );
+    if (progressError) {
+      setSaving(false);
+      console.error("[onboarding] Could not save profile progress:", progressError);
+      return void toast.error("We couldn't save your setup progress. Please try again.");
+    }
     if (typeof window !== "undefined") localStorage.setItem("onboardingGoal", goal);
     await createCompanyThenContinue();
   }
@@ -284,6 +319,21 @@ function OnboardingPage() {
         {resuming ? (
           <div className="flex items-center justify-center py-24 text-muted-foreground">
             <Loader2 className="h-5 w-5 animate-spin mr-2" /> Loading your setup…
+          </div>
+        ) : resumeError ? (
+          <div
+            role="alert"
+            className="mx-auto max-w-md rounded-2xl border bg-card p-6 text-center shadow-elevated"
+          >
+            <h1 className="text-xl font-semibold">Your setup couldn't load</h1>
+            <p className="mt-2 text-sm text-muted-foreground">{resumeError}</p>
+            <Button
+              type="button"
+              className="mt-5 w-full"
+              onClick={() => setResumeAttempt((attempt) => attempt + 1)}
+            >
+              Try again
+            </Button>
           </div>
         ) : (
           <>
