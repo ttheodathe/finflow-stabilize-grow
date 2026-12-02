@@ -66,9 +66,9 @@ then appends a durable decision. The reviewer allowlist is intentionally empty u
 administrator explicitly adds approved reviewer Auth user IDs to
 seo_ops.editorial_reviewers in the isolated acceptance project.
 
-The in-memory hash helper is not an authentication mechanism. The authenticated Edge
-Function and database RPC are the only intended approval path. Approval means editorial
-approval of a draft only; it does not enable deployment or publication.
+The in-memory hash helper is not an authentication mechanism. The authenticated Edge Function
+and database RPC are the only intended approval path. Approval means editorial approval of a
+draft only; it does not enable deployment or publication.
 
 ## Durable revision handling
 
@@ -80,7 +80,7 @@ the operation, source records and complete revision before the draft is marked r
 
 ## Article performance attribution
 
-Scheduler 3 now groups actual GSC page rows and GA4 organic landing-page rows by /blog/<slug>.
+Scheduler 3 groups actual GSC page rows and GA4 organic landing-page rows by /blog/<slug>.
 It persists per-article, per-source, date-range snapshots. The report distinguishes
 PAGE_LEVEL_DIRECT URL measurements from aggregate scheduler totals.
 
@@ -89,20 +89,41 @@ Page-level clicks, sessions or key events are not proof that a particular conten
 caused a change, and they do not establish that an article caused a user registration or
 activation. No user-level tracking or personal visitor data is added by this stage.
 
+## Scheduled editorial calendar and release
+
+The 30-day calendar is committed at
+`content/operations/editorial-calendar/30-day-calendar.md`; the publisher reads its
+machine-readable release slots from `content/operations/editorial-calendar/publishing-schedule.json`.
+The period is December 3, 2026 through January 1, 2027. Releases are targeted for 05:00
+Africa/Kigali (03:00 UTC) on the six dates specified in that file. The publisher workflow
+checks the calendar in Kigali time and passes the exact expected slug and date to the
+production Edge Function. A queued approval for a different slug is not substituted.
+
+The existing authenticated exact-revision approval, approved-author allowlist, word-count
+validation, full production build, Vercel deployment check, public URL, canonical,
+indexability, and sitemap verification remain mandatory. Only one next-in-line calendar
+article should be approved at a time.
+
+The workflow remains disabled unless the repository variable
+`ARTICLE_PUBLISHING_ENABLED` is set to `true`. The production
+`seo-article-publisher` Supabase Edge Function must also be redeployed with the
+`schedule` event added to its GitHub OIDC allowlist. The repository patch does not
+change repository variables, deploy the function, approve article revisions, or
+publish content. GitHub scheduled events are best-effort rather than an exact-time SLA.
+
 ## Security and rollout
 
-- Draft files and publication packages are written under content/operations/article-production/, never content/blog/.
-- Publication package always records publishEnabled=false and productionWriteAllowed=false.
-- No production content writes, publishing or deployment are enabled.
-- The approval migration and Edge Function are repository artifacts only until separately reviewed and installed in the isolated acceptance project.
-- No production database migration, reviewer allowlist entry, Edge Function deployment, or generator secret has been configured by this change.
-- Keep SEO_PERSISTENCE_REQUIRED=true, SEO_OPS_ALLOWED_PROJECT_REF=bufbyfwstdqvwnkhyrea, DRY_RUN=true, PUBLISH_ENABLED=false, CONTENT_UPDATE_ENABLED=false, and PRODUCTION_CONTENT_WRITE_ALLOWED=false.
+- Draft files and publication packages remain outside `content/blog/` until the approved publisher runs.
+- The Stage C draft pipeline remains separate from the Stage D publisher; Scheduler 2 retains `DRY_RUN=true`, `PUBLISH_ENABLED=false`, `CONTENT_UPDATE_ENABLED=false`, and `PRODUCTION_CONTENT_WRITE_ALLOWED=false`.
+- Scheduled Stage D releases require an explicit authenticated editorial approval for the exact content hash and target, plus the separate repository publishing variable and production OIDC identity verification.
+- The production publisher Edge Function must be redeployed before it will accept scheduled OIDC events.
+- No Supabase migration, production database update, repository variable change, Edge Function deployment, or live article publication is performed by this repository patch.
+- Never weaken the approval, author, build, deployment, or public-URL checks to meet a publication date.
 
 ## Remaining gates before operational activation
 
-1. Apply and validate the new migration in the isolated acceptance project only.
-2. Add one explicitly designated reviewer Auth UUID to the acceptance allowlist.
-3. Deploy and test the approval Edge Function in acceptance; verify unauthorized users, stale hashes, duplicate decisions and exact-revision binding are rejected.
-4. Select and test a provider endpoint/model. Do not set a paid API key or enable generation without explicit budget approval.
-5. Run Scheduler 3 against genuine page-level GSC and GA4 data and independently read back article snapshots.
-6. Keep the feature in draft-only mode until the acceptance checks pass.
+1. Ensure the production publisher Edge Function source is deployed with the scheduled-event allowlist change in this branch.
+2. Verify the production GitHub OIDC preflight from the default branch without publishing.
+3. Confirm the repository variable `ARTICLE_PUBLISHING_ENABLED` is enabled only after all release gates have passed.
+4. Prepare, fact-check, and hash-approve the first calendar article; keep later entries unapproved until their release slot.
+5. Confirm the exact expected slug appears in the due-day publisher claim and that the full production build and URL verification succeed.
