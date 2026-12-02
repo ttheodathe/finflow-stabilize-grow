@@ -24,6 +24,7 @@ function VerifyEmailPage() {
   const [email, setEmail] = useState<string | null>(() => getPendingVerificationEmail());
   const navigate = useNavigate();
   const [checkError, setCheckError] = useState("");
+  const [checkAttempt, setCheckAttempt] = useState(0);
   const [resending, setResending] = useState(false);
   const [resendCooldown, setResendCooldown] = useState(0);
 
@@ -33,7 +34,7 @@ function VerifyEmailPage() {
     async function check() {
       try {
         const { data, error } = await supabase.auth.getUser();
-        if (error) throw error;
+        if (error && error.name !== "AuthSessionMissingError") throw error;
         if (cancelled) return;
         if (data.user?.email_confirmed_at) {
           clearPendingVerificationEmail();
@@ -59,7 +60,7 @@ function VerifyEmailPage() {
       clearInterval(interval);
       sub.subscription.unsubscribe();
     };
-  }, [navigate]);
+  }, [navigate, checkAttempt]);
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
@@ -104,7 +105,12 @@ function VerifyEmailPage() {
             {checkError}
           </p>
         )}
-        <Button type="button" variant="ghost" onClick={() => window.location.reload()} className="mb-4">
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={() => setCheckAttempt((attempt) => attempt + 1)}
+          className="mb-4"
+        >
           Check again
         </Button>
         <div className="flex flex-col gap-2">
