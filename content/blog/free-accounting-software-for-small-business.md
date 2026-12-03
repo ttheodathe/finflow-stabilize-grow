@@ -37,6 +37,8 @@ This guide explains what to look for in free accounting software, which features
 
 > **Important:** Pricing, features, limits, regional availability, and product policies can change. Always check the provider's current pricing and terms before relying on a particular feature.
 
+Not sure which free option fits your business? Use the [Free Accounting Software Finder](/tools/free-accounting-software-finder) to compare plans by country, monthly invoice volume, team size, accountant access and cloud or desktop preference. It shows provider limits and links to the original sources; it is a comparison helper, not a universal ranking.
+
 ## Free Accounting Software Options: A Practical Comparison
 
 The right choice depends on where your business operates, how it invoices, whether it needs cloud access, and which limits matter most. The table below compares selected products using their publicly available plan information checked on **November 24, 2026**. It is not a ranking, and it does not imply that every provider is available in every country.
