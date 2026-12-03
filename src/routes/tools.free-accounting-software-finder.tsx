@@ -38,11 +38,11 @@ export const Route = createFileRoute("/tools/free-accounting-software-finder")({
   component: FreeAccountingSoftwareFinderPage,
   head: () => ({
     meta: [
-      { title: "Free Accounting Software Finder for Small Business | FinFlow Track" },
+      { title: "Free Accounting Software Finder | FinFlow Track" },
       {
         name: "description",
         content:
-          "Find free accounting software options by country, invoices, team size, accountant access and cloud or desktop preference. Compare plan limits and official sources.",
+          "Compare free accounting software by country, invoice volume, team size and setup. Check plan limits and official provider sources.",
       },
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Free Accounting Software Finder" },
