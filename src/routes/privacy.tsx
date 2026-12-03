@@ -41,6 +41,10 @@ function PrivacyPage() {
             personal information when you use our accounting platform, website, and related
             services.
           </p>
+          <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
+            FinFlowTrack is operated by 2005CLG Ltd, a company registered in Rwanda. For privacy
+            questions or requests, contact privacy@finflowtrack.com.
+          </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
             <Link to="/security" className="rounded-lg border px-6 py-3 hover:bg-muted">

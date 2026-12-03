@@ -88,9 +88,7 @@ function AuthPage() {
   const [referralCode, setReferralCode] = useState("");
   const [referralStatus, setReferralStatus] = useState<
     "idle" | "checking" | "valid" | "invalid" | "unavailable"
-  >(
-    "idle",
-  );
+  >("idle");
 
   useEffect(() => setMode(initialMode), [initialMode]);
 
@@ -468,7 +466,7 @@ function AuthPage() {
           </div>
         </div>
         <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
-          FinFlowTrack is operated by 2005CLG Ltd, a company registered in Rwanda.{" "}
+          FinFlowTrack is based in Kigali, Rwanda and serves businesses worldwide.{" "}
           <Link to="/about" className="underline underline-offset-2 hover:text-foreground">
             About us
           </Link>
