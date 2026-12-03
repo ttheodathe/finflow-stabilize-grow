@@ -524,7 +524,7 @@ function AboutPage() {
             <CardContent className="space-y-4 p-8">
               <div className="flex items-center gap-3">
                 <Building2 className="h-5 w-5 flex-none text-primary" />
-                <span className="text-sm">2005CLG Ltd</span>
+                <span className="text-sm">FinFlow Track</span>
               </div>
               <Separator />
               <div className="flex items-center gap-3">
