@@ -45,7 +45,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Meet FinFlow Track, the accounting and financial management platform developed by 2005CLG Ltd in Rwanda for businesses worldwide.",
+          "Meet FinFlow Track, cloud accounting and financial management software based in Kigali, Rwanda and built for businesses worldwide.",
       },
       {
         property: "og:title",
@@ -54,7 +54,7 @@ export const Route = createFileRoute("/about")({
       {
         property: "og:description",
         content:
-          "Meet FinFlow Track, the accounting and financial management platform developed by 2005CLG Ltd in Rwanda for businesses worldwide.",
+          "Meet FinFlow Track, cloud accounting and financial management software based in Kigali, Rwanda and built for businesses worldwide.",
       },
     ],
   }),
@@ -236,15 +236,6 @@ const trustMetrics = [
   { icon: Lock, label: "Privacy Focused" },
 ];
 
-const legalDetails = [
-  { label: "Company Name", value: "2005CLG Ltd" },
-  { label: "TIN", value: "156004232" },
-  { label: "Country", value: "Republic of Rwanda" },
-  { label: "Registered By", value: "Rwanda Development Board (RDB)" },
-  { label: "Business Type", value: "Private Company Limited by Shares" },
-  { label: "Industry", value: "Financial Technology, Cloud Software, Accounting Software" },
-];
-
 function AboutPage() {
   return (
     <div className="bg-background">
@@ -269,8 +260,7 @@ function AboutPage() {
             for <span className="gradient-text">growing businesses</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            FinFlowTrack is developed and operated by 2005CLG Ltd, a registered company based in
-            Kigali, Rwanda, building practical financial software for businesses around the world.
+            FinFlowTrack is built in Kigali, Rwanda, for businesses around the world. Our cloud-based platform helps growing teams manage invoices, expenses, and financial performance with clarity.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" className="bg-gradient-hero shadow-glow hover:opacity-95">
@@ -321,66 +311,17 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* 3. FOUNDER SECTION */}
-      <section className="border-b bg-muted/20 py-24">
-        <div className="container mx-auto max-w-5xl px-6">
+      {/* 4. OPERATING LOCATION */}
+      <section className="border-b py-16">
+        <div className="container mx-auto max-w-5xl px-6 text-center">
           <Badge variant="secondary" className="mb-4">
-            Leadership
+            Operating location
           </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Founder</h2>
-          <Card className="mt-8 overflow-hidden border-border/60 shadow-elevated">
-            <CardContent className="p-8 md:p-10">
-              <div className="flex flex-col items-start gap-8 md:flex-row">
-                <div className="flex h-28 w-28 flex-none items-center justify-center rounded-2xl bg-gradient-hero text-3xl font-bold text-primary-foreground shadow-glow">
-                  TT
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold tracking-tight">Theodathe TUYIZERE</h3>
-                  <p className="mt-1 text-sm font-medium text-primary">Chief Executive Officer</p>
-                  <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-                    Theodathe leads FinFlowTrack with a focus on finance, technology, and building
-                    practical software that entrepreneurs can actually rely on day to day. His work
-                    centers on closing the gap between complex financial processes and the real,
-                    everyday needs of small and growing businesses.
-                  </p>
-                  <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed">
-                    "FinFlowTrack was created to simplify accounting and financial management for
-                    businesses of every size."
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* 4. LEGAL COMPANY INFORMATION */}
-      <section className="border-b py-24">
-        <div className="container mx-auto max-w-5xl px-6">
-          <Badge variant="secondary" className="mb-4">
-            Legal information
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Registered company details
-          </h2>
-          <Card className="mt-8 border-border/60 shadow-elevated">
-            <CardContent className="p-8 md:p-10">
-              <div className="flex items-center gap-2 rounded-full bg-secondary/10 px-4 py-2 text-sm font-semibold text-secondary w-fit">
-                <ShieldCheck className="h-4 w-4" />
-                Legally Registered Business
-              </div>
-              <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                {legalDetails.map((d) => (
-                  <div key={d.label}>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      {d.label}
-                    </div>
-                    <div className="mt-1 text-base font-medium">{d.value}</div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Built in Kigali, Rwanda</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            FinFlow Track serves businesses internationally through a cloud-based platform. Our
+            operating base is in Rwanda; product availability and features may vary by market.
+          </p>
         </div>
       </section>
 
