@@ -78,7 +78,7 @@ function AppShell() {
     <SidebarProvider defaultOpen>
       <AppSidebar />
 
-      <SidebarInset className="min-h-screen bg-muted/30">
+      <SidebarInset className="min-h-screen min-w-0 bg-muted/30">
         {/* Mobile Header */}
         <MobileHeader />
 
@@ -90,7 +90,7 @@ function AppShell() {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 w-full max-w-[1600px] mx-auto pt-16 lg:pt-0 p-4 sm:p-6 lg:p-8">
+        <main className="min-w-0 w-full max-w-[1600px] mx-auto flex-1 pt-16 lg:pt-0 p-3 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </SidebarInset>
