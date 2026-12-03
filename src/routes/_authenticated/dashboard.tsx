@@ -77,7 +77,8 @@ function monthBuckets(months = 6) {
       key: `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`,
       label: x.toLocaleString("en", { month: "short" }),
       revenue: 0,
-      expenses: 0,    });
+      expenses: 0,
+    });
   }
   return out;
 }
@@ -156,7 +157,8 @@ function Dashboard() {
       const anyFailed = Boolean(i.error || p.error || r.error || e.error || c.error || b.error);
       if (anyFailed) {
         setLoadError(true);
-        setLoading(false);        return;
+        setLoading(false);
+        return;
       }
       setInvoices((i.data ?? []) as Inv[]);
       setPayments((p.data ?? []) as Payment[]);
@@ -235,7 +237,8 @@ function Dashboard() {
         up: thisMonth.revenue >= lastMonth.revenue,
       },
       expenses: {
-        pct: pct(thisMonth.expenses, lastMonth.expenses),        up: thisMonth.expenses <= lastMonth.expenses,
+        pct: pct(thisMonth.expenses, lastMonth.expenses),
+        up: thisMonth.expenses <= lastMonth.expenses,
       },
       profit: { pct: pct(thisProfit, lastProfit), up: thisProfit >= lastProfit },
     };
@@ -314,7 +317,8 @@ function Dashboard() {
     },
   ];
 
-  const quickActions = [    { label: "New invoice", to: "/invoices", icon: FileText },
+  const quickActions = [
+    { label: "New invoice", to: "/invoices", icon: FileText },
     { label: "Add customer", to: "/customers", icon: UserPlus },
     { label: "Record expense", to: "/expenses", icon: Plus },
     { label: "Create bill", to: "/purchases/bills", icon: FileSpreadsheet },
@@ -393,8 +397,8 @@ function Dashboard() {
           of zeros underneath it. */}
       {!loading && !loadError ? (
         invoices.length === 0 && expenses.length === 0 && bankAccounts.length === 0 ? (
-          <div className="rounded-xl border bg-card p-10 text-center">[stdout cut: the last 4000 of 4022 bytes]
-Name="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+          <div className="rounded-xl border bg-card p-10 text-center">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
               <TrendingUp className="h-6 w-6 text-primary" />
             </div>
             <h2 className="text-lg font-semibold">Let's get your books started</h2>
@@ -473,7 +477,8 @@ Name="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-pr
                           </linearGradient>
                           <linearGradient id="exp" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="5%" stopColor="var(--destructive)" stopOpacity={0.3} />
-                            <stop offset="95%" stopColor="var(--destructive)" stopOpacity={0} />                          </linearGradient>
+                            <stop offset="95%" stopColor="var(--destructive)" stopOpacity={0} />
+                          </linearGradient>
                         </defs>
                         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                         <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} />
@@ -552,7 +557,8 @@ Name="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-pr
                 </div>
                 <div className="divide-y">
                   {invoices.length === 0 && (
-                    <div className="p-6 text-sm text-muted-foreground text-center">                      No invoices yet.{" "}
+                    <div className="p-6 text-sm text-muted-foreground text-center">
+                      No invoices yet.{" "}
                       <Link to="/invoices" className="text-primary hover:underline">
                         Create one →
                       </Link>
