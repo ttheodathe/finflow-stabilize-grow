@@ -7,9 +7,9 @@
 - **Campaign ID:** FF-20261209-FREE-ACCOUNTING-REFRESH
 - **Revision proposal:** `content/operations/article-production/free-accounting-software-small-business/revision-proposal-2026-12-03.md`
 - **Proposal status:** Prepared for editorial review only; the deployable `content/blog/free-accounting-software-for-small-business.md` source remains unchanged.
-- **Proposed title:** Free Accounting Software for Small Business: 4 Plans Compared
-- **Proposed description:** Compare 4 free accounting apps for small businesses. Check invoicing, expenses, reports, user limits, and country-specific restrictions before choosing.
-- **New query answers:** Adds direct, source-backed answers for invoice-limit and included-report questions already observed in this page's Search Console data.
+- **Proposed title:** Free Accounting Software for Small Business: 5 Plans Compared
+- **Proposed description:** Compare 5 free accounting plans for small businesses. Check invoice limits, expenses, reports, bank connections, users, and regional restrictions.
+- **New query answers:** Adds direct, source-backed answers for invoice limits and included reports, plus the newly verified QuickBooks Free plan and its small monthly usage caps.
 - **Release condition:** Recheck provider terms on December 7 and approve the exact revision before promoting it to the live content source.
 - **Scheduled editorial date:** December 9, 2026 (Africa/Kigali)
 - **Primary query theme:** free accounting software for small business
@@ -63,7 +63,7 @@ The Google URL Inspection result returned **PASS / Submitted and indexed**, with
 
 Implication: metadata or content changed after that crawl may not yet be reflected in Google's stored understanding of the page. Do not change the slug or canonical. After the approved refresh is deployed, verify the live page and sitemap, then use Search Console's URL Inspection workflow to request a recrawl if appropriate.
 
-The existing page already contains a four-product comparison and sections on ongoing free plans versus trials, feature limits, data export, security considerations, and business types. The goal is to improve precision and decision usefulness, not pad the word count.
+The existing page already contains a four-product comparison and sections on ongoing free plans versus trials, feature limits, data export, security considerations, and business types. The review proposal expands the comparison to five products by adding QuickBooks Free. The goal is to improve precision and decision usefulness, not pad the word count.
 
 ## Current product facts approved for this article
 
@@ -100,18 +100,26 @@ Use official provider pages as the source of truth. Recheck each source immediat
    - The page displays paid tiers at 15 and 35 but the captured pricing text does not clearly specify a currency; omit those prices unless a currency is verified.
    - Avoid inferring features not stated on the official pricing page.
 
+4. **QuickBooks Free — https://quickbooks.intuit.com/online/free/**
+   - The official page describes a $0/month plan and distinguishes it from a temporary 30-day free trial.
+   - It lists one user and no accountant access, income and expense tracking, up to 2 invoices per month, 1 estimate per month, one connected bank account, 2 receipt captures per month, and three core reports: Profit and Loss, Balance Sheet, and Account QuickReport.
+   - The page says unlimited invoices may be available when the account qualifies for QuickBooks Payments. State this as a conditional exception, not the normal Free-plan invoice limit.
+   - The same page lists additional constraints (including mileage and contractor limits); only include these if they help a specific reader decision and remain accurate after the December 7 recheck.
+   - Recheck eligibility, payment conditions, and the full limits directly on the official page before publication.
+
 ## Content revisions to prioritize
 
 1. Move a compact decision summary near the top: what counts as an ongoing free plan, the most important limits to check, and why region matters.
-2. Keep the four-option comparison, but make each cell specific and qualified. Distinguish free-plan features from paid-plan features and transaction fees.
-3. Add a clear "checked on December 3, 2026" note to the comparison, then recheck prices and limits on December 7 before publication.
-4. Make the Zoho row explicitly US-specific and state its $50,000 annual-revenue eligibility threshold and annual invoice/expense limits.
-5. Explain that Wave's payment-processing fees and optional payment features are separate from its $0 subscription price.
-6. Keep the article neutral. It is not a ranking, review, or hands-on product test. State that limitation.
-7. Preserve the existing URL and canonical. Do not create separate near-duplicate pages for individual free-plan terms.
-8. Use an evidence note beside each plan comparison, and link directly to provider pricing pages.
-9. Keep a clear FinFlow CTA after the reader has seen the comparison and limits. Link to current pricing and the Free signup path; do not imply that all product features are free.
-10. Include a concise checklist readers can use to test invoice creation, expense capture, reporting, user/company limits, and data export before committing.
+2. Keep the five-option comparison, but make each cell specific and qualified. Distinguish free-plan features from paid-plan features and transaction fees.
+3. Expand the comparison to five plans by adding QuickBooks Free. The official provider page lists a $0/month plan with one user, no accountant access, up to 2 invoices and 1 estimate per month, 1 connected bank account, 2 receipt captures per month, and three core reports (Profit and Loss, Balance Sheet, and Account QuickReport). Unlimited invoicing is conditional on qualifying for QuickBooks Payments; do not present that as the standard limit.
+4. Add a clear "checked on December 3, 2026" note to the comparison, then recheck prices and limits on December 7 before publication.
+5. Make the Zoho row explicitly US-specific and state its $50,000 annual-revenue eligibility threshold and annual invoice/expense limits.
+6. Explain that Wave's payment-processing fees and optional payment features are separate from its $0 subscription price.
+7. Keep the article neutral. It is not a ranking, review, or hands-on product test. State that limitation.
+8. Preserve the existing URL and canonical. Do not create separate near-duplicate pages for individual free-plan terms.
+9. Use an evidence note beside each plan comparison, and link directly to provider pricing pages.
+10. Keep a clear FinFlow CTA after the reader has seen the comparison and limits. Link to current pricing and the Free signup path; do not imply that all product features are free.
+11. Include a concise checklist readers can use to test invoice creation, expense capture, reporting, user/company limits, and data export before committing.
 
 ## Internal links
 
