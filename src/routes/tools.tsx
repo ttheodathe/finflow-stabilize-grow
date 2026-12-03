@@ -1,12 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Calculator,
-  FileText,
-  Receipt,
-  Search,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, Calculator, FileText, Receipt, Search, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -114,8 +107,8 @@ function ToolsPage() {
               </h1>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
                 Get practical answers to everyday finance tasks. Create invoices, plan for
-                break-even, compare accounting software, and check ecommerce payouts—all from
-                one place.
+                break-even, compare accounting software, and check ecommerce payouts—all from one
+                place.
               </p>
             </div>
           </div>
@@ -143,9 +136,7 @@ function ToolsPage() {
                   </span>
                 </div>
                 <h3 className="mt-5 text-xl font-semibold">{tool.title}</h3>
-                <p className="mt-3 flex-1 leading-7 text-muted-foreground">
-                  {tool.description}
-                </p>
+                <p className="mt-3 flex-1 leading-7 text-muted-foreground">{tool.description}</p>
                 <Link
                   to={tool.href}
                   className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
