@@ -155,9 +155,14 @@ function SoftwareCard({
       : match.tier === "Check these trade-offs"
         ? "border-amber-600/30 bg-amber-600/10 text-amber-800 dark:text-amber-300"
         : "border-border bg-muted text-muted-foreground";
-  const DeploymentIcon = plan.deployment === "cloud" ? Cloud : plan.deployment === "desktop" ? Laptop : Server;
+  const DeploymentIcon =
+    plan.deployment === "cloud" ? Cloud : plan.deployment === "desktop" ? Laptop : Server;
   const deploymentLabel =
-    plan.deployment === "cloud" ? "Cloud" : plan.deployment === "desktop" ? "Desktop" : "Self-hosted";
+    plan.deployment === "cloud"
+      ? "Cloud"
+      : plan.deployment === "desktop"
+        ? "Desktop"
+        : "Self-hosted";
 
   return (
     <article className="rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
@@ -166,7 +171,9 @@ function SoftwareCard({
           <h3 className="text-xl font-semibold">{plan.name}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{plan.summary}</p>
         </div>
-        <div className="shrink-0 rounded-full border px-3 py-1 text-sm font-semibold">{plan.price}</div>
+        <div className="shrink-0 rounded-full border px-3 py-1 text-sm font-semibold">
+          {plan.price}
+        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
@@ -185,7 +192,10 @@ function SoftwareCard({
           <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
             {plan.included.map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                <CheckCircle2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                  aria-hidden="true"
+                />
                 <span>{item}</span>
               </li>
             ))}
@@ -208,7 +218,9 @@ function SoftwareCard({
         <div className="mt-5 rounded-xl bg-muted/50 p-4">
           <h4 className="text-sm font-semibold">Why it appears in your results</h4>
           <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
-            {match.reasons.map((reason) => <li key={reason}>{reason}</li>)}
+            {match.reasons.map((reason) => (
+              <li key={reason}>{reason}</li>
+            ))}
           </ul>
         </div>
       )}
@@ -220,7 +232,9 @@ function SoftwareCard({
             Check before choosing
           </h4>
           <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
-            {match.warnings.map((warning) => <li key={warning}>{warning}</li>)}
+            {match.warnings.map((warning) => (
+              <li key={warning}>{warning}</li>
+            ))}
           </ul>
         </div>
       )}
@@ -254,7 +268,10 @@ function SoftwareCard({
           </a>
         )}
         {plan.id === "finflow" && (
-          <Link to="/pricing" className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4">
+          <Link
+            to="/pricing"
+            className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4"
+          >
             View FinFlow plans <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         )}
@@ -277,10 +294,7 @@ function FreeAccountingSoftwareFinderPage() {
     return { country, deployment, invoiceVolume, teamSize, accountantAccess, bankPreference };
   }, [country, deployment, invoiceVolume, teamSize, accountantAccess, bankPreference]);
 
-  const result = useMemo(
-    () => (answers ? findAccountingSoftware(answers) : null),
-    [answers],
-  );
+  const result = useMemo(() => (answers ? findAccountingSoftware(answers) : null), [answers]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -303,11 +317,15 @@ function FreeAccountingSoftwareFinderPage() {
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">Home</Link>
+          <Link to="/" className="hover:text-foreground">
+            Home
+          </Link>
           <span className="mx-2">/</span>
           <span>Tools</span>
           <span className="mx-2">/</span>
-          <span className="text-foreground" aria-current="page">Accounting software finder</span>
+          <span className="text-foreground" aria-current="page">
+            Accounting software finder
+          </span>
         </nav>
 
         <header className="max-w-3xl">
@@ -329,11 +347,19 @@ function FreeAccountingSoftwareFinderPage() {
           </p>
         </header>
 
-        <form onSubmit={submit} className="mt-9 rounded-2xl border bg-card p-5 shadow-sm sm:p-7" aria-labelledby="finder-questions-heading">
+        <form
+          onSubmit={submit}
+          className="mt-9 rounded-2xl border bg-card p-5 shadow-sm sm:p-7"
+          aria-labelledby="finder-questions-heading"
+        >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 id="finder-questions-heading" className="text-xl font-semibold">What does your business need?</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Choose the closest answers. Change them and compare again.</p>
+              <h2 id="finder-questions-heading" className="text-xl font-semibold">
+                What does your business need?
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Choose the closest answers. Change them and compare again.
+              </p>
             </div>
             <button
               type="button"
@@ -407,7 +433,9 @@ function FreeAccountingSoftwareFinderPage() {
                 className="mt-1 h-4 w-4 rounded border-input accent-primary"
               />
               <span>
-                <span className="block text-sm font-medium">I need an accountant to access the books</span>
+                <span className="block text-sm font-medium">
+                  I need an accountant to access the books
+                </span>
                 <span className="mt-1 block text-xs leading-5 text-muted-foreground">
                   This is different from simply having a second employee user.
                 </span>
@@ -423,7 +451,9 @@ function FreeAccountingSoftwareFinderPage() {
             >
               Find matching plans <ArrowRight className="h-4 w-4" />
             </button>
-            <p className="text-xs text-muted-foreground">No personal or financial records are requested.</p>
+            <p className="text-xs text-muted-foreground">
+              No personal or financial records are requested.
+            </p>
           </div>
           {!country && (
             <p className="mt-3 text-sm text-muted-foreground" role="status">
@@ -436,23 +466,38 @@ function FreeAccountingSoftwareFinderPage() {
           <section className="mt-10" aria-live="polite" aria-labelledby="finder-results-heading">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 id="finder-results-heading" className="text-2xl font-bold">Your comparison results</h2>
+                <h2 id="finder-results-heading" className="text-2xl font-bold">
+                  Your comparison results
+                </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {COUNTRIES.find((item) => item.value === country)?.label} · {deployment === "any" ? "No delivery preference" : deployment === "cloud" ? "Cloud / browser" : deployment === "desktop" ? "Desktop" : "Self-hosted"} · {invoiceVolume === "low" ? "1–2" : invoiceVolume === "medium" ? "3–20" : "21+"} invoices/month
+                  {COUNTRIES.find((item) => item.value === country)?.label} ·{" "}
+                  {deployment === "any"
+                    ? "No delivery preference"
+                    : deployment === "cloud"
+                      ? "Cloud / browser"
+                      : deployment === "desktop"
+                        ? "Desktop"
+                        : "Self-hosted"}{" "}
+                  · {invoiceVolume === "low" ? "1–2" : invoiceVolume === "medium" ? "3–20" : "21+"}{" "}
+                  invoices/month
                 </p>
               </div>
-              <span className="text-xs text-muted-foreground">Plan sources checked December 3, 2026</span>
+              <span className="text-xs text-muted-foreground">
+                Plan sources checked December 3, 2026
+              </span>
             </div>
 
             <div className="mt-5 rounded-xl border bg-muted/30 p-4 text-sm leading-6 text-muted-foreground">
-              <strong className="text-foreground">How to read fit labels:</strong> They are a
-              simple rules-based check against your answers and the limits stated by providers.
-              They are not an endorsement, full product test or guarantee of regional eligibility.
+              <strong className="text-foreground">How to read fit labels:</strong> They are a simple
+              rules-based check against your answers and the limits stated by providers. They are
+              not an endorsement, full product test or guarantee of regional eligibility.
             </div>
 
             {result.matches.length > 0 ? (
               <div className="mt-6 grid gap-5 lg:grid-cols-2">
-                {result.matches.map((match) => <SoftwareCard key={match.plan.id} match={match} />)}
+                {result.matches.map((match) => (
+                  <SoftwareCard key={match.plan.id} match={match} />
+                ))}
               </div>
             ) : (
               <div className="mt-6 rounded-2xl border bg-card p-6">
@@ -477,7 +522,12 @@ function FreeAccountingSoftwareFinderPage() {
                 <ul className="mt-4 space-y-3">
                   {result.countryRestricted.map(({ plan }) => (
                     <li key={plan.id} className="border-t border-amber-600/20 pt-3">
-                      <a href={plan.sourceUrl} target="_blank" rel="noreferrer" className="font-semibold text-primary underline underline-offset-4">
+                      <a
+                        href={plan.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold text-primary underline underline-offset-4"
+                      >
                         {plan.name} ↗
                       </a>
                       <p className="mt-1 text-sm text-muted-foreground">{plan.regionalNote}</p>
@@ -494,14 +544,26 @@ function FreeAccountingSoftwareFinderPage() {
             <h2 className="text-2xl font-semibold">What the Finder compares</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
               Results use the free-plan details published by each provider. A plan can be a
-              potential match while still having a country, user, invoice or banking caveat.
-              Read the provider's current terms before creating an account or moving records.
+              potential match while still having a country, user, invoice or banking caveat. Read
+              the provider's current terms before creating an account or moving records.
             </p>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />Published user and invoice limits</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />Accountant access and automatic bank-feed notes</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />Cloud, desktop and self-hosted delivery models</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />Official provider links for independent verification</li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                Published user and invoice limits
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                Accountant access and automatic bank-feed notes
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                Cloud, desktop and self-hosted delivery models
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                Official provider links for independent verification
+              </li>
             </ul>
           </div>
           <div className="rounded-2xl border bg-muted/30 p-5 sm:p-6">
@@ -511,8 +573,8 @@ function FreeAccountingSoftwareFinderPage() {
             </h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               This Finder runs its comparisons in your browser. It does not ask for your name,
-              email, bank details, transactions or customer information, and it does not connect
-              to accounting-provider accounts.
+              email, bank details, transactions or customer information, and it does not connect to
+              accounting-provider accounts.
             </p>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               Provider plans can change. The cited pages are the authority for current pricing,
@@ -527,19 +589,30 @@ function FreeAccountingSoftwareFinderPage() {
             <h2 className="text-2xl font-semibold">Read before you choose</h2>
           </div>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <Link to="/blog/$slug" params={{ slug: "free-accounting-software-for-small-business" }} className="group rounded-xl border bg-card p-5 transition-colors hover:border-primary/40">
-              <h3 className="font-semibold group-hover:text-primary">Free Accounting Software for Small Business</h3>
+            <Link
+              to="/blog/$slug"
+              params={{ slug: "free-accounting-software-for-small-business" }}
+              className="group rounded-xl border bg-card p-5 transition-colors hover:border-primary/40"
+            >
+              <h3 className="font-semibold group-hover:text-primary">
+                Free Accounting Software for Small Business
+              </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Read the broader comparison of free plans, limits, country restrictions and selection questions.
+                Read the broader comparison of free plans, limits, country restrictions and
+                selection questions.
               </p>
               <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
                 Read the comparison <ArrowRight className="h-4 w-4" />
               </span>
             </Link>
-            <Link to="/pricing" className="group rounded-xl border bg-card p-5 transition-colors hover:border-primary/40">
+            <Link
+              to="/pricing"
+              className="group rounded-xl border bg-card p-5 transition-colors hover:border-primary/40"
+            >
               <h3 className="font-semibold group-hover:text-primary">Review FinFlow Track plans</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Check the Free plan and compare the paid features and company/user limits before choosing a workflow.
+                Check the Free plan and compare the paid features and company/user limits before
+                choosing a workflow.
               </p>
               <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
                 View FinFlow pricing <ArrowRight className="h-4 w-4" />
@@ -552,10 +625,12 @@ function FreeAccountingSoftwareFinderPage() {
           <h2 className="text-2xl font-semibold">Frequently asked questions</h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             <article>
-              <h3 className="font-semibold">Is the Finder a ranking of the best accounting software?</h3>
+              <h3 className="font-semibold">
+                Is the Finder a ranking of the best accounting software?
+              </h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                No. It compares published plan details against the preferences you selected.
-                It does not run product tests, audit providers or declare one option universally best.
+                No. It compares published plan details against the preferences you selected. It does
+                not run product tests, audit providers or declare one option universally best.
               </p>
             </article>
             <article>
@@ -576,16 +651,17 @@ function FreeAccountingSoftwareFinderPage() {
               <h3 className="font-semibold">Does the Finder know whether my bank is supported?</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 No. It highlights whether a provider documents a bank connection on the listed plan.
-                Support for a particular bank, payment service or country must be checked with the provider.
+                Support for a particular bank, payment service or country must be checked with the
+                provider.
               </p>
             </article>
           </div>
         </section>
 
         <p className="mt-10 text-xs leading-5 text-muted-foreground">
-          Educational comparison only. Prices, features, free-plan limits, regional availability
-          and provider terms may change. Confirm important details directly with each provider.
-          This tool does not provide accounting, tax, legal or financial advice.
+          Educational comparison only. Prices, features, free-plan limits, regional availability and
+          provider terms may change. Confirm important details directly with each provider. This
+          tool does not provide accounting, tax, legal or financial advice.
         </p>
       </main>
       <SiteFooter />
