@@ -1,15 +1,3 @@
-# Proposed editorial revision — Free Accounting Software for Small Business
-
-**Status:** REVIEW REQUIRED — this is an editorial draft, not a publication approval.
-**Prepared:** December 3, 2026 (Africa/Kigali)
-**Target live article:** https://www.finflowtrack.com/blog/free-accounting-software-for-small-business
-**Target release date:** December 9, 2026, subject to December 7 source recheck and approval of this exact revision.
-**Deployable source:** `content/blog/free-accounting-software-for-small-business.md` — intentionally unchanged in this PR.
-
-This proposal responds to observed Search Console queries for invoice and reporting comparisons. It updates the proposed title and description, states the published FinFlow Free-plan company/user limit, and adds direct answers for invoice and reporting questions. It does not claim a #1 ranking, conduct hands-on competitor testing, or authorize automatic publication.
-
----
-
 ---
 title: "Free Accounting Software for Small Business: 4 Plans Compared"
 description: "Compare 4 free accounting apps for small businesses. Check invoicing, expenses, reports, user limits, and country-specific restrictions before choosing."
