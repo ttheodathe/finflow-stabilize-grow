@@ -137,7 +137,7 @@ function BecomeAPartnerPage() {
                 <div className="text-2xl font-bold text-primary">Kigali</div>
                 <div className="mt-1 text-xs text-muted-foreground">
                   <Link to="/about" className="underline hover:text-foreground">
-                    2005CLG Ltd, Rwanda
+Based in Rwanda
                   </Link>
                 </div>
               </div>
@@ -230,8 +230,8 @@ function BecomeAPartnerPage() {
               <AccordionItem value="who">
                 <AccordionTrigger>Who is behind FinFlowTrack?</AccordionTrigger>
                 <AccordionContent>
-                  FinFlowTrack is operated by 2005CLG Ltd, registered in Kigali, Rwanda. You can
-                  read more about the company on our{" "}
+                  FinFlowTrack is based in Kigali, Rwanda and serves businesses worldwide. You can
+                  learn more about the product on our{" "}
                   <Link to="/about" className="underline hover:text-foreground">
                     About page
                   </Link>
