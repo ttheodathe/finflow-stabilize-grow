@@ -22,6 +22,7 @@ export type SoftwarePlan = {
   included: string[];
   limits: string[];
   monthlyInvoiceLimit: number | null;
+  annualInvoiceLimit?: number | null;
   maxUsers: number | null;
   accountantAccess: "yes" | "no" | "unknown";
   automaticBankFeed: "yes" | "no" | "unknown";
@@ -135,7 +136,8 @@ export const FINDER_PLANS: SoftwarePlan[] = [
     summary: "A US plan with invoicing, expenses, journals, bank reconciliation and a broad set of reports.",
     included: ["Invoices, quotes and expenses", "Bank reconciliation", "Profit and Loss, Balance Sheet and 50+ reports", "One user plus one accountant"],
     limits: ["US free plan is available while annual revenue does not exceed US$50,000", "Up to 1,000 invoices and 1,000 bills/expenses per year", "Localized plans differ by country"],
-    monthlyInvoiceLimit: 83,
+    monthlyInvoiceLimit: null,
+    annualInvoiceLimit: 1000,
     maxUsers: 1,
     accountantAccess: "yes",
     automaticBankFeed: "unknown",
@@ -209,6 +211,7 @@ export const FINDER_PLANS: SoftwarePlan[] = [
     included: ["One company", "One user plus one accountant", "Up to 1,000 invoices", "Community support"],
     limits: ["Hosted on your own server", "You manage server security, updates, backups and availability", "Optional apps may cost extra"],
     monthlyInvoiceLimit: null,
+    annualInvoiceLimit: 1000,
     maxUsers: 1,
     accountantAccess: "yes",
     automaticBankFeed: "unknown",
@@ -282,7 +285,13 @@ export function findAccountingSoftware(answers: FinderAnswers): FinderResult {
       score -= 30;
       warnings.push("The published invoice limit may be too low for your selected monthly volume.");
     } else if (plan.monthlyInvoiceLimit !== null) {
-      reasons.push("The published invoice allowance covers the volume you selected.");
+      reasons.push("The published monthly invoice allowance covers the volume you selected.");
+    } else if (plan.annualInvoiceLimit !== undefined && plan.annualInvoiceLimit !== null) {
+      reasons.push("The provider publishes an annual invoice allowance rather than a monthly cap.");
+      if (answers.invoiceVolume === "high") {
+        score -= 10;
+        warnings.push("Your selected volume is high. Check the annual limit of " + plan.annualInvoiceLimit.toLocaleString() + " invoices against your actual yearly total.");
+      }
     } else {
       reasons.push("No monthly invoice cap is stated in the cited free-plan source.");
     }
