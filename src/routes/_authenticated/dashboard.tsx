@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GatedNavButton } from "@/components/gated-nav-button";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
   DollarSign,
@@ -36,6 +36,7 @@ import { useFxRates } from "@/hooks/use-fx";
 import { convert } from "@/lib/fx";
 import { useActiveCompanyId } from "@/hooks/useActiveCompanyId";
 import { GettingStartedChecklist } from "@/components/dashboard/GettingStartedChecklist";
+import { localDateKey } from "@/lib/business-book";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "Dashboard — Finflow Track" }] }),
@@ -63,6 +64,8 @@ type Exp = {
   currency: string;
 };
 type BankAcct = { id: string; current_balance: number; currency: string; is_active: boolean };
+type Payment = { payment_date: string; amount: number; currency: string };
+type Receivable = { balance: number; currency: string; days_overdue: number };
 
 function monthBuckets(months = 6) {
   const out: { key: string; label: string; revenue: number; expenses: number }[] = [];
@@ -85,9 +88,14 @@ function Dashboard() {
   const currencySymbol = getCurrencySymbol(currency);
   const { rates, loading: fxLoading, ts: fxTs } = useFxRates("USD");
   const fmt = (n: number) => formatCurrency(n, currency, { maximumFractionDigits: 0 });
-  const conv = (amount: number, from: string) => convert(amount, from || currency, currency, rates);
+  const conv = useCallback(
+    (amount: number, from: string) => convert(amount, from || currency, currency, rates),
+    [rates, currency],
+  );
   const companyId = useActiveCompanyId();
   const [invoices, setInvoices] = useState<Inv[]>([]);
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [receivables, setReceivables] = useState<Receivable[]>([]);
   const [expenses, setExpenses] = useState<Exp[]>([]);
   const [customers, setCustomers] = useState<{ id: string; name: string }[]>([]);
   const [bankAccounts, setBankAccounts] = useState<BankAcct[]>([]);
@@ -109,18 +117,25 @@ function Dashboard() {
     setLoading(true);
     setLoadError(false);
     setInvoices([]);
+    setPayments([]);
+    setReceivables([]);
     setExpenses([]);
     setCustomers([]);
     setBankAccounts([]);
 
     let cancelled = false;
     (async () => {
-      const [i, e, c, b] = await Promise.all([
+      const asOf = localDateKey();
+      const [i, p, r, e, c, b] = await Promise.all([
         supabase
           .from("invoices")
           .select("*")
           .eq("company_id", companyId)
           .order("created_at", { ascending: false }),
+        (supabase as any).from("payments")
+          .select("payment_date,amount,currency")
+          .eq("company_id", companyId).lte("payment_date", asOf),
+        (supabase as any).rpc("invoice_receivable_balances", { _company_id: companyId, _as_of: asOf }),
         supabase
           .from("expenses")
           .select("*")
@@ -134,13 +149,15 @@ function Dashboard() {
           .eq("is_active", true),
       ]);
       if (cancelled) return;
-      const anyFailed = Boolean(i.error || e.error || c.error || b.error);
+      const anyFailed = Boolean(i.error || p.error || r.error || e.error || c.error || b.error);
       if (anyFailed) {
         setLoadError(true);
         setLoading(false);
         return;
       }
       setInvoices((i.data ?? []) as Inv[]);
+      setPayments((p.data ?? []) as Payment[]);
+      setReceivables((r.data ?? []) as Receivable[]);
       setExpenses((e.data ?? []) as Exp[]);
       setCustomers((c.data ?? []) as { id: string; name: string }[]);
       setBankAccounts((b.data ?? []) as BankAcct[]);
@@ -154,26 +171,24 @@ function Dashboard() {
   }, [companyId, reloadKey]);
 
   const stats = useMemo(() => {
-    const revenue = invoices
-      .filter((i) => i.status === "paid")
-      .reduce((s, i) => s + conv(Number(i.total), i.currency), 0);
-    const exp = expenses.reduce((s, x) => s + conv(Number(x.amount), x.currency), 0);
-    const outstanding = invoices
-      .filter((i) => i.status === "sent" || i.status === "overdue")
-      .reduce((s, i) => s + conv(Number(i.total), i.currency), 0);
-    const today = new Date().toISOString().slice(0, 10);
-    const overdue = invoices
-      .filter((i) => i.status !== "paid" && i.due_date && i.due_date < today)
-      .reduce((s, i) => s + conv(Number(i.total), i.currency), 0);
-    const cash = bankAccounts.reduce((s, a) => s + conv(Number(a.current_balance), a.currency), 0);
-    return { revenue, expenses: exp, profit: revenue - exp, cash, outstanding, overdue };
-  }, [invoices, expenses, bankAccounts, rates, currency]);
+    const excluded = new Set(["draft", "void", "voided", "cancelled", "canceled"]);
+    const revenue = invoices.filter((i) => !excluded.has(i.status.toLowerCase()))
+      .reduce((sum, i) => sum + conv(Number(i.total), i.currency), 0);
+    const received = payments.reduce((sum, p) => sum + conv(Number(p.amount), p.currency), 0);
+    const exp = expenses.reduce((sum, x) => sum + conv(Number(x.amount), x.currency), 0);
+    const outstanding = receivables.reduce((sum, r) => sum + conv(Number(r.balance), r.currency), 0);
+    const overdue = receivables.filter((r) => Number(r.days_overdue) > 0)
+      .reduce((sum, r) => sum + conv(Number(r.balance), r.currency), 0);
+    const cash = bankAccounts.reduce((sum, a) => sum + conv(Number(a.current_balance), a.currency), 0);
+    return { revenue, received, expenses: exp, profit: revenue - exp, cash, outstanding, overdue };
+  }, [invoices, payments, receivables, expenses, bankAccounts, conv]);
 
   const trend = useMemo(() => {
     const b = monthBuckets(6);
     const idx = new Map(b.map((x, i) => [x.key, i]));
+    const excluded = new Set(["draft", "void", "voided", "cancelled", "canceled"]);
     for (const i of invoices) {
-      if (i.status !== "paid") continue;
+      if (excluded.has(i.status.toLowerCase())) continue;
       const k = i.issue_date.slice(0, 7);
       const j = idx.get(k);
       if (j !== undefined) b[j].revenue += conv(Number(i.total), i.currency);
@@ -184,7 +199,7 @@ function Dashboard() {
       if (j !== undefined) b[j].expenses += conv(Number(e.amount), e.currency);
     }
     return b.map((x) => ({ ...x, cashflow: x.revenue - x.expenses }));
-  }, [invoices, expenses, rates, currency]);
+  }, [invoices, expenses, conv]);
 
   // Real month-over-month deltas, derived from the same trend buckets shown in the chart
   // (not from live `stats`, which is all-time — this compares the two most recent months).
@@ -225,11 +240,20 @@ function Dashboard() {
 
   const kpis = [
     {
-      label: "Revenue",
+      label: "Invoiced revenue",
       value: stats.revenue,
       icon: DollarSign,
       delta: deltaLabel(deltas.revenue),
       up: deltas.revenue?.up ?? true,
+      tone: "text-emerald-600",
+      bg: "bg-emerald-500/10",
+    },
+    {
+      label: "Payments received",
+      value: stats.received,
+      icon: DollarSign,
+      delta: "",
+      up: true,
       tone: "text-emerald-600",
       bg: "bg-emerald-500/10",
     },
@@ -243,7 +267,7 @@ function Dashboard() {
       bg: "bg-amber-500/10",
     },
     {
-      label: "Profit",
+      label: "Estimated profit",
       value: stats.profit,
       icon: TrendingUp,
       delta: deltaLabel(deltas.profit),
@@ -270,7 +294,7 @@ function Dashboard() {
       bg: "bg-blue-500/10",
     },
     {
-      label: "Overdue bills",
+      label: "Overdue invoices",
       value: stats.overdue,
       icon: AlertTriangle,
       delta: "",
@@ -383,7 +407,7 @@ function Dashboard() {
       ) : (
         <>
       {/* KPI grid */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {kpis.map((k) => (
           <div
             key={k.label}
@@ -420,7 +444,7 @@ function Dashboard() {
         <div className="lg:col-span-2 rounded-xl border bg-card p-5">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="font-semibold">Revenue vs expenses</h2>
+              <h2 className="font-semibold">Invoiced revenue vs expenses</h2>
               <p className="text-xs text-muted-foreground">Last 6 months</p>
             </div>
           </div>
@@ -476,7 +500,7 @@ function Dashboard() {
         </div>
 
         <div className="rounded-xl border bg-card p-5">
-          <h2 className="font-semibold mb-1">Cash flow</h2>
+          <h2 className="font-semibold mb-1">Invoiced revenue less expenses</h2>
           <p className="text-xs text-muted-foreground mb-4">Net by month</p>
           <div className="h-72">
             {loading ? (
