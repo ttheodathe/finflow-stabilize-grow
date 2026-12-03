@@ -16,17 +16,17 @@ This report records a read-only baseline and does not authorize publication or c
 Connected property: `sc-domain:finflowtrack.com`  
 Report period: **November 3–30, 2026** (28 days, final data).
 
-| Landing page | Clicks | Impressions | CTR | Average position |
-| --- | ---: | ---: | ---: | ---: |
-| Homepage | 4 | 256 | 1.56% | 5.4 |
-| Free accounting software comparison | 2 | 765 | 0.26% | 13.3 |
-| How to record daily sales | 3 | 61 | 4.92% | 6.7 |
-| Accounts payable aging report | 1 | 191 | 0.52% | 21.7 |
-| How to keep track of business expenses | 0 | 148 | 0% | 18.9 |
-| Invoice payment terms | 0 | 469 | 0% | 37.8 |
-| Cash flow forecasting | 0 | 108 | 0% | 14.2 |
-| Break-even analysis | 0 | 138 | 0% | 16.6 |
-| Profit and loss statement | 0 | 119 | 0% | 9.0 |
+| Landing page                           | Clicks | Impressions | CTR   | Average position |
+| -------------------------------------- | -----: | ----------: | ----: | ---------------: |
+| Homepage                               |      4 |         256 | 1.56% |              5.4 |
+| Free accounting software comparison    |      2 |         765 | 0.26% |             13.3 |
+| How to record daily sales              |      3 |          61 | 4.92% |              6.7 |
+| Accounts payable aging report          |      1 |         191 | 0.52% |             21.7 |
+| How to keep track of business expenses |      0 |         148 |    0% |             18.9 |
+| Invoice payment terms                  |      0 |         469 |    0% |             37.8 |
+| Cash flow forecasting                  |      0 |         108 |    0% |             14.2 |
+| Break-even analysis                    |      0 |         138 |    0% |             16.6 |
+| Profit and loss statement              |      0 |         119 |    0% |              9.0 |
 
 The free-accounting comparison is the clearest current SEO opportunity: 765 impressions but only two clicks. The daily-sales page has much lower reach but a stronger observed CTR and average position. The expense page is visible but needs closer intent alignment. Do not interpret Search Console average position as a fixed rank, and do not treat impressions as market search volume.
 
@@ -50,12 +50,12 @@ Web stream: `G-XKQYZKSJ08`
 Property time zone: `Africa/Kigali`  
 Report period: **November 2–29, 2026** (28 complete property days).
 
-| Metric | Current 28 days | Previous 28 days | Change |
-| --- | ---: | ---: | ---: |
-| Organic sessions | 33 | 47 | -29.8% |
-| Active users | 15 | 16 | -6.3% |
-| Engaged sessions | 15 | 27 | -44.4% |
-| Engagement rate | 45.5% | 57.4% | -12.0 percentage points |
+| Metric           | Current 28 days | Previous 28 days | Change                  |
+| ---------------- | --------------: | ---------------: | ----------------------: |
+| Organic sessions |              33 |               47 |                  -29.8% |
+| Active users     |              15 |               16 |                   -6.3% |
+| Engaged sessions |              15 |               27 |                  -44.4% |
+| Engagement rate  |           45.5% |            57.4% | -12.0 percentage points |
 
 The measurement-health check found one web stream, enhanced measurement enabled, three configured key events, and no configuration issues. The three current key events are `qualify_lead`, `close_convert_lead`, and `purchase`. The property returned **zero organic key events** in this period.
 
