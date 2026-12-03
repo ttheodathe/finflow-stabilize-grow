@@ -260,7 +260,9 @@ function AboutPage() {
             for <span className="gradient-text">growing businesses</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            FinFlowTrack is built in Kigali, Rwanda, for businesses around the world. Our cloud-based platform helps growing teams manage invoices, expenses, and financial performance with clarity.
+            FinFlowTrack is built in Kigali, Rwanda, for businesses around the world. Our
+            cloud-based platform helps growing teams manage invoices, expenses, and financial
+            performance with clarity.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" className="bg-gradient-hero shadow-glow hover:opacity-95">
