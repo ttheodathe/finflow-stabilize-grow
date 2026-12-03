@@ -7,15 +7,15 @@
 - **Campaign ID:** FF-20261209-FREE-ACCOUNTING-REFRESH
 - **Revision proposal:** `content/operations/article-production/free-accounting-software-small-business/revision-proposal-2026-12-03.md`
 - **Proposal status:** Prepared for editorial review only; the deployable `content/blog/free-accounting-software-for-small-business.md` source remains unchanged.
-- **Proposed title:** Free Accounting Software for Small Business: 5 Plans Compared
-- **Proposed description:** Compare 5 free accounting plans for small businesses. Check invoice limits, expenses, reports, bank connections, users, and regional restrictions.
-- **New query answers:** Adds direct, source-backed answers for invoice limits and included reports, plus the newly verified QuickBooks Free plan and its small monthly usage caps.
+- **Proposed title:** Free Accounting Software for Small Business: 6 Cloud Plans Compared
+- **Proposed description:** Compare 6 free cloud accounting plans for small businesses, plus desktop options. Check invoice, user, report, and regional limits.
+- **New query answers:** Adds direct, source-backed answers for invoice limits and included reports, including newly verified QuickBooks Free and Odoo One App Free plans.
 - **Release condition:** Recheck provider terms on December 7 and approve the exact revision before promoting it to the live content source.
 - **Scheduled editorial date:** December 9, 2026 (Africa/Kigali)
 - **Primary query theme:** free accounting software for small business
 - **Related observed query themes:** free accounting apps for business; free bookkeeping with reports; free software that tracks invoices; free accounting plans versus trials
 - **Search intent:** Commercial investigation with explanatory sub-intent. Searchers are comparing genuine $0 plans, feature coverage, plan limits, and whether a free option will support their current workflows.
-- **Audience:** Freelancers, consultants, small service businesses, and owner-led businesses comparing cloud accounting products before choosing a plan. GSC is connected to the US market; do not assume query demand or competitor plan details are identical in every country.
+- **Audience:** Freelancers, consultants, small service businesses, and owner-led businesses comparing accounting tools before choosing a plan. The Search Console property is global, not US-only. OpenSEO's keyword-metrics default market is US; do not confuse that project setting with the geographic scope of GSC data.
 - **Article angle:** A neutral, evidence-led comparison that helps a small business test whether an ongoing free plan supports its required workflow. Explain limits and regional differences, not just feature checkmarks.
 
 ## Search Console evidence
@@ -57,13 +57,15 @@ These are three visible query rows, not a complete accounting of the page's 765 
 
 Query rows are examples, not a complete decomposition of all page impressions. Low-volume and anonymized queries may not appear in the report.
 
+**Country context for the same page and window:** the page-level country report shows 70 impressions from the United States (about 9.2% of the page's 765 impressions), 27 from Germany, 25 from Canada, 24 from France, and 18 from Italy, with additional impressions spread across many other countries. This is global Search Console visibility. Do not describe the audience as US-only or confuse the OpenSEO project's US keyword-metrics default with the global GSC property. Provider-plan rows must remain explicitly regional where eligibility and limits differ.
+
 ## Indexing and page context
 
 The Google URL Inspection result returned **PASS / Submitted and indexed**, with both user-declared and Google-selected canonical set to the existing URL. The most recent reported Google crawl was **September 23, 2026**. The URL is listed in the XML sitemap.
 
 Implication: metadata or content changed after that crawl may not yet be reflected in Google's stored understanding of the page. Do not change the slug or canonical. After the approved refresh is deployed, verify the live page and sitemap, then use Search Console's URL Inspection workflow to request a recrawl if appropriate.
 
-The existing page already contains a four-product comparison and sections on ongoing free plans versus trials, feature limits, data export, security considerations, and business types. The review proposal expands the comparison to five products by adding QuickBooks Free. The goal is to improve precision and decision usefulness, not pad the word count.
+The existing page already contains a four-product comparison and sections on ongoing free plans versus trials, feature limits, data export, security considerations, and business types. The review proposal expands the main comparison to six hosted plans by adding QuickBooks Free and Odoo One App Free, then separates desktop and self-hosted alternatives so unlike deployment models are not treated as equivalent. The goal is to improve precision and decision usefulness, not pad the word count.
 
 ## Current product facts approved for this article
 
@@ -79,6 +81,11 @@ Primary source: https://www.finflowtrack.com/pricing
 Do not claim that Free includes payroll, CRM, HR, tax filing, bank feeds, API access, advanced reporting, AI Bookkeeper, recurring invoices, or other paid-only/unverified features. Do not describe bank reconciliation as an automatic bank-feed integration.
 
 ## Competitor evidence checked December 3, 2026
+
+The current results are competitive. TechnologyAdvice's September 23, 2026 comparison is written by a CPA and describes a feature-scoring methodology; the U.S. Chamber of Commerce also has a recent free-accounting comparison. FinFlow should not publish a thin rewritten list. Differentiate with a clear sourced limits matrix, country-aware caveats, and a useful decision checklist.
+
+- [TechnologyAdvice: 5 Best Free Accounting Software for 2026](https://technologyadvice.com/blog/accounting/best-free-accounting-software/)
+- [U.S. Chamber of Commerce: Free Accounting Tools for Small Businesses](https://www.uschamber.com/co/run/finance/free-accounting-tools-for-small-businesses)
 
 Use official provider pages as the source of truth. Recheck each source immediately before the December 9 release because prices, features, eligibility, and regional terms can change.
 
@@ -107,19 +114,26 @@ Use official provider pages as the source of truth. Recheck each source immediat
    - The same page lists additional constraints (including mileage and contractor limits); only include these if they help a specific reader decision and remain accurate after the December 7 recheck.
    - Recheck eligibility, payment conditions, and the full limits directly on the official page before publication.
 
+5. **Odoo One App Free — https://www.odoo.com/pricing**
+   - The official US pricing page lists One App Free at $0 with one selected app on Odoo Online and unlimited users.
+   - Odoo's FAQ states that required app dependencies for the selected app can be included without extra cost, but installing additional apps can move the account to a paid plan.
+   - Do not describe One App Free as the full Odoo suite. Verify which invoicing, expense, and report workflows are included in the selected Accounting app and its dependencies before making specific claims.
+
 ## Content revisions to prioritize
 
-1. Move a compact decision summary near the top: what counts as an ongoing free plan, the most important limits to check, and why region matters.
-2. Keep the five-option comparison, but make each cell specific and qualified. Distinguish free-plan features from paid-plan features and transaction fees.
-3. Expand the comparison to five plans by adding QuickBooks Free. The official provider page lists a $0/month plan with one user, no accountant access, up to 2 invoices and 1 estimate per month, 1 connected bank account, 2 receipt captures per month, and three core reports (Profit and Loss, Balance Sheet, and Account QuickReport). Unlimited invoicing is conditional on qualifying for QuickBooks Payments; do not present that as the standard limit.
-4. Add a clear "checked on December 3, 2026" note to the comparison, then recheck prices and limits on December 7 before publication.
-5. Make the Zoho row explicitly US-specific and state its $50,000 annual-revenue eligibility threshold and annual invoice/expense limits.
-6. Explain that Wave's payment-processing fees and optional payment features are separate from its $0 subscription price.
-7. Keep the article neutral. It is not a ranking, review, or hands-on product test. State that limitation.
-8. Preserve the existing URL and canonical. Do not create separate near-duplicate pages for individual free-plan terms.
-9. Use an evidence note beside each plan comparison, and link directly to provider pricing pages.
-10. Keep a clear FinFlow CTA after the reader has seen the comparison and limits. Link to current pricing and the Free signup path; do not imply that all product features are free.
-11. Include a concise checklist readers can use to test invoice creation, expense capture, reporting, user/company limits, and data export before committing.
+1. Move a compact decision summary near the top: define ongoing $0 plans, identify the limits that matter most, and state why country and deployment type matter.
+2. Keep a six-option hosted comparison, with each row specific and qualified. Distinguish free-plan features from paid features, app limits, regional conditions, and transaction/payment fees.
+3. Add Odoo One App Free with its one-app/unlimited-user model. State clearly that it is not the full Odoo suite and that adding apps can trigger a paid plan.
+4. Add QuickBooks Free with its one-user/no-accountant limit, up to 2 invoices and 1 estimate per month, one connected bank account, two receipt captures per month, and three core reports. Unlimited invoicing is conditional on qualifying for QuickBooks Payments; do not present it as the standard limit.
+5. Add a separate, concise section for GnuCash and Manager desktop editions and Akaunting Standard On-Premise. Explain that they are not hosted cloud plans and that installation, hosting, backup, security maintenance, and support responsibilities differ.
+6. Add a clear "checked on December 3, 2026" note to the comparison, then recheck provider prices and limits on December 7 before publication.
+7. Make the Zoho row explicitly US-specific and state its $50,000 annual-revenue eligibility threshold and annual invoice/expense limits.
+8. Explain that Wave's payment-processing fees and optional payment features are separate from its $0 subscription price.
+9. Keep the article neutral. It is not a ranking, review, or hands-on product test. State that limitation.
+10. Preserve the existing URL and canonical. Do not create separate near-duplicate pages for individual free-plan terms.
+11. Use an evidence note beside each plan comparison, and link directly to provider pricing pages.
+12. Keep a clear FinFlow CTA after the reader has seen the comparison and limits. Link to current pricing and the Free signup path; do not imply that all product features are free.
+13. Include a concise checklist readers can use to test invoice creation, expense capture, reporting, user/company limits, and data export before committing.
 
 ## Internal links
 
