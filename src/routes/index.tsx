@@ -178,6 +178,7 @@ function LandingPage() {
         <Hero />
         <HowItWorks />
         <Features />
+        <FreeTools />
         <Trust />
         <Pricing />
         <Faq />
@@ -223,6 +224,9 @@ function Header() {
           <Link to="/pricing" className={navLink}>
             Pricing
           </Link>
+          <a href="#free-tools" className={navLink}>
+            Free tools
+          </a>
           <a href="#how-it-works" className={navLink}>
             How it works
           </a>
@@ -269,6 +273,9 @@ function Header() {
             <Link to="/pricing" onClick={() => setOpen(false)} className="text-sm font-medium">
               Pricing
             </Link>
+            <a href="#free-tools" onClick={() => setOpen(false)} className="text-sm font-medium">
+              Free tools
+            </a>
             <a href="#how-it-works" onClick={() => setOpen(false)} className="text-sm font-medium">
               How it works
             </a>
@@ -505,6 +512,67 @@ function Features() {
               <h3 className="text-lg font-semibold">{f.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
             </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FreeTools() {
+  const tools = [
+    {
+      icon: FileText,
+      title: "Free Invoice Generator",
+      description:
+        "Create a professional invoice, add your line items and download a PDF. Use it without creating an account.",
+      href: "/tools/invoice-generator" as const,
+      action: "Create an invoice",
+    },
+    {
+      icon: BarChart3,
+      title: "Break-Even Calculator",
+      description:
+        "Estimate the sales needed to cover your costs, explore a target profit and understand your margin of safety.",
+      href: "/tools/break-even-calculator" as const,
+      action: "Calculate break-even",
+    },
+  ];
+
+  return (
+    <section id="free-tools" className="scroll-mt-20 py-20">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <Badge variant="secondary" className="mb-4">
+            Free business tools
+          </Badge>
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Useful finance tools, ready when you need them
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Try these free tools without signing up. When you need a place to keep your business
+            records together, explore FinFlow Track.
+          </p>
+        </div>
+        <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+          {tools.map((tool) => (
+            <article
+              key={tool.title}
+              className="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/40"
+            >
+              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-hero shadow-glow">
+                <tool.icon className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
+              </div>
+              <h3 className="text-xl font-semibold">{tool.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {tool.description}
+              </p>
+              <Button asChild variant="outline" className="mt-6">
+                <Link to={tool.href}>
+                  {tool.action} <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </article>
           ))}
         </div>
       </div>
