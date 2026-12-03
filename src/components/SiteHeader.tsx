@@ -73,13 +73,14 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="md:hidden"
+          className="inline-flex min-h-11 min-w-[5.5rem] items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          <span>{open ? "Close" : "Menu"}</span>
         </button>
       </div>
 
