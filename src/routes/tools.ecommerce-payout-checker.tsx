@@ -187,7 +187,11 @@ function AmountInput({
     <label htmlFor={id} className="block min-w-0 space-y-1.5">
       <span className="text-sm font-medium">
         {label}
-        {required && <span className="ml-1 text-destructive" aria-hidden="true">*</span>}
+        {required && (
+          <span className="ml-1 text-destructive" aria-hidden="true">
+            *
+          </span>
+        )}
       </span>
       <input
         id={id}
@@ -206,15 +210,7 @@ function AmountInput({
   );
 }
 
-function ResultCard({
-  label,
-  value,
-  note,
-}: {
-  label: string;
-  value: string;
-  note?: string;
-}) {
+function ResultCard({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <div className="rounded-xl border bg-card p-4">
       <p className="text-sm text-muted-foreground">{label}</p>
@@ -303,14 +299,13 @@ function EcommercePayoutCheckerPage() {
       ["Expected payout", result.expectedPayout.toFixed(2)],
       ["Actual bank deposit", result.actualDeposit?.toFixed(2) ?? ""],
       ["Actual minus expected", result.variance?.toFixed(2) ?? ""],
-      ["Note", "Illustrative calculation only. Confirm every amount against the original settlement and bank statement."],
+      [
+        "Note",
+        "Illustrative calculation only. Confirm every amount against the original settlement and bank statement.",
+      ],
     ];
     const csv = rows
-      .map((row) =>
-        row
-          .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
-          .join(","),
-      )
+      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
       .join("\r\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -332,7 +327,9 @@ function EcommercePayoutCheckerPage() {
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">Home</Link>
+          <Link to="/" className="hover:text-foreground">
+            Home
+          </Link>
           <span className="mx-2">/</span>
           <span>Tools</span>
           <span className="mx-2">/</span>
@@ -348,21 +345,26 @@ function EcommercePayoutCheckerPage() {
             Ecommerce Payout Reconciliation Checker
           </h1>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
-            Estimate what an online-store or marketplace settlement should pay out after
-            discounts, refunds, fees, reserves and other adjustments. Compare that estimate
-            with the deposit shown on your bank statement.
+            Estimate what an online-store or marketplace settlement should pay out after discounts,
+            refunds, fees, reserves and other adjustments. Compare that estimate with the deposit
+            shown on your bank statement.
           </p>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            No account or file upload required. Your figures are calculated in this browser and
-            are not sent to FinFlow Track.
+            No account or file upload required. Your figures are calculated in this browser and are
+            not sent to FinFlow Track.
           </p>
         </div>
 
         <div className="mt-9 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
-          <section className="rounded-2xl border bg-card p-5 shadow-sm sm:p-7" aria-labelledby="inputs-heading">
+          <section
+            className="rounded-2xl border bg-card p-5 shadow-sm sm:p-7"
+            aria-labelledby="inputs-heading"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 id="inputs-heading" className="text-xl font-semibold">Enter one settlement</h2>
+                <h2 id="inputs-heading" className="text-xl font-semibold">
+                  Enter one settlement
+                </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Use figures from the same settlement statement and currency.
                 </p>
@@ -384,9 +386,13 @@ function EcommercePayoutCheckerPage() {
                   onChange={(event) => setCurrency(event.target.value)}
                   className="w-full rounded-lg border bg-background px-3 py-2.5 font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  {["USD", "EUR", "GBP", "CAD", "AUD", "RWF", "KES", "NGN", "ZAR", "CHF"].map((code) => (
-                    <option key={code} value={code}>{code}</option>
-                  ))}
+                  {["USD", "EUR", "GBP", "CAD", "AUD", "RWF", "KES", "NGN", "ZAR", "CHF"].map(
+                    (code) => (
+                      <option key={code} value={code}>
+                        {code}
+                      </option>
+                    ),
+                  )}
                 </select>
               </label>
               <div className="flex items-end">
@@ -449,12 +455,19 @@ function EcommercePayoutCheckerPage() {
 
           <section className="space-y-5" aria-live="polite" aria-labelledby="results-heading">
             <div>
-              <h2 id="results-heading" className="text-xl font-semibold">Payout summary</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Calculated from the figures above.</p>
+              <h2 id="results-heading" className="text-xl font-semibold">
+                Payout summary
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Calculated from the figures above.
+              </p>
             </div>
 
             {!result ? (
-              <div role="status" className="rounded-xl border bg-muted/30 p-5 text-sm text-muted-foreground">
+              <div
+                role="status"
+                className="rounded-xl border bg-muted/30 p-5 text-sm text-muted-foreground"
+              >
                 {parsed.invalidKey
                   ? "Enter valid, non-negative amounts. Leave fields blank when they do not apply."
                   : "Enter gross sales to calculate an estimated payout."}
@@ -467,18 +480,25 @@ function EcommercePayoutCheckerPage() {
                     {money(result.expectedPayout, currency)}
                   </p>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Credits {money(result.totalCredits, currency)} less deductions {money(result.totalDeductions, currency)}, applied to gross sales.
+                    Credits {money(result.totalCredits, currency)} less deductions{" "}
+                    {money(result.totalDeductions, currency)}, applied to gross sales.
                   </p>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
                   <ResultCard
                     label="Actual bank deposit"
-                    value={result.actualDeposit === null ? "Not entered" : money(result.actualDeposit, currency)}
+                    value={
+                      result.actualDeposit === null
+                        ? "Not entered"
+                        : money(result.actualDeposit, currency)
+                    }
                   />
                   <ResultCard
                     label="Actual minus estimated payout"
-                    value={result.variance === null ? "Not available" : money(result.variance, currency)}
+                    value={
+                      result.variance === null ? "Not available" : money(result.variance, currency)
+                    }
                     note={
                       result.variance === null
                         ? "Enter the bank deposit to compare."
@@ -492,10 +512,19 @@ function EcommercePayoutCheckerPage() {
                 </div>
 
                 {result.variance !== null && (
-                  <div className={(isMatched ? "border-emerald-600/30 bg-emerald-600/5" : "border-amber-600/30 bg-amber-600/5") + " rounded-xl border p-4 text-sm"}>
-                    <strong>{isMatched ? "Amounts match within one cent." : "Review the difference."}</strong>
+                  <div
+                    className={
+                      (isMatched
+                        ? "border-emerald-600/30 bg-emerald-600/5"
+                        : "border-amber-600/30 bg-amber-600/5") + " rounded-xl border p-4 text-sm"
+                    }
+                  >
+                    <strong>
+                      {isMatched ? "Amounts match within one cent." : "Review the difference."}
+                    </strong>
                     <p className="mt-1 text-muted-foreground">
-                      Check settlement dates, fees, refunds, reserves, tax withheld, exchange rates and other adjustments against the provider statement.
+                      Check settlement dates, fees, refunds, reserves, tax withheld, exchange rates
+                      and other adjustments against the provider statement.
                     </p>
                   </div>
                 )}
@@ -517,8 +546,13 @@ function EcommercePayoutCheckerPage() {
             <h2 className="text-2xl font-semibold">How to use this checker</h2>
             <ol className="mt-4 list-decimal space-y-3 pl-5 leading-7 text-muted-foreground">
               <li>Open one marketplace or payment-provider settlement statement.</li>
-              <li>Enter the gross sales and shipping amounts using the statement's own definitions.</li>
-              <li>Enter discounts, refunds, platform fees, payment fees, reserves and other deductions once each.</li>
+              <li>
+                Enter the gross sales and shipping amounts using the statement's own definitions.
+              </li>
+              <li>
+                Enter discounts, refunds, platform fees, payment fees, reserves and other deductions
+                once each.
+              </li>
               <li>Enter the bank deposit to compare it with the estimate.</li>
               <li>Investigate any difference before treating the settlement as reconciled.</li>
             </ol>
@@ -527,14 +561,14 @@ function EcommercePayoutCheckerPage() {
             <h2 className="text-2xl font-semibold">What the result does—and does not—mean</h2>
             <p className="mt-3 leading-7 text-muted-foreground">
               The checker adds and subtracts the amounts you enter. It does not identify missing
-              transactions, decide accounting classifications, calculate tax, connect to Shopify
-              or another marketplace, or create accounting entries. The settlement report and
-              bank statement remain the records to verify.
+              transactions, decide accounting classifications, calculate tax, connect to Shopify or
+              another marketplace, or create accounting entries. The settlement report and bank
+              statement remain the records to verify.
             </p>
             <p className="mt-3 leading-7 text-muted-foreground">
-              If the provider already excludes an amount from gross sales, do not enter it again
-              as a deduction. In particular, include tax withheld only when the statement shows
-              it as a payout deduction and your gross figure includes it.
+              If the provider already excludes an amount from gross sales, do not enter it again as
+              a deduction. In particular, include tax withheld only when the statement shows it as a
+              payout deduction and your gross figure includes it.
             </p>
           </div>
         </section>
@@ -545,20 +579,32 @@ function EcommercePayoutCheckerPage() {
             A bank deposit is not always the same as sales for the period. Online sellers need to
             keep order totals, discounts, refunds, marketplace charges, inventory costs and
             settlement deposits understandable. Read our guides on{" "}
-            <Link to="/blog/$slug" params={{ slug: "how-to-record-daily-sales-small-business" }} className="font-medium text-primary underline underline-offset-4">
+            <Link
+              to="/blog/$slug"
+              params={{ slug: "how-to-record-daily-sales-small-business" }}
+              className="font-medium text-primary underline underline-offset-4"
+            >
               recording daily sales
             </Link>{" "}
             and{" "}
-            <Link to="/blog/$slug" params={{ slug: "track-product-sales-in-excel" }} className="font-medium text-primary underline underline-offset-4">
+            <Link
+              to="/blog/$slug"
+              params={{ slug: "track-product-sales-in-excel" }}
+              className="font-medium text-primary underline underline-offset-4"
+            >
               tracking product sales in a spreadsheet
-            </Link>.
+            </Link>
+            .
           </p>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            FinFlow Track can help businesses record sales, expenses and inventory-related
-            activity within the capabilities and plan limits shown on its current features page.
-            It does not automatically import marketplace orders or reconcile provider payouts.
+            FinFlow Track can help businesses record sales, expenses and inventory-related activity
+            within the capabilities and plan limits shown on its current features page. It does not
+            automatically import marketplace orders or reconcile provider payouts.
           </p>
-          <Link to="/features" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90">
+          <Link
+            to="/features"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
+          >
             Review FinFlow Track features <ArrowRight className="h-4 w-4" />
           </Link>
         </section>
