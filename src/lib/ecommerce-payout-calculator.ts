@@ -25,9 +25,7 @@ function roundMoney(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-export function calculateEcommercePayout(
-  inputs: EcommercePayoutInputs,
-): EcommercePayoutResult {
+export function calculateEcommercePayout(inputs: EcommercePayoutInputs): EcommercePayoutResult {
   const values = [
     inputs.grossSales,
     inputs.shippingCollected,
@@ -50,9 +48,7 @@ export function calculateEcommercePayout(
     throw new RangeError("Payout inputs must be finite, non-negative amounts.");
   }
 
-  const totalCredits = roundMoney(
-    inputs.shippingCollected + inputs.otherCredits,
-  );
+  const totalCredits = roundMoney(inputs.shippingCollected + inputs.otherCredits);
   const totalDeductions = roundMoney(
     inputs.discounts +
       inputs.refunds +
@@ -63,20 +59,14 @@ export function calculateEcommercePayout(
       inputs.reservesWithheld +
       inputs.otherDeductions,
   );
-  const expectedPayout = roundMoney(
-    inputs.grossSales + totalCredits - totalDeductions,
-  );
-  const actualDeposit =
-    inputs.actualDeposit == null ? null : roundMoney(inputs.actualDeposit);
+  const expectedPayout = roundMoney(inputs.grossSales + totalCredits - totalDeductions);
+  const actualDeposit = inputs.actualDeposit == null ? null : roundMoney(inputs.actualDeposit);
 
   return {
     expectedPayout,
     totalCredits,
     totalDeductions,
     actualDeposit,
-    variance:
-      actualDeposit == null
-        ? null
-        : roundMoney(actualDeposit - expectedPayout),
+    variance: actualDeposit == null ? null : roundMoney(actualDeposit - expectedPayout),
   };
 }
