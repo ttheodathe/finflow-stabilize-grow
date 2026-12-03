@@ -137,7 +137,7 @@ function BecomeAPartnerPage() {
                 <div className="text-2xl font-bold text-primary">Kigali</div>
                 <div className="mt-1 text-xs text-muted-foreground">
                   <Link to="/about" className="underline hover:text-foreground">
-Based in Rwanda
+                    Based in Rwanda
                   </Link>
                 </div>
               </div>
