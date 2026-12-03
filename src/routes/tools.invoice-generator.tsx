@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type HTMLInputTypeAttribute,
+} from "react";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { ArrowRight, Download, FileText, Plus, ShieldCheck, Trash2 } from "lucide-react";
@@ -119,7 +124,7 @@ function TextField({
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
-  type?: string;
+  type?: HTMLInputTypeAttribute;
   required?: boolean;
 }) {
   return (
