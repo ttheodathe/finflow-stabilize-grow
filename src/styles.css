@@ -191,3 +191,104 @@
 @utility shadow-glow {
   box-shadow: var(--shadow-glow);
 }
+
+
+/* Compatibility palette for older mobile browsers without OKLCH support. */
+@supports not (color: oklch(0 0 0)) {
+  :root {
+    --background: #fcfcfd;
+    --foreground: #202938;
+    --card: #ffffff;
+    --card-foreground: #202938;
+    --popover: #ffffff;
+    --popover-foreground: #202938;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --secondary: #10b981;
+    --secondary-foreground: #123b30;
+    --muted: #f1f3f7;
+    --muted-foreground: #687386;
+    --accent: #f59e0b;
+    --accent-foreground: #3d2b08;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --success: #10b981;
+    --success-foreground: #123b30;
+    --warning: #f59e0b;
+    --warning-foreground: #3d2b08;
+    --border: #e2e6ed;
+    --input: #e2e6ed;
+    --ring: #2563eb;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #202938;
+    --sidebar-primary: #2563eb;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f1f3f7;
+    --sidebar-accent-foreground: #202938;
+    --sidebar-border: #e2e6ed;
+    --sidebar-ring: #2563eb;
+    --gradient-hero: linear-gradient(135deg, #2563eb 0%, #0ea5e9 50%, #10b981 100%);
+    --gradient-subtle: linear-gradient(180deg, #fcfcfd 0%, #f1f4fa 100%);
+    --gradient-glass: linear-gradient(135deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.3));
+    --shadow-soft: 0 1px 2px rgb(31 41 55 / 0.04), 0 4px 16px rgb(31 41 55 / 0.06);
+    --shadow-elevated: 0 8px 30px rgb(59 91 150 / 0.12);
+    --shadow-glow: 0 10px 40px rgb(37 99 235 / 0.2);
+  }
+
+  .dark {
+    --background: #171c29;
+    --foreground: #f7f8fb;
+    --card: #222a39;
+    --card-foreground: #f7f8fb;
+    --popover: #222a39;
+    --popover-foreground: #f7f8fb;
+    --primary: #668df4;
+    --primary-foreground: #111827;
+    --secondary: #10b981;
+    --secondary-foreground: #123b30;
+    --muted: #30394b;
+    --muted-foreground: #b2bdcf;
+    --accent: #f59e0b;
+    --accent-foreground: #3d2b08;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --success: #10b981;
+    --success-foreground: #123b30;
+    --warning: #f59e0b;
+    --warning-foreground: #3d2b08;
+    --border: rgb(255 255 255 / 0.12);
+    --input: rgb(255 255 255 / 0.18);
+    --ring: #668df4;
+    --sidebar: #222a39;
+    --sidebar-foreground: #f7f8fb;
+    --sidebar-primary: #668df4;
+    --sidebar-primary-foreground: #111827;
+    --sidebar-accent: #30394b;
+    --sidebar-accent-foreground: #f7f8fb;
+    --sidebar-border: rgb(255 255 255 / 0.12);
+    --sidebar-ring: #668df4;
+    --gradient-hero: linear-gradient(135deg, #2563eb 0%, #0ea5e9 50%, #10b981 100%);
+    --gradient-subtle: linear-gradient(180deg, #171c29 0%, #222a39 100%);
+    --gradient-glass: linear-gradient(135deg, rgb(34 42 57 / 0.7), rgb(34 42 57 / 0.3));
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
