@@ -35,11 +35,11 @@ These are page-level Search Console observations, not estimated market search vo
 
 **Query-level evidence supporting the proposed additions (same 28-day window):**
 
-| Observed query | Impressions | Average position |
-| --- | ---: | ---: |
-| free business accounting apps worth considering | 47 | 9.7 |
-| is it free bookkeeping platforms with reporting features? | 24 | 9.1 |
-| which free accounting programs can track invoices? | 16 | 10.9 |
+| Observed query                                            | Impressions | Average position |
+| --------------------------------------------------------- | ----------: | ---------------: |
+| free business accounting apps worth considering           |          47 |              9.7 |
+| is it free bookkeeping platforms with reporting features? |          24 |              9.1 |
+| which free accounting programs can track invoices?        |          16 |             10.9 |
 
 These are three visible query rows, not a complete accounting of the page's 765 impressions. The query report contains 70 visible rows; some impressions may be assigned to anonymized or omitted queries. The page's two clicks are reported at page level.
 
