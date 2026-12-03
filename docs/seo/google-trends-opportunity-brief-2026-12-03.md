@@ -23,9 +23,6 @@ Official methodology:
 - [Google Trends FAQ — sampling and normalization](https://support.google.com/trends/answer/4365533)
 - [Google News Initiative — understanding Trends data](https://newsinitiative.withgoogle.com/resources/trainings/fundamentals/google-trends-understanding-the-data/)
 
-A separate UK software-search study reported year-over-year growth for “accounting software” (+144%) and “invoicing software” (+137%), but that study uses Ahrefs search data, **not Google Trends**. It is corroborating category context, not proof for ecommerce bookkeeping demand.
-
-Source: [UK SaaS search trends study](https://www. ) — do not quote these figures in external FinFlow content until the original study URL and methodology have been re-verified. This reference is intentionally excluded from any public-facing copy.
 
 ## What first-party Search Console says
 
