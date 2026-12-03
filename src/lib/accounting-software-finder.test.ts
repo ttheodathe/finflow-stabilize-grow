@@ -60,6 +60,18 @@ test("team and accountant constraints lower a single-user plan's fit", () => {
   assert.ok(quickBooks.warnings.some((warning) => warning.includes("accountant access")));
 });
 
+test("a separately included accountant can satisfy a two-person access need", () => {
+  const result = findAccountingSoftware({
+    ...base,
+    country: "US",
+    teamSize: "small",
+    accountantAccess: true,
+  });
+  const zoho = result.matches.find((match) => match.plan.id === "zoho");
+  assert.ok(zoho);
+  assert.ok(!zoho.warnings.some((warning) => warning.includes("user limit")));
+});
+
 test("automatic bank-feed preference penalizes plans where the feature is not included", () => {
   const result = findAccountingSoftware({ ...base, bankPreference: "automatic" });
   const wave = result.matches.find((match) => match.plan.id === "wave");
