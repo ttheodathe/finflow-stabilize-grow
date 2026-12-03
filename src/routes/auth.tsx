@@ -88,9 +88,7 @@ function AuthPage() {
   const [referralCode, setReferralCode] = useState("");
   const [referralStatus, setReferralStatus] = useState<
     "idle" | "checking" | "valid" | "invalid" | "unavailable"
-  >(
-    "idle",
-  );
+  >("idle");
 
   useEffect(() => setMode(initialMode), [initialMode]);
 
