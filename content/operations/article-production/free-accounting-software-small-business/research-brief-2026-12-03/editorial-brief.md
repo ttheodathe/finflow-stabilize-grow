@@ -18,26 +18,26 @@ Source: the connected Search Console property `sc-domain:finflowtrack.com`, page
 
 **Page baseline, November 3–30, 2026 (28 days):**
 
-| Metric | Observed value |
-| --- | ---: |
-| Impressions | 765 |
-| Clicks | 2 |
-| CTR | 0.26% |
-| Average position | 13.3 |
+| Metric           | Observed value |
+| ---------------- | -------------: |
+| Impressions      |            765 |
+| Clicks           |              2 |
+| CTR              |          0.26% |
+| Average position |           13.3 |
 
 These are page-level Search Console observations, not estimated market search volumes. Average position is an aggregate and should not be interpreted as a fixed rank for every user or location.
 
 **Observed query examples for this page:**
 
-| Query | Impressions | Average position |
-| --- | ---: | ---: |
-| free business accounting apps worth considering | 47 | 9.7 |
-| is it free bookkeeping platforms with reporting features? | 24 | 9.1 |
-| which free accounting programs can track invoices? | 16 | 10.9 |
-| what should a small business know about small business software free trials? | 19 | 10.7 |
-| free accounting solutions for a growing small business | 10 | 7.8 |
-| best free accounting software for a small company | 7 | 8.9 |
-| which accounting tools provide bookkeeping features for free? | 5 | 9.6 |
+| Query                                                                        | Impressions | Average position |
+| ---------------------------------------------------------------------------- | ----------: | ---------------: |
+| free business accounting apps worth considering                              |          47 |              9.7 |
+| is it free bookkeeping platforms with reporting features?                    |          24 |              9.1 |
+| which free accounting programs can track invoices?                           |          16 |             10.9 |
+| what should a small business know about small business software free trials? |          19 |             10.7 |
+| free accounting solutions for a growing small business                       |          10 |              7.8 |
+| best free accounting software for a small company                            |           7 |              8.9 |
+| which accounting tools provide bookkeeping features for free?                |           5 |              9.6 |
 
 Query rows are examples, not a complete decomposition of all page impressions. Low-volume and anonymized queries may not appear in the report.
 
