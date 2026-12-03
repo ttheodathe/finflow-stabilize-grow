@@ -77,8 +77,7 @@ function monthBuckets(months = 6) {
       key: `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`,
       label: x.toLocaleString("en", { month: "short" }),
       revenue: 0,
-      expenses: 0,
-    });
+      expenses: 0,    });
   }
   return out;
 }
@@ -132,10 +131,15 @@ function Dashboard() {
           .select("*")
           .eq("company_id", companyId)
           .order("created_at", { ascending: false }),
-        (supabase as any).from("payments")
+        (supabase as any)
+          .from("payments")
           .select("payment_date,amount,currency")
-          .eq("company_id", companyId).lte("payment_date", asOf),
-        (supabase as any).rpc("invoice_receivable_balances", { _company_id: companyId, _as_of: asOf }),
+          .eq("company_id", companyId)
+          .lte("payment_date", asOf),
+        (supabase as any).rpc("invoice_receivable_balances", {
+          _company_id: companyId,
+          _as_of: asOf,
+        }),
         supabase
           .from("expenses")
           .select("*")
@@ -152,8 +156,7 @@ function Dashboard() {
       const anyFailed = Boolean(i.error || p.error || r.error || e.error || c.error || b.error);
       if (anyFailed) {
         setLoadError(true);
-        setLoading(false);
-        return;
+        setLoading(false);        return;
       }
       setInvoices((i.data ?? []) as Inv[]);
       setPayments((p.data ?? []) as Payment[]);
@@ -172,14 +175,22 @@ function Dashboard() {
 
   const stats = useMemo(() => {
     const excluded = new Set(["draft", "void", "voided", "cancelled", "canceled"]);
-    const revenue = invoices.filter((i) => !excluded.has(i.status.toLowerCase()))
+    const revenue = invoices
+      .filter((i) => !excluded.has(i.status.toLowerCase()))
       .reduce((sum, i) => sum + conv(Number(i.total), i.currency), 0);
     const received = payments.reduce((sum, p) => sum + conv(Number(p.amount), p.currency), 0);
     const exp = expenses.reduce((sum, x) => sum + conv(Number(x.amount), x.currency), 0);
-    const outstanding = receivables.reduce((sum, r) => sum + conv(Number(r.balance), r.currency), 0);
-    const overdue = receivables.filter((r) => Number(r.days_overdue) > 0)
+    const outstanding = receivables.reduce(
+      (sum, r) => sum + conv(Number(r.balance), r.currency),
+      0,
+    );
+    const overdue = receivables
+      .filter((r) => Number(r.days_overdue) > 0)
       .reduce((sum, r) => sum + conv(Number(r.balance), r.currency), 0);
-    const cash = bankAccounts.reduce((sum, a) => sum + conv(Number(a.current_balance), a.currency), 0);
+    const cash = bankAccounts.reduce(
+      (sum, a) => sum + conv(Number(a.current_balance), a.currency),
+      0,
+    );
     return { revenue, received, expenses: exp, profit: revenue - exp, cash, outstanding, overdue };
   }, [invoices, payments, receivables, expenses, bankAccounts, conv]);
 
@@ -224,8 +235,7 @@ function Dashboard() {
         up: thisMonth.revenue >= lastMonth.revenue,
       },
       expenses: {
-        pct: pct(thisMonth.expenses, lastMonth.expenses),
-        up: thisMonth.expenses <= lastMonth.expenses,
+        pct: pct(thisMonth.expenses, lastMonth.expenses),        up: thisMonth.expenses <= lastMonth.expenses,
       },
       profit: { pct: pct(thisProfit, lastProfit), up: thisProfit >= lastProfit },
     };
@@ -304,8 +314,7 @@ function Dashboard() {
     },
   ];
 
-  const quickActions = [
-    { label: "New invoice", to: "/invoices", icon: FileText },
+  const quickActions = [    { label: "New invoice", to: "/invoices", icon: FileText },
     { label: "Add customer", to: "/customers", icon: UserPlus },
     { label: "Record expense", to: "/expenses", icon: Plus },
     { label: "Create bill", to: "/purchases/bills", icon: FileSpreadsheet },
@@ -330,7 +339,11 @@ function Dashboard() {
                 <>
                   {" "}
                   Data as of{" "}
-                  {new Date(loadedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.
+                  {new Date(loadedAt).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                  .
                 </>
               )}
             </span>
@@ -364,8 +377,7 @@ function Dashboard() {
           </div>
           <h2 className="text-lg font-semibold">Couldn't load your dashboard</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-            This is likely a temporary connection issue — your data is safe. Try again in a
-            moment.
+            This is likely a temporary connection issue — your data is safe. Try again in a moment.
           </p>
           <div className="mt-6">
             <Button variant="outline" size="sm" onClick={() => setReloadKey((k) => k + 1)}>
@@ -380,228 +392,226 @@ function Dashboard() {
           above and stop here, instead of also rendering a KPI grid full
           of zeros underneath it. */}
       {!loading && !loadError ? (
-      invoices.length === 0 && expenses.length === 0 && bankAccounts.length === 0 ? (
-        <div className="rounded-xl border bg-card p-10 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-            <TrendingUp className="h-6 w-6 text-primary" />
-          </div>
-          <h2 className="text-lg font-semibold">Let's get your books started</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-            Your dashboard will fill in with revenue, expenses, and cash flow as soon as you
-            record your first invoice or expense.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            {quickActions.map((a) => (
-              <GatedNavButton
-                key={a.label}
-                to={a.to}
-                label={a.label}
-                icon={a.icon}
-                variant="outline"
-                size="sm"
-                className="gap-1.5"
-              />
-            ))}
-          </div>
-        </div>
-      ) : (
-        <>
-      {/* KPI grid */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {kpis.map((k) => (
-          <div
-            key={k.label}
-            className="group relative overflow-hidden rounded-xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-lg"
-          >
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-hero opacity-70 transition-opacity group-hover:opacity-100" />
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                {k.label}
-              </span>
-              <div className={`h-7 w-7 rounded-md flex items-center justify-center ${k.bg}`}>
-                <k.icon className={`h-3.5 w-3.5 ${k.tone}`} />
-              </div>
+        invoices.length === 0 && expenses.length === 0 && bankAccounts.length === 0 ? (
+          <div className="rounded-xl border bg-card p-10 text-center">[stdout cut: the last 4000 of 4022 bytes]
+Name="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+              <TrendingUp className="h-6 w-6 text-primary" />
             </div>
-            <div className="mt-2 text-2xl font-bold">{loading ? "—" : fmt(k.value)}</div>
-            {k.delta && (
-              <div
-                className={`mt-1 inline-flex items-center gap-1 text-xs ${k.up ? "text-emerald-600" : "text-rose-600"}`}
-              >
-                {k.up ? (
-                  <ArrowUpRight className="h-3 w-3" />
-                ) : (
-                  <ArrowDownRight className="h-3 w-3" />
-                )}
-                {k.delta} vs last month
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Charts */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-xl border bg-card p-5">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="font-semibold">Invoiced revenue vs expenses</h2>
-              <p className="text-xs text-muted-foreground">Last 6 months</p>
+            <h2 className="text-lg font-semibold">Let's get your books started</h2>
+            <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+              Your dashboard will fill in with revenue, expenses, and cash flow as soon as you
+              record your first invoice or expense.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+              {quickActions.map((a) => (
+                <GatedNavButton
+                  key={a.label}
+                  to={a.to}
+                  label={a.label}
+                  icon={a.icon}
+                  variant="outline"
+                  size="sm"
+                  className="gap-1.5"
+                />
+              ))}
             </div>
           </div>
-          <div className="h-72">
-            {loading ? (
-              <div className="h-full w-full animate-pulse rounded-lg bg-muted/50" />
-            ) : (
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={trend}>
-                <defs>
-                  <linearGradient id="rev" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="exp" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--destructive)" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="var(--destructive)" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} />
-                <YAxis
-                  stroke="var(--muted-foreground)"
-                  fontSize={12}
-                  tickFormatter={(v) => `${currencySymbol}${v}`}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: "var(--card)",
-                    border: "1px solid var(--border)",
-                    borderRadius: 8,
-                  }}
-                />
-                <Legend />
-                <Area
-                  type="monotone"
-                  dataKey="revenue"
-                  stroke="var(--primary)"
-                  fill="url(#rev)"
-                  strokeWidth={2}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="expenses"
-                  stroke="var(--destructive)"
-                  fill="url(#exp)"
-                  strokeWidth={2}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-            )}
-          </div>
-        </div>
+        ) : (
+          <>
+            {/* KPI grid */}
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {kpis.map((k) => (
+                <div
+                  key={k.label}
+                  className="group relative overflow-hidden rounded-xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <div className="absolute inset-x-0 top-0 h-1 bg-gradient-hero opacity-70 transition-opacity group-hover:opacity-100" />
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                      {k.label}
+                    </span>
+                    <div className={`h-7 w-7 rounded-md flex items-center justify-center ${k.bg}`}>
+                      <k.icon className={`h-3.5 w-3.5 ${k.tone}`} />
+                    </div>
+                  </div>
+                  <div className="mt-2 text-2xl font-bold">{loading ? "—" : fmt(k.value)}</div>
+                  {k.delta && (
+                    <div
+                      className={`mt-1 inline-flex items-center gap-1 text-xs ${k.up ? "text-emerald-600" : "text-rose-600"}`}
+                    >
+                      {k.up ? (
+                        <ArrowUpRight className="h-3 w-3" />
+                      ) : (
+                        <ArrowDownRight className="h-3 w-3" />
+                      )}
+                      {k.delta} vs last month
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
 
-        <div className="rounded-xl border bg-card p-5">
-          <h2 className="font-semibold mb-1">Invoiced revenue less expenses</h2>
-          <p className="text-xs text-muted-foreground mb-4">Net by month</p>
-          <div className="h-72">
-            {loading ? (
-              <div className="h-full w-full animate-pulse rounded-lg bg-muted/50" />
-            ) : (
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={trend}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} />
-                <YAxis
-                  stroke="var(--muted-foreground)"
-                  fontSize={12}
-                  tickFormatter={(v) => `${currencySymbol}${v}`}
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: "var(--card)",
-                    border: "1px solid var(--border)",
-                    borderRadius: 8,
-                  }}
-                />
-                <Bar dataKey="cashflow" fill="var(--primary)" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Recent activity */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border bg-card">
-          <div className="flex items-center justify-between p-4 border-b">
-            <h2 className="font-semibold">Recent invoices</h2>
-            <Link to="/invoices" className="text-xs text-primary hover:underline">
-              View all
-            </Link>
-          </div>
-          <div className="divide-y">
-            {invoices.length === 0 && (
-              <div className="p-6 text-sm text-muted-foreground text-center">
-                No invoices yet.{" "}
-                <Link to="/invoices" className="text-primary hover:underline">
-                  Create one →
-                </Link>
-              </div>
-            )}
-            {invoices.slice(0, 5).map((i) => (
-              <div key={i.id} className="flex items-center justify-between p-4">
-                <div>
-                  <div className="font-medium text-sm">{i.invoice_number}</div>
-                  <div className="text-xs text-muted-foreground">
-                    {i.customer_id ? (customerMap.get(i.customer_id) ?? "—") : "No customer"} ·{" "}
-                    {i.issue_date}
+            {/* Charts */}
+            <div className="grid gap-4 lg:grid-cols-3">
+              <div className="lg:col-span-2 rounded-xl border bg-card p-5">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 className="font-semibold">Invoiced revenue vs expenses</h2>
+                    <p className="text-xs text-muted-foreground">Last 6 months</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <div className="font-semibold text-sm">{fmt(Number(i.total))}</div>
-                  <div
-                    className={`text-xs uppercase tracking-wide ${i.status === "paid" ? "text-emerald-600" : i.status === "overdue" ? "text-rose-600" : "text-muted-foreground"}`}
-                  >
-                    {i.status}
-                  </div>
+                <div className="h-72">
+                  {loading ? (
+                    <div className="h-full w-full animate-pulse rounded-lg bg-muted/50" />
+                  ) : (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={trend}>
+                        <defs>
+                          <linearGradient id="rev" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.4} />
+                            <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
+                          </linearGradient>
+                          <linearGradient id="exp" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="var(--destructive)" stopOpacity={0.3} />
+                            <stop offset="95%" stopColor="var(--destructive)" stopOpacity={0} />                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                        <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} />
+                        <YAxis
+                          stroke="var(--muted-foreground)"
+                          fontSize={12}
+                          tickFormatter={(v) => `${currencySymbol}${v}`}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            background: "var(--card)",
+                            border: "1px solid var(--border)",
+                            borderRadius: 8,
+                          }}
+                        />
+                        <Legend />
+                        <Area
+                          type="monotone"
+                          dataKey="revenue"
+                          stroke="var(--primary)"
+                          fill="url(#rev)"
+                          strokeWidth={2}
+                        />
+                        <Area
+                          type="monotone"
+                          dataKey="expenses"
+                          stroke="var(--destructive)"
+                          fill="url(#exp)"
+                          strokeWidth={2}
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  )}
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
 
-        <div className="rounded-xl border bg-card">
-          <div className="flex items-center justify-between p-4 border-b">
-            <h2 className="font-semibold">Recent expenses</h2>
-            <Link to="/expenses" className="text-xs text-primary hover:underline">
-              View all
-            </Link>
-          </div>
-          <div className="divide-y">
-            {expenses.length === 0 && (
-              <div className="p-6 text-sm text-muted-foreground text-center">
-                No expenses yet.{" "}
-                <Link to="/expenses" className="text-primary hover:underline">
-                  Scan a receipt →
-                </Link>
-              </div>
-            )}
-            {expenses.slice(0, 5).map((e) => (
-              <div key={e.id} className="flex items-center justify-between p-4">
-                <div>
-                  <div className="font-medium text-sm">{e.vendor ?? "Unknown vendor"}</div>
-                  <div className="text-xs text-muted-foreground">
-                    {e.category ?? "Uncategorized"} · {e.expense_date}
-                  </div>
+              <div className="rounded-xl border bg-card p-5">
+                <h2 className="font-semibold mb-1">Invoiced revenue less expenses</h2>
+                <p className="text-xs text-muted-foreground mb-4">Net by month</p>
+                <div className="h-72">
+                  {loading ? (
+                    <div className="h-full w-full animate-pulse rounded-lg bg-muted/50" />
+                  ) : (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={trend}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                        <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} />
+                        <YAxis
+                          stroke="var(--muted-foreground)"
+                          fontSize={12}
+                          tickFormatter={(v) => `${currencySymbol}${v}`}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            background: "var(--card)",
+                            border: "1px solid var(--border)",
+                            borderRadius: 8,
+                          }}
+                        />
+                        <Bar dataKey="cashflow" fill="var(--primary)" radius={[6, 6, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  )}
                 </div>
-                <div className="font-semibold text-sm">{fmt(Number(e.amount))}</div>
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
-        </>
-      )
+            </div>
+
+            {/* Recent activity */}
+            <div className="grid gap-4 lg:grid-cols-2">
+              <div className="rounded-xl border bg-card">
+                <div className="flex items-center justify-between p-4 border-b">
+                  <h2 className="font-semibold">Recent invoices</h2>
+                  <Link to="/invoices" className="text-xs text-primary hover:underline">
+                    View all
+                  </Link>
+                </div>
+                <div className="divide-y">
+                  {invoices.length === 0 && (
+                    <div className="p-6 text-sm text-muted-foreground text-center">                      No invoices yet.{" "}
+                      <Link to="/invoices" className="text-primary hover:underline">
+                        Create one →
+                      </Link>
+                    </div>
+                  )}
+                  {invoices.slice(0, 5).map((i) => (
+                    <div key={i.id} className="flex items-center justify-between p-4">
+                      <div>
+                        <div className="font-medium text-sm">{i.invoice_number}</div>
+                        <div className="text-xs text-muted-foreground">
+                          {i.customer_id ? (customerMap.get(i.customer_id) ?? "—") : "No customer"}{" "}
+                          · {i.issue_date}
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-semibold text-sm">{fmt(Number(i.total))}</div>
+                        <div
+                          className={`text-xs uppercase tracking-wide ${i.status === "paid" ? "text-emerald-600" : i.status === "overdue" ? "text-rose-600" : "text-muted-foreground"}`}
+                        >
+                          {i.status}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-xl border bg-card">
+                <div className="flex items-center justify-between p-4 border-b">
+                  <h2 className="font-semibold">Recent expenses</h2>
+                  <Link to="/expenses" className="text-xs text-primary hover:underline">
+                    View all
+                  </Link>
+                </div>
+                <div className="divide-y">
+                  {expenses.length === 0 && (
+                    <div className="p-6 text-sm text-muted-foreground text-center">
+                      No expenses yet.{" "}
+                      <Link to="/expenses" className="text-primary hover:underline">
+                        Scan a receipt →
+                      </Link>
+                    </div>
+                  )}
+                  {expenses.slice(0, 5).map((e) => (
+                    <div key={e.id} className="flex items-center justify-between p-4">
+                      <div>
+                        <div className="font-medium text-sm">{e.vendor ?? "Unknown vendor"}</div>
+                        <div className="text-xs text-muted-foreground">
+                          {e.category ?? "Uncategorized"} · {e.expense_date}
+                        </div>
+                      </div>
+                      <div className="font-semibold text-sm">{fmt(Number(e.amount))}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>
+        )
       ) : null}
     </div>
   );
