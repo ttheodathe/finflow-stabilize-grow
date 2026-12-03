@@ -27,6 +27,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           "/compare/finflow-track-vs-xero",
           "/compare/finflow-track-vs-wave",
           "/compare/finflow-track-vs-zoho-books",
+          "/tools",
           "/tools/break-even-calculator",
           "/tools/free-accounting-software-finder",
           "/tools/ecommerce-payout-checker",
