@@ -27,6 +27,18 @@ test("Wave is placed in the country-restricted group outside the US and Canada",
   assert.ok(!result.matches.some((match) => match.plan.id === "wave"));
 });
 
+test("US-specific plan terms are not presented as confirmed outside the US", () => {
+  const result = findAccountingSoftware({ ...base, country: "RW" });
+  const quickBooks = result.matches.find((match) => match.plan.id === "quickbooks");
+  const zoho = result.matches.find((match) => match.plan.id === "zoho");
+  assert.ok(quickBooks);
+  assert.ok(zoho);
+  assert.ok(quickBooks.warnings.some((warning) => warning.includes("does not confirm availability")));
+  assert.ok(zoho.warnings.some((warning) => warning.includes("does not confirm availability")));
+  assert.ok(!result.countryRestricted.some((match) => match.plan.id === "quickbooks"));
+  assert.ok(!result.countryRestricted.some((match) => match.plan.id === "zoho"));
+});
+
 test("QuickBooks Free is flagged when the selected volume exceeds two invoices monthly", () => {
   const result = findAccountingSoftware({ ...base, invoiceVolume: "medium" });
   const quickBooks = result.matches.find((match) => match.plan.id === "quickbooks");
