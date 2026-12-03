@@ -79,7 +79,11 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
         >
-          {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          {open ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
           <span>{open ? "Close" : "Menu"}</span>
         </button>
       </div>
@@ -100,7 +104,12 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <a href="/#free-tools" className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted">Free tools</a>
+            <a
+              href="/#free-tools"
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted"
+            >
+              Free tools
+            </a>
             <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
               {signedIn ? (
                 <Button asChild size="sm" className="bg-gradient-hero">

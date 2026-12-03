@@ -259,26 +259,53 @@ function Header() {
           aria-expanded={open}
           aria-controls="mobile-nav"
         >
-          {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          {open ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
           <span>{open ? "Close" : "Menu"}</span>
         </button>
       </div>
       {open && (
-        <div id="mobile-nav" className="border-t border-border bg-background px-4 py-3 shadow-lg sm:px-6 md:hidden">
+        <div
+          id="mobile-nav"
+          className="border-t border-border bg-background px-4 py-3 shadow-lg sm:px-6 md:hidden"
+        >
           <nav aria-label="Mobile" className="flex flex-col gap-3">
-            <Link to="/features" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Link
+              to="/features"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               Features
             </Link>
-            <Link to="/guides" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Link
+              to="/guides"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               Guides
             </Link>
-            <Link to="/pricing" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Link
+              to="/pricing"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               Pricing
             </Link>
-            <a href="#free-tools" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <a
+              href="#free-tools"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               Free tools
             </a>
-            <a href="#how-it-works" onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <a
+              href="#how-it-works"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               How it works
             </a>
             <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">

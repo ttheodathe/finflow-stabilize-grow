@@ -192,7 +192,6 @@
   box-shadow: var(--shadow-glow);
 }
 
-
 /* Compatibility palette for older mobile browsers without OKLCH support. */
 @supports not (color: oklch(0 0 0)) {
   :root {

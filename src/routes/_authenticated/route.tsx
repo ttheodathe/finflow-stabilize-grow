@@ -1,18 +1,10 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  SidebarProvider,
-  SidebarInset,
-  SidebarTrigger,
-} from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { MobileHeader } from "@/components/mobile-header";
 import { NotificationBell } from "@/components/NotificationBell";
-import {
-  hasCompletedOnboarding,
-  getPendingPlan,
-  rememberVerificationEmail,
-} from "@/lib/auth-flow";
+import { hasCompletedOnboarding, getPendingPlan, rememberVerificationEmail } from "@/lib/auth-flow";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
