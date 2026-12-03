@@ -16,7 +16,7 @@ This report records a read-only baseline and does not authorize publication or c
 Connected property: `sc-domain:finflowtrack.com`  
 Report period: **November 3–30, 2026** (28 days, final data).
 
-| Landing page                           | Clicks | Impressions | CTR   | Average position |
+| Landing page                           | Clicks | Impressions |   CTR | Average position |
 | -------------------------------------- | -----: | ----------: | ----: | ---------------: |
 | Homepage                               |      4 |         256 | 1.56% |              5.4 |
 | Free accounting software comparison    |      2 |         765 | 0.26% |             13.3 |
@@ -50,7 +50,7 @@ Web stream: `G-XKQYZKSJ08`
 Property time zone: `Africa/Kigali`  
 Report period: **November 2–29, 2026** (28 complete property days).
 
-| Metric           | Current 28 days | Previous 28 days | Change                  |
+| Metric           | Current 28 days | Previous 28 days |                  Change |
 | ---------------- | --------------: | ---------------: | ----------------------: |
 | Organic sessions |              33 |               47 |                  -29.8% |
 | Active users     |              15 |               16 |                   -6.3% |
