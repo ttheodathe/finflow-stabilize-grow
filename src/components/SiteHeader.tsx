@@ -28,13 +28,13 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-background">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
         <Link to="/" className="flex items-center gap-3" aria-label="FinFlow Track home">
           <img
             src="/logo.png"
             alt="FinFlow Track — Smart Finance. Clear Growth."
-            className="h-10 w-auto max-w-[190px] object-contain"
+            className="h-9 w-auto max-w-[min(58vw,190px)] object-contain sm:h-10"
           />
         </Link>
 
@@ -73,20 +73,25 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="md:hidden"
+          className="inline-flex min-h-11 min-w-[5.5rem] items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
+          <span>{open ? "Close" : "Menu"}</span>
         </button>
       </div>
 
       {open && (
         <div
           id="mobile-navigation"
-          className="border-t border-border bg-background px-6 py-4 md:hidden"
+          className="border-t border-border bg-background px-4 py-3 shadow-lg sm:px-6 md:hidden"
         >
           <nav className="flex flex-col gap-3">
             {navLinks.map((link) => (
@@ -94,12 +99,18 @@ export function SiteHeader() {
                 key={link.label}
                 to={link.to}
                 onClick={() => setOpen(false)}
-                className="text-sm font-medium"
+                className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {link.label}
               </Link>
             ))}
-            <div className="mt-2 flex flex-col gap-2">
+            <a
+              href="/#free-tools"
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted"
+            >
+              Free tools
+            </a>
+            <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
               {signedIn ? (
                 <Button asChild size="sm" className="bg-gradient-hero">
                   <Link to="/dashboard">Go to dashboard</Link>

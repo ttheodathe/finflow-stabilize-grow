@@ -206,12 +206,12 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
         <Link to="/" className="flex items-center gap-3" aria-label="FinFlow Track home">
           <img
             src="/logo.png"
             alt="FinFlow Track — Smart Finance. Clear Growth."
-            className="h-10 w-auto max-w-[190px] object-contain"
+            className="h-9 w-auto max-w-[min(58vw,190px)] object-contain sm:h-10"
           />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
@@ -252,34 +252,63 @@ function Header() {
           )}
         </div>
         <button
-          className="md:hidden"
+          type="button"
+          className="inline-flex min-h-11 min-w-[5.5rem] items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary px-3 text-sm font-semibold text-primary-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
+          <span>{open ? "Close" : "Menu"}</span>
         </button>
       </div>
       {open && (
-        <div id="mobile-nav" className="border-t border-border bg-background px-6 py-4 md:hidden">
+        <div
+          id="mobile-nav"
+          className="border-t border-border bg-background px-4 py-3 shadow-lg sm:px-6 md:hidden"
+        >
           <nav aria-label="Mobile" className="flex flex-col gap-3">
-            <Link to="/features" onClick={() => setOpen(false)} className="text-sm font-medium">
+            <Link
+              to="/features"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               Features
             </Link>
-            <Link to="/guides" onClick={() => setOpen(false)} className="text-sm font-medium">
+            <Link
+              to="/guides"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               Guides
             </Link>
-            <Link to="/pricing" onClick={() => setOpen(false)} className="text-sm font-medium">
+            <Link
+              to="/pricing"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               Pricing
             </Link>
-            <a href="#free-tools" onClick={() => setOpen(false)} className="text-sm font-medium">
+            <a
+              href="#free-tools"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               Free tools
             </a>
-            <a href="#how-it-works" onClick={() => setOpen(false)} className="text-sm font-medium">
+            <a
+              href="#how-it-works"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
               How it works
             </a>
-            <div className="mt-2 flex flex-col gap-2">
+            <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
               {signedIn ? (
                 <Button asChild size="sm" className="bg-gradient-hero">
                   <Link to="/dashboard">Go to dashboard</Link>

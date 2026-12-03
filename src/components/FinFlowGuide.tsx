@@ -188,11 +188,11 @@ export function FinFlowGuide({ pathname }: { pathname: string }) {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-3 z-[60] sm:right-6">
       {open && (
         <section
           aria-label="FinFlow Guide chat"
-          className="mb-3 flex h-[min(620px,calc(100dvh-110px))] w-[min(calc(100vw-2rem),390px)] flex-col overflow-hidden rounded-2xl border bg-background shadow-2xl"
+          className="mb-3 flex h-[min(620px,calc(100vh-110px))] w-[min(calc(100vw-2rem),390px)] flex-col overflow-hidden rounded-2xl border bg-background shadow-2xl"
         >
           <header className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground">
             <div>
