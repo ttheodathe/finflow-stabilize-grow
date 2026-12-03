@@ -5,6 +5,12 @@
 - **Existing public URL:** https://www.finflowtrack.com/blog/free-accounting-software-for-small-business
 - **Change strategy:** Refresh the existing URL only. Do not create a competing article.
 - **Campaign ID:** FF-20261209-FREE-ACCOUNTING-REFRESH
+- **Revision proposal:** `content/operations/article-production/free-accounting-software-small-business/revision-proposal-2026-12-03.md`
+- **Proposal status:** Prepared for editorial review only; the deployable `content/blog/free-accounting-software-for-small-business.md` source remains unchanged.
+- **Proposed title:** Free Accounting Software for Small Business: 4 Plans Compared
+- **Proposed description:** Compare 4 free accounting apps for small businesses. Check invoicing, expenses, reports, user limits, and country-specific restrictions before choosing.
+- **New query answers:** Adds direct, source-backed answers for invoice-limit and included-report questions already observed in this page's Search Console data.
+- **Release condition:** Recheck provider terms on December 7 and approve the exact revision before promoting it to the live content source.
 - **Scheduled editorial date:** December 9, 2026 (Africa/Kigali)
 - **Primary query theme:** free accounting software for small business
 - **Related observed query themes:** free accounting apps for business; free bookkeeping with reports; free software that tracks invoices; free accounting plans versus trials
@@ -26,6 +32,16 @@ Source: the connected Search Console property `sc-domain:finflowtrack.com`, page
 | Average position |           13.3 |
 
 These are page-level Search Console observations, not estimated market search volumes. Average position is an aggregate and should not be interpreted as a fixed rank for every user or location.
+
+**Query-level evidence supporting the proposed additions (same 28-day window):**
+
+| Observed query | Impressions | Average position |
+| --- | ---: | ---: |
+| free business accounting apps worth considering | 47 | 9.7 |
+| is it free bookkeeping platforms with reporting features? | 24 | 9.1 |
+| which free accounting programs can track invoices? | 16 | 10.9 |
+
+These are three visible query rows, not a complete accounting of the page's 765 impressions. The query report contains 70 visible rows; some impressions may be assigned to anonymized or omitted queries. The page's two clicks are reported at page level.
 
 **Observed query examples for this page:**
 
@@ -127,7 +143,8 @@ A separate article at `/blog/best-accounting-software-for-small-business` target
 ## Release checklist
 
 - [ ] Recheck all provider plan pages on December 7 and update the source register.
-- [ ] Revise the existing article without changing its URL.
+- [x] Prepare a review-only revision proposal without changing the deployable article source.
+- [ ] Review and approve the exact proposed revision, then promote it to the existing article source without changing its URL.
 - [ ] Run the originality and duplicate-intent checks.
 - [ ] Verify every product claim against the current pricing pages and the repository capability allowlist.
 - [ ] Check all outbound and internal links.
