@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "calendarPath": "content/operations/editorial-calendar/30-day-calendar.md",
+  "period": {
+    "start": "2026-12-03",
+    "end": "2027-01-01",
+    "timeZone": "Africa/Kigali",
+    "publishTimeLocal": "05:00",
+    "publishTimeUtc": "03:00"
+  },
+  "releaseSlots": [
+    {
+      "date": "2026-12-09",
+      "slug": "free-accounting-software-for-small-business",
+      "operation": "EXISTING_ARTICLE_UPDATE",
+      "title": "Free Accounting Software for Small Business: 4 Options Compared",
+      "url": "https://www.finflowtrack.com/blog/free-accounting-software-for-small-business",
+      "primaryIntent": "Compare genuinely free accounting software with free trials and explain plan limits.",
+      "gscEvidence": "1,084 page impressions, 3 clicks, 0.277% CTR, average position 15.12 during 2026-08-29 to 2026-11-29. Query examples include free business accounting apps worth considering (47 impressions, position 9.7), free bookkeeping platforms with reporting (37, 8.8), and free invoice-tracking accounting programs (35, 10.8)."
+    },
+    {
+      "date": "2026-12-14",
+      "slug": "how-to-keep-track-of-business-expenses",
+      "operation": "EXISTING_ARTICLE_UPDATE",
+      "title": "How to Track Business Expenses for a Small Business",
+      "url": "https://www.finflowtrack.com/blog/how-to-keep-track-of-business-expenses",
+      "primaryIntent": "Show a repeatable expense-recording workflow, from transaction capture to weekly review.",
+      "gscEvidence": "978 page impressions, 0 clicks, 0% CTR, average position 30.4. Core query examples include how to track business expenses (38 impressions, position 24.6), how to keep track of business expenses (33, 21.8), and recording business expenses (24, 21.7). Exclude business-checking-account comparison intent."
+    },
+    {
+      "date": "2026-12-19",
+      "slug": "reducing-late-invoice-payments",
+      "operation": "EXISTING_ARTICLE_UPDATE",
+      "title": "How to Follow Up on an Overdue Invoice: Timing and Email Templates",
+      "url": "https://www.finflowtrack.com/blog/reducing-late-invoice-payments",
+      "primaryIntent": "Provide practical, reusable reminder timing and polite overdue-invoice email templates.",
+      "gscEvidence": "The existing URL is a thin article (approximately 1,068 characters in the repository inventory), making a same-URL rewrite more appropriate than creating a competing late-payment page."
+    },
+    {
+      "date": "2026-12-24",
+      "slug": "accounts-receivable-management",
+      "operation": "EXISTING_ARTICLE_UPDATE",
+      "title": "Accounts Receivable Management for Small Business",
+      "url": "https://www.finflowtrack.com/blog/accounts-receivable-management",
+      "primaryIntent": "Help owners understand outstanding invoices, aging buckets, collection priorities, and a weekly receivables review.",
+      "gscEvidence": "58 page impressions, 0 clicks, average position 47.9. Differentiate this page from the existing invoice-payment-terms guide with a worked aging example and collection workflow."
+    },
+    {
+      "date": "2026-12-29",
+      "slug": "cash-flow-forecasting-small-business",
+      "operation": "EXISTING_ARTICLE_UPDATE",
+      "title": "Cash Flow Forecasting for Small Business: 13-Week Guide",
+      "url": "https://www.finflowtrack.com/blog/cash-flow-forecasting-small-business",
+      "primaryIntent": "Answer how small businesses forecast cash flow and how far ahead they should forecast, with a clear 13-week method.",
+      "gscEvidence": "205 page impressions, 2 clicks, 0.98% CTR, average position 24.7. Query examples include how far out should a small business forecast cash flow (10 impressions, position 10.5) and how do small businesses forecast cash flow (4, position 10.8)."
+    },
+    {
+      "date": "2027-01-01",
+      "slug": "invoice-payment-terms",
+      "operation": "EXISTING_ARTICLE_UPDATE",
+      "title": "Invoice Payment Terms: Examples, Net 30, and How to Choose",
+      "url": "https://www.finflowtrack.com/blog/invoice-payment-terms",
+      "primaryIntent": "Explain common payment terms, due-date examples, and how to choose terms that customers can understand.",
+      "gscEvidence": "469 page impressions, 0 clicks, average position 37.8. Query examples include invoice terms example (14 impressions, position 21.4) and invoice payment terms definitions (7, position 17.6). Preserve this URL and avoid spinning off near-duplicate Net-term pages."
+    }
+  ]
+}

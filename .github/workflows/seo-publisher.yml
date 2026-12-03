@@ -1,6 +1,10 @@
 name: SEO approved article publisher
 
 on:
+  # GitHub cron is UTC. The gate reads the 30-day calendar in Africa/Kigali
+  # and permits only the six explicitly listed release dates at 05:00 Kigali.
+  schedule:
+    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       publish:
@@ -23,8 +27,29 @@ permissions:
   id-token: write
 
 jobs:
+  schedule-gate:
+    name: Check the repository publication calendar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+      expected_slug: ${{ steps.gate.outputs.expected_slug }}
+      publish_date: ${{ steps.gate.outputs.publish_date }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check today's Kigali release slot
+        id: gate
+        run: node seo-engine/publishing/schedule-gate.mjs
+
   oidc-preflight:
-    name: Verify publisher identity without touching content
+    name: Verify acceptance publisher identity without touching content
     if: github.event_name == 'workflow_dispatch' && inputs.publish != true && inputs.verify_production != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -32,7 +57,6 @@ jobs:
       id-token: write
       contents: read
     env:
-      # This endpoint is acceptance-only and permits only a non-mutating OIDC ping.
       SEO_PUBLISHER_URL: https://bufbyfwstdqvwnkhyrea.supabase.co/functions/v1/seo-article-publisher-acceptance
       SEO_PUBLISHER_AUDIENCE: finflowtrack-seo-publisher
     steps:
@@ -47,7 +71,13 @@ jobs:
 
   production-oidc-preflight:
     name: Verify production publisher identity without touching content
-    if: github.event_name == 'workflow_dispatch' && inputs.verify_production == true
+    needs: schedule-gate
+    if: >-
+      needs.schedule-gate.outputs.run == 'true' &&
+      (
+        (github.event_name == 'schedule' && vars.ARTICLE_PUBLISHING_ENABLED == 'true') ||
+        (github.event_name == 'workflow_dispatch' && inputs.verify_production == true)
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -67,14 +97,22 @@ jobs:
         run: node seo-engine/publishing/publisher-api.mjs ping
 
   publish:
-    name: Publish one approved article
-    needs: production-oidc-preflight
-    if: github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.verify_production == true && needs.production-oidc-preflight.result == 'success' && vars.ARTICLE_PUBLISHING_ENABLED == 'true'
+    name: Publish the exact approved calendar article
+    needs: [schedule-gate, production-oidc-preflight]
+    if: >-
+      needs.schedule-gate.outputs.run == 'true' &&
+      needs.production-oidc-preflight.result == 'success' &&
+      vars.ARTICLE_PUBLISHING_ENABLED == 'true' &&
+      (
+        github.event_name == 'schedule' ||
+        (github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.verify_production == true)
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: write
       id-token: write
+      statuses: read
     env:
       SEO_PUBLISHER_URL: https://zjaamxvqjiymgfujrtjm.supabase.co/functions/v1/seo-article-publisher
       SEO_PUBLISHER_AUDIENCE: finflowtrack-seo-publisher
@@ -90,8 +128,11 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Claim one approved article revision
+      - name: Claim the exact approved calendar article
         id: claim
+        env:
+          PUBLISH_EXPECTED_SLUG: ${{ needs.schedule-gate.outputs.expected_slug }}
+          PUBLISH_SCHEDULED_DATE: ${{ needs.schedule-gate.outputs.publish_date }}
         run: node seo-engine/publishing/publisher-api.mjs claim
       - name: Prepare publication worktree
         id: prepare
