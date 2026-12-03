@@ -26,6 +26,7 @@ export type SoftwarePlan = {
   accountantAccess: "yes" | "no" | "unknown";
   automaticBankFeed: "yes" | "no" | "unknown";
   supportedCountries: FinderCountry[] | "not-country-restricted" | "not-verified";
+  countryRule?: "restricted" | "plan-terms-only";
   regionalNote: string;
   setupNote: string;
   sourceName: string;
@@ -97,6 +98,7 @@ export const FINDER_PLANS: SoftwarePlan[] = [
     accountantAccess: "no",
     automaticBankFeed: "yes",
     supportedCountries: ["US"],
+    countryRule: "plan-terms-only",
     regionalNote: "The free-plan details in this Finder are based on QuickBooks' US offer. Do not assume the same offer or eligibility applies in other countries.",
     setupNote: "Hosted in a browser. The free offer includes one bank connection; check the current provider terms and payment eligibility.",
     sourceName: "QuickBooks Free",
@@ -117,6 +119,7 @@ export const FINDER_PLANS: SoftwarePlan[] = [
     accountantAccess: "unknown",
     automaticBankFeed: "no",
     supportedCountries: ["US", "CA"],
+    countryRule: "restricted",
     regionalNote: "Wave states that it is available to businesses located in the United States and Canada. Businesses elsewhere should not rely on this Starter plan.",
     setupNote: "Hosted in a browser. Payment processing fees are separate from the $0 subscription price.",
     sourceName: "Wave pricing",
@@ -137,6 +140,7 @@ export const FINDER_PLANS: SoftwarePlan[] = [
     accountantAccess: "yes",
     automaticBankFeed: "unknown",
     supportedCountries: ["US"],
+    countryRule: "plan-terms-only",
     regionalNote: "These limits and eligibility terms are for Zoho Books in the United States. Check the localized Zoho Books plan for other countries.",
     setupNote: "Hosted in a browser. Confirm the relevant local plan and accounting/tax localization before choosing.",
     sourceName: "Zoho Books US pricing",
@@ -219,7 +223,8 @@ export const FINDER_PLANS: SoftwarePlan[] = [
 function countryIsSupported(plan: SoftwarePlan, country: FinderCountry): boolean | "unknown" {
   if (plan.supportedCountries === "not-country-restricted") return true;
   if (plan.supportedCountries === "not-verified") return "unknown";
-  return plan.supportedCountries.includes(country);
+  if (plan.supportedCountries.includes(country)) return true;
+  return plan.countryRule === "restricted" ? false : "unknown";
 }
 
 function deploymentMatches(plan: SoftwarePlan, preference: DeploymentPreference): boolean {
