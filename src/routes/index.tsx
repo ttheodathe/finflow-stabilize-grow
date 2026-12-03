@@ -566,6 +566,14 @@ function FreeTools() {
       href: "/tools/break-even-calculator" as const,
       action: "Calculate break-even",
     },
+    {
+      icon: Receipt,
+      title: "Ecommerce Payout Checker",
+      description:
+        "Break down sales, refunds and fees to estimate an online-store payout and compare it with your bank deposit.",
+      href: "/tools/ecommerce-payout-checker" as const,
+      action: "Check a payout",
+    },
   ];
 
   return (
