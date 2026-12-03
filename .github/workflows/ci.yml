@@ -338,14 +338,33 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          files=()
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git diff --diff-filter=ACMRT --name-only -z "$PR_BASE_SHA" "${{ github.sha }}" -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.scss' '*.md' '*.mdx' '*.yml' '*.yaml' '*.html' '*.vue' '*.graphql' | xargs -0 -r npx prettier --check
+            while IFS= read -r -d '' file; do files+=("$file"); done < <(
+              git diff --diff-filter=ACMRT --name-only -z "$PR_BASE_SHA" "${{ github.sha }}" -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.scss' '*.md' '*.mdx' '*.yml' '*.yaml' '*.html' '*.vue' '*.graphql'
+            )
           elif [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
-            git ls-files -z -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.scss' '*.md' '*.mdx' '*.yml' '*.yaml' '*.html' '*.vue' '*.graphql' | xargs -0 -r npx prettier --check
+            while IFS= read -r -d '' file; do files+=("$file"); done < <(
+              git ls-files -z -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.scss' '*.md' '*.mdx' '*.yml' '*.yaml' '*.html' '*.vue' '*.graphql'
+            )
           else
-            git diff --diff-filter=ACMRT --name-only -z "$BEFORE_SHA" "${{ github.sha }}" -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.scss' '*.md' '*.mdx' '*.yml' '*.yaml' '*.html' '*.vue' '*.graphql' | xargs -0 -r npx prettier --check
+            while IFS= read -r -d '' file; do files+=("$file"); done < <(
+              git diff --diff-filter=ACMRT --name-only -z "$BEFORE_SHA" "${{ github.sha }}" -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.scss' '*.md' '*.mdx' '*.yml' '*.yaml' '*.html' '*.vue' '*.graphql'
+            )
           fi
 
+          if [ "${#files[@]}" -gt 0 ]; then
+            if ! npx prettier --check "${files[@]}"; then
+              for file in "${files[@]}"; do
+                if ! npx prettier --check "$file" >/dev/null 2>&1; then
+                  echo "::group::Prettier suggested diff: $file"
+                  diff -u -- "$file" <(npx prettier "$file") || true
+                  echo "::endgroup::"
+                fi
+              done
+              exit 1
+            fi
+          fi
       - name: Production build
         run: npm run build
         env:
