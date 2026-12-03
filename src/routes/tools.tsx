@@ -1,0 +1,184 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  Calculator,
+  FileText,
+  Receipt,
+  Search,
+  ShieldCheck,
+} from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+
+const SITE_URL = "https://www.finflowtrack.com";
+const PAGE_URL = `${SITE_URL}/tools`;
+
+const freeTools = [
+  {
+    icon: FileText,
+    title: "Free Invoice Generator",
+    description:
+      "Create a professional invoice, calculate line items and tax, and download a PDF without creating an account.",
+    href: "/tools/invoice-generator" as const,
+    action: "Create an invoice",
+    category: "Invoicing",
+  },
+  {
+    icon: Calculator,
+    title: "Break-Even Calculator",
+    description:
+      "Estimate the sales needed to cover fixed and variable costs, model target profit, and review your margin of safety.",
+    href: "/tools/break-even-calculator" as const,
+    action: "Calculate break-even",
+    category: "Business planning",
+  },
+  {
+    icon: Search,
+    title: "Free Accounting Software Finder",
+    description:
+      "Compare free accounting plans by country, invoice volume, team size, deployment preference, and key workflow needs.",
+    href: "/tools/free-accounting-software-finder" as const,
+    action: "Find accounting software",
+    category: "Software research",
+  },
+  {
+    icon: Receipt,
+    title: "Ecommerce Payout Checker",
+    description:
+      "Estimate an online-store payout from sales, refunds, and fees, then compare it with the amount deposited.",
+    href: "/tools/ecommerce-payout-checker" as const,
+    action: "Check a payout",
+    category: "Cash flow",
+  },
+];
+
+export const Route = createFileRoute("/tools")({
+  component: ToolsPage,
+  head: () => ({
+    meta: [
+      { title: "Free Business Finance Tools and Calculators | FinFlow Track" },
+      {
+        name: "description",
+        content:
+          "Explore free business finance tools: an invoice generator, break-even calculator, accounting software finder, and ecommerce payout checker. No signup required for these tools.",
+      },
+      { name: "robots", content: "index, follow" },
+      { property: "og:title", content: "Free Business Finance Tools | FinFlow Track" },
+      {
+        property: "og:description",
+        content:
+          "Practical free tools for invoicing, business planning, accounting software research, and ecommerce payouts.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: PAGE_URL },
+    ],
+    links: [{ rel: "canonical", href: PAGE_URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Free Business Finance Tools",
+          url: PAGE_URL,
+          description:
+            "A collection of free browser-based business finance tools for invoicing, planning, accounting software research and payout checking.",
+          isPartOf: { "@type": "WebSite", name: "FinFlow Track", url: SITE_URL },
+        }),
+      },
+    ],
+  }),
+});
+
+function ToolsPage() {
+  return (
+    <div className="min-h-screen bg-background">
+      <SiteHeader />
+      <main>
+        <section className="border-b bg-gradient-subtle">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
+              <Link to="/" className="hover:text-foreground">
+                Home
+              </Link>
+              <span className="mx-2">/</span>
+              <span className="text-foreground">Free tools</span>
+            </nav>
+            <div className="max-w-3xl">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-sm text-muted-foreground">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                Free to use · No signup required
+              </div>
+              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+                Free tools for clearer business finances
+              </h1>
+              <p className="mt-5 text-lg leading-8 text-muted-foreground">
+                Get practical answers to everyday finance tasks. Create invoices, plan for
+                break-even, compare accounting software, and check ecommerce payouts—all from
+                one place.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+          <div className="mb-8 max-w-2xl">
+            <h2 className="text-2xl font-semibold tracking-tight">Choose a free tool</h2>
+            <p className="mt-2 text-muted-foreground">
+              Each tool is designed for a specific task. Open the one that matches what you need.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-2">
+            {freeTools.map((tool) => (
+              <article
+                key={tool.href}
+                className="flex h-full flex-col rounded-2xl border bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md sm:p-7"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <tool.icon className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground">
+                    {tool.category}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-xl font-semibold">{tool.title}</h3>
+                <p className="mt-3 flex-1 leading-7 text-muted-foreground">
+                  {tool.description}
+                </p>
+                <Link
+                  to={tool.href}
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {tool.action}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-t bg-muted/30">
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="text-xl font-semibold">Need more than a one-off tool?</h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                FinFlow Track helps you keep invoices, expenses, customers, and business reports
+                together in one workspace.
+              </p>
+            </div>
+            <Link
+              to="/auth"
+              search={{ mode: "signup" }}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Start with FinFlow Track
+              <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
