@@ -22,7 +22,9 @@ import {
   trackEventOnce,
   wasAccountCreatedDuringAttempt,
 } from "@/lib/analytics";
-const FinFlowGuide = lazy(() => import("@/components/FinFlowGuide").then((m) => ({ default: m.FinFlowGuide })));
+const FinFlowGuide = lazy(() =>
+  import("@/components/FinFlowGuide").then((m) => ({ default: m.FinFlowGuide })),
+);
 
 // Not needed for first paint: loaded after the page is interactive so they stay
 // out of the initial JavaScript that every visitor downloads.
