@@ -8,6 +8,7 @@ import {
   FileText,
   Receipt,
   BarChart3,
+  Search,
   Globe2,
   Sparkles,
   Users,
@@ -565,6 +566,14 @@ function FreeTools() {
         "Estimate the sales needed to cover your costs, explore a target profit and understand your margin of safety.",
       href: "/tools/break-even-calculator" as const,
       action: "Calculate break-even",
+    },
+    {
+      icon: Search,
+      title: "Free Accounting Software Finder",
+      description:
+        "Compare free accounting plans by country, invoice volume, team size and the features that matter to your business.",
+      href: "/tools/free-accounting-software-finder" as const,
+      action: "Find a suitable plan",
     },
     {
       icon: Receipt,
