@@ -28,6 +28,7 @@ const footerLinks = [
       { label: "Help center", to: "/help" },
       { label: "Guides", to: "/guides" },
       { label: "Free invoice generator", to: "/tools/invoice-generator" },
+      { label: "Free accounting software finder", to: "/tools/free-accounting-software-finder" },
       { label: "Ecommerce payout checker", to: "/tools/ecommerce-payout-checker" },
       { label: "Contact", to: "/contact" },
       { label: "Privacy", to: "/privacy" },
