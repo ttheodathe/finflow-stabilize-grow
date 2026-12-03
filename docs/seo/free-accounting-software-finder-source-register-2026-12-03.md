@@ -30,6 +30,7 @@ Source: https://www.odoo.com/pricing
 ### QuickBooks Free (United States offer)
 
 Sources:
+
 - https://quickbooks.intuit.com/online/free/
 - https://quickbooks.intuit.com/learn-support/en-us/help-article/intuit-billing-updates/upgrade-downgrade-quickbooks-online-subscription/L7LN5zzbs_US_en_US
 
@@ -42,6 +43,7 @@ Sources:
 ### Wave Starter
 
 Sources:
+
 - https://www.waveapps.com/pricing
 - https://support.waveapps.com/hc/en-us/articles/32449161224852-Create-a-Wave-account
 - https://support.waveapps.com/hc/en-us/articles/27277914806804-Changes-for-Wave-users-outside-the-United-States-and-Canada
@@ -84,6 +86,7 @@ Source: https://www.gnucash.org/
 ### Manager Desktop
 
 Sources:
+
 - https://www.manager.io/download
 - https://www.manager.io/guides/
 
