@@ -129,22 +129,22 @@ Save the settlement report and bank statement reference with the reconciliation 
 
 The figures below are illustrative only. They show how deductions can explain why an online seller receives less than the value of the original orders.
 
-| Settlement line | Illustrative amount |
-| --- | ---: |
-| Gross sales | $1,200.00 |
-| Shipping collected | +$25.00 |
-| Other credits | +$5.00 |
-| Discounts | -$60.00 |
-| Refunds | -$40.00 |
-| Marketplace fees | -$35.00 |
-| Payment-processing fees | -$22.00 |
-| Shipping and fulfilment charges | -$18.00 |
-| Tax withheld from settlement | -$20.00 |
-| Reserves or holds | -$10.00 |
-| Other deductions | -$15.00 |
-| **Estimated payout** | **$1,010.00** |
-| Actual bank deposit | $1,000.00 |
-| **Difference: actual minus estimated** | **-$10.00** |
+| Settlement line                        | Illustrative amount |
+| -------------------------------------- | ------------------: |
+| Gross sales                            |           $1,200.00 |
+| Shipping collected                     |             +$25.00 |
+| Other credits                          |              +$5.00 |
+| Discounts                              |             -$60.00 |
+| Refunds                                |             -$40.00 |
+| Marketplace fees                       |             -$35.00 |
+| Payment-processing fees                |             -$22.00 |
+| Shipping and fulfilment charges        |             -$18.00 |
+| Tax withheld from settlement           |             -$20.00 |
+| Reserves or holds                      |             -$10.00 |
+| Other deductions                       |             -$15.00 |
+| **Estimated payout**                   |       **$1,010.00** |
+| Actual bank deposit                    |           $1,000.00 |
+| **Difference: actual minus estimated** |         **-$10.00** |
 
 In this example, the bank deposit is $10 lower than the simplified estimate. That is a signal to inspect the source statement for a missing charge, timing difference or other adjustment. It is not a reason to alter the sales figure by $10 without evidence.
 
