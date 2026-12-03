@@ -22,7 +22,7 @@ import {
   trackEventOnce,
   wasAccountCreatedDuringAttempt,
 } from "@/lib/analytics";
-import { FinFlowGuide } from "@/components/FinFlowGuide";
+const FinFlowGuide = lazy(() => import("@/components/FinFlowGuide").then((m) => ({ default: m.FinFlowGuide })));
 
 // Not needed for first paint: loaded after the page is interactive so they stay
 // out of the initial JavaScript that every visitor downloads.
@@ -197,6 +197,7 @@ function RootComponent() {
     select: (s) => s.matches[s.matches.length - 1]?.routeId,
   });
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isPublicPage = !/^\/(auth|dashboard|app|onboarding|settings)(\/|$)/.test(pathname);
 
   const [deferredReady, setDeferredReady] = useState(false);
   useEffect(() => {
@@ -258,7 +259,11 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <FinFlowGuide pathname={pathname} />
+      {deferredReady && isPublicPage && (
+        <Suspense fallback={null}>
+          <FinFlowGuide pathname={pathname} />
+        </Suspense>
+      )}
       {/* Toaster stays eager so a toast fired right after load is never dropped. */}
       <Toaster />
       {deferredReady && (
