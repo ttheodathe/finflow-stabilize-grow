@@ -37,6 +37,7 @@ import { convert } from "@/lib/fx";
 import { useActiveCompanyId } from "@/hooks/useActiveCompanyId";
 import { GettingStartedChecklist } from "@/components/dashboard/GettingStartedChecklist";
 import { localDateKey } from "@/lib/business-book";
+import { dashboardMetricDescriptions } from "@/lib/dashboard-metric-definitions";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "Dashboard — Finflow Track" }] }),
@@ -254,6 +255,7 @@ function Dashboard() {
   const kpis = [
     {
       label: "Invoiced revenue",
+      description: dashboardMetricDescriptions["Invoiced revenue"],
       value: stats.revenue,
       icon: DollarSign,
       delta: deltaLabel(deltas.revenue),
@@ -263,6 +265,7 @@ function Dashboard() {
     },
     {
       label: "Payments received",
+      description: dashboardMetricDescriptions["Payments received"],
       value: stats.received,
       icon: DollarSign,
       delta: "",
@@ -272,6 +275,7 @@ function Dashboard() {
     },
     {
       label: "Expenses",
+      description: dashboardMetricDescriptions.Expenses,
       value: stats.expenses,
       icon: Receipt,
       delta: deltaLabel(deltas.expenses),
@@ -280,7 +284,8 @@ function Dashboard() {
       bg: "bg-amber-500/10",
     },
     {
-      label: "Estimated profit",
+      label: "Invoiced less expenses",
+      description: dashboardMetricDescriptions["Invoiced less expenses"],
       value: stats.profit,
       icon: TrendingUp,
       delta: deltaLabel(deltas.profit),
@@ -290,6 +295,7 @@ function Dashboard() {
     },
     {
       label: "Cash balance",
+      description: dashboardMetricDescriptions["Cash balance"],
       value: stats.cash,
       icon: Wallet,
       delta: "",
@@ -299,6 +305,7 @@ function Dashboard() {
     },
     {
       label: "Outstanding",
+      description: dashboardMetricDescriptions.Outstanding,
       value: stats.outstanding,
       icon: FileText,
       delta: "",
@@ -308,6 +315,7 @@ function Dashboard() {
     },
     {
       label: "Overdue invoices",
+      description: dashboardMetricDescriptions["Overdue invoices"],
       value: stats.overdue,
       icon: AlertTriangle,
       delta: "",
@@ -439,6 +447,7 @@ function Dashboard() {
                     </div>
                   </div>
                   <div className="mt-2 text-2xl font-bold">{loading ? "—" : fmt(k.value)}</div>
+                  <p className="mt-1 text-xs text-muted-foreground">{k.description}</p>
                   {k.delta && (
                     <div
                       className={`mt-1 inline-flex items-center gap-1 text-xs ${k.up ? "text-emerald-600" : "text-rose-600"}`}
@@ -461,7 +470,9 @@ function Dashboard() {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h2 className="font-semibold">Invoiced revenue vs expenses</h2>
-                    <p className="text-xs text-muted-foreground">Last 6 months</p>
+                    <p className="text-xs text-muted-foreground">
+                      Last 6 months · invoiced totals and recorded expenses
+                    </p>
                   </div>
                 </div>
                 <div className="h-72">
