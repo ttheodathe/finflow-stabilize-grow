@@ -13,7 +13,8 @@
     "postinstall": "node scripts/patch-picomatch-redos.mjs",
     "test:security": "node scripts/check-picomatch-redos.mjs",
     "test:unit": "node --experimental-strip-types --test src/lib/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
