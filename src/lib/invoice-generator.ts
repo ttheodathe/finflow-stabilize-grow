@@ -51,9 +51,7 @@ export function calculateInvoiceTotals(
     };
   });
 
-  const subtotal = roundMoney(
-    lineItems.reduce((total, item) => total + item.amount, 0),
-  );
+  const subtotal = roundMoney(lineItems.reduce((total, item) => total + item.amount, 0));
   const tax = roundMoney(subtotal * (taxRate / 100));
 
   return {
