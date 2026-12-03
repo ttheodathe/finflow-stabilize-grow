@@ -20,6 +20,7 @@ Source: [Top Startup Ideas — Search Trends](https://www.topstartupideas.com/tr
 This is a **relative growth signal reported by a third party**, not an absolute monthly search-volume figure, not a Google-published forecast, and not proof that the phrase is popular in every target country. Google explains that Trends samples, aggregates and normalizes searches to a 0–100 index for the selected location and period. Low-volume searches may display as zero, and one-off spikes can be noise.
 
 Official methodology:
+
 - [Google Trends FAQ — sampling and normalization](https://support.google.com/trends/answer/4365533)
 - [Google News Initiative — understanding Trends data](https://newsinitiative.withgoogle.com/resources/trainings/fundamentals/google-trends-understanding-the-data/)
 
@@ -29,6 +30,7 @@ Official methodology:
 Connected property: `sc-domain:finflowtrack.com`. Latest complete 28-day window available for this brief: **November 3–30, 2026**.
 
 Relevant pages and visible demand:
+
 - `/blog/how-to-record-daily-sales-small-business`: 61 impressions, 3 clicks, 4.92% CTR, average position 6.72.
 - `/blog/track-product-sales-in-excel`: existing guide covering product rows, quantities, prices, payments and stock records; use it as a supporting internal link, not a duplicate target.
 - Search Console query filters for `ecommerce`, `e-commerce`, `shopify`, `marketplace payout`, and `online store` returned **zero rows** in the same 28-day window.
@@ -38,6 +40,7 @@ Interpretation: the current GSC data does not show that FinFlow already ranks fo
 ## Search intent and competitive landscape
 
 The broad head term “ecommerce accounting” is already served by substantial guides. For example:
+
 - [Shopify — Ecommerce Accounting: A Beginner’s Guide (2026)](https://www.shopify.com/blog/ecommerce-accounting), published November 6, 2026, covers sales, fees, refunds, inventory, payout reconciliation and reporting.
 - [Xero — E-commerce accounting: a complete guide for online sellers](https://www.xero.com/us/guides/e-commerce-accounting/), published September 21, 2026, explains bundled payouts and separating gross sales, fees, refunds and bank deposits.
 
@@ -48,6 +51,7 @@ Those pages establish that this is an active editorial topic, but they also make
 Serve the narrower task: **“Why is my marketplace payout different from my sales, and how do I check the difference?”**
 
 The free checker is designed to:
+
 1. Start with gross sales and explicitly defined credits.
 2. Deduct discounts, refunds, marketplace fees, payment-processing fees, shipping/fulfilment charges, reserves and other adjustments.
 3. Calculate an estimated payout.
@@ -85,6 +89,7 @@ Compare exact terms and related topics rather than assuming one broad phrase rep
 - ecommerce inventory accounting
 
 Explore with the target country and 12-month and 5-year views:
+
 - [Google Trends — United States](https://trends.google.com/trends/explore?geo=US&q=ecommerce%20bookkeeping,ecommerce%20accounting,marketplace%20payout%20reconciliation)
 - [Google Trends — United Kingdom](https://trends.google.com/trends/explore?geo=GB&q=ecommerce%20bookkeeping,ecommerce%20accounting,marketplace%20payout%20reconciliation)
 - [Google Trends — Canada](https://trends.google.com/trends/explore?geo=CA&q=ecommerce%20bookkeeping,ecommerce%20accounting,marketplace%20payout%20reconciliation)
