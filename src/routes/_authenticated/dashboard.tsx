@@ -470,7 +470,9 @@ function Dashboard() {
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h2 className="font-semibold">Invoiced revenue vs expenses</h2>
-                    <p className="text-xs text-muted-foreground">Last 6 months · invoiced totals and recorded expenses</p>
+                    <p className="text-xs text-muted-foreground">
+                      Last 6 months · invoiced totals and recorded expenses
+                    </p>
                   </div>
                 </div>
                 <div className="h-72">
