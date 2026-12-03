@@ -40,20 +40,16 @@ test("treats blank optional numeric fields as zero", () => {
 });
 
 test("rejects negative or non-finite values", () => {
+  const invalidQuantity = [
+    { description: "Invalid", quantity: "-1", unitPrice: "10" },
+  ];
   assert.throws(
-    () =>
-      calculateInvoiceTotals(
-        [{ description: "Invalid", quantity: "-1", unitPrice: "10" }],
-        "0",
-      ),
+    () => calculateInvoiceTotals(invalidQuantity, "0"),
     RangeError,
   );
-  assert.throws(
-    () =>
-      calculateInvoiceTotals(
-        [{ description: "Invalid", quantity: "1", unitPrice: "10" }],
-        "NaN",
-      ),
-    RangeError,
-  );
+
+  const invalidTax = [
+    { description: "Invalid", quantity: "1", unitPrice: "10" },
+  ];
+  assert.throws(() => calculateInvoiceTotals(invalidTax, "NaN"), RangeError);
 });
