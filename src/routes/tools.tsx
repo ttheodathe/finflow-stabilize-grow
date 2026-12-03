@@ -53,7 +53,7 @@ export const Route = createFileRoute("/tools")({
       {
         name: "description",
         content:
-          "Explore free business finance tools: an invoice generator, break-even calculator, accounting software finder, and ecommerce payout checker. No signup required for these tools.",
+          "Use free tools for invoicing, break-even planning, accounting software comparisons and ecommerce payouts.",
       },
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Free Business Finance Tools | FinFlow Track" },
