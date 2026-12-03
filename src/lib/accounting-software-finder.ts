@@ -272,7 +272,8 @@ export function findAccountingSoftware(answers: FinderAnswers): FinderResult {
       reasons.push("Your selected country is within the provider's published region scope.");
     }
 
-    if (plan.maxUsers !== null && usersNeeded > plan.maxUsers) {
+    const accountantSeat = answers.accountantAccess && plan.accountantAccess === "yes" ? 1 : 0;
+    if (plan.maxUsers !== null && usersNeeded > plan.maxUsers + accountantSeat) {
       score -= 35;
       warnings.push("The published user limit may be too low for the team size you selected.");
     } else if (plan.maxUsers !== null) {
