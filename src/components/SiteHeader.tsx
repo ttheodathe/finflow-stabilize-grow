@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const navLinks = [
   { label: "How it works", to: "/features" as const },
+  { label: "Tools", to: "/tools" as const },
   { label: "Pricing", to: "/pricing" as const },
   { label: "Guides", to: "/guides" as const },
 ];
@@ -38,7 +39,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.label}
@@ -93,7 +94,7 @@ export function SiteHeader() {
           id="mobile-navigation"
           className="border-t border-border bg-background px-4 py-3 shadow-lg sm:px-6 md:hidden"
         >
-          <nav className="flex flex-col gap-3">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
@@ -104,12 +105,6 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <a
-              href="/#free-tools"
-              className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-foreground hover:bg-muted"
-            >
-              Free tools
-            </a>
             <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
               {signedIn ? (
                 <Button asChild size="sm" className="bg-gradient-hero">
