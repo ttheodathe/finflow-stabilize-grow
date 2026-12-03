@@ -334,9 +334,17 @@ jobs:
         run: npm run lint
 
       - name: Check formatting of changed files
-        if: github.event_name == 'pull_request'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          git diff --name-only -z "${{ github.event.pull_request.base.sha }}" "${{ github.sha }}" -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.json' '*.css' '*.md' '*.yml' '*.yaml' | xargs -0 -r npx prettier --check
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff --diff-filter=ACMRT --name-only -z "$PR_BASE_SHA" "${{ github.sha }}" -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.scss' '*.md' '*.mdx' '*.yml' '*.yaml' '*.html' '*.vue' '*.graphql' | xargs -0 -r npx prettier --check
+          elif [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            git ls-files -z -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.scss' '*.md' '*.mdx' '*.yml' '*.yaml' '*.html' '*.vue' '*.graphql' | xargs -0 -r npx prettier --check
+          else
+            git diff --diff-filter=ACMRT --name-only -z "$BEFORE_SHA" "${{ github.sha }}" -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.mjs' '*.cjs' '*.json' '*.jsonc' '*.css' '*.scss' '*.md' '*.mdx' '*.yml' '*.yaml' '*.html' '*.vue' '*.graphql' | xargs -0 -r npx prettier --check
+          fi
 
       - name: Production build
         run: npm run build
