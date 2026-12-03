@@ -4,7 +4,7 @@ description: "Learn how to create a small-business invoice, what details to incl
 slug: "how-to-create-an-invoice"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-08-19"
-updatedAt: "2026-08-19"
+updatedAt: "2026-12-03"
 category: "invoicing-payments"
 tags:
   - invoicing
@@ -28,6 +28,12 @@ A professional invoice does more than request payment. It creates a clear record
 For freelancers, consultants, agencies, contractors, startups, nonprofits, and small businesses, a consistent invoicing process can make accounts receivable easier to manage and improve financial visibility.
 
 This guide explains **how to create an invoice**, what information to include, how to set payment terms, how to send invoices, how to follow up on unpaid invoices, and how invoicing software can simplify the process.
+
+## Create an Invoice Online with the Free Generator
+
+Need to prepare an invoice now? Use the [free invoice generator](/tools/invoice-generator) to enter your business and customer details, add products or services, calculate line totals and tax, and download a PDF. You can use it without creating an account; the document is generated in your browser and the invoice details are not saved by FinFlow Track.
+
+The generator creates a one-time document. It does not send invoices, record payments, maintain invoice history, or determine which tax rules apply. For ongoing invoicing and financial records, use an accounting workflow and check the requirements that apply in your jurisdiction.
 
 ## What Is an Invoice?
 

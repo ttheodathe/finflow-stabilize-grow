@@ -27,6 +27,7 @@ const footerLinks = [
     links: [
       { label: "Help center", to: "/help" },
       { label: "Guides", to: "/guides" },
+      { label: "Free invoice generator", to: "/tools/invoice-generator" },
       { label: "Contact", to: "/contact" },
       { label: "Privacy", to: "/privacy" },
       { label: "Terms", to: "/terms" },
