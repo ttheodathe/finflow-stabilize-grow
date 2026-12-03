@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateInvoiceTotals } from "./invoice-generator";
+import { calculateInvoiceTotals } from "./invoice-generator.ts";
 
 test("calculates invoice line amounts, subtotal, tax, and total", () => {
   const result = calculateInvoiceTotals(
