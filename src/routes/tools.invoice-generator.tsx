@@ -770,12 +770,12 @@ function InvoiceGeneratorPage() {
             </ol>
             <p className="mt-4 text-sm text-muted-foreground">
               For a more detailed walkthrough, read the{" "}
-              <Link
-                to="/blog/how-to-create-an-invoice"
+              <a
+                href="/blog/how-to-create-an-invoice"
                 className="font-medium text-primary hover:underline"
               >
                 small-business invoice creation guide
-              </Link>
+              </a>
               .
             </p>
           </div>
@@ -789,12 +789,12 @@ function InvoiceGeneratorPage() {
             </p>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               You can also read our guide to{" "}
-              <Link
-                to="/blog/invoice-payment-terms"
+              <a
+                href="/blog/invoice-payment-terms"
                 className="font-medium text-primary hover:underline"
               >
                 invoice payment terms
-              </Link>
+              </a>
               .
             </p>
           </div>
