@@ -33,7 +33,9 @@ test("US-specific plan terms are not presented as confirmed outside the US", () 
   const zoho = result.matches.find((match) => match.plan.id === "zoho");
   assert.ok(quickBooks);
   assert.ok(zoho);
-  assert.ok(quickBooks.warnings.some((warning) => warning.includes("does not confirm availability")));
+  assert.ok(
+    quickBooks.warnings.some((warning) => warning.includes("does not confirm availability")),
+  );
   assert.ok(zoho.warnings.some((warning) => warning.includes("does not confirm availability")));
   assert.ok(!result.countryRestricted.some((match) => match.plan.id === "quickbooks"));
   assert.ok(!result.countryRestricted.some((match) => match.plan.id === "zoho"));
