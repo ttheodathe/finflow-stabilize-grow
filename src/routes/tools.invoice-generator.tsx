@@ -1,19 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  useEffect,
-  useMemo,
-  useState,
-  type HTMLInputTypeAttribute,
-} from "react";
+import { useEffect, useMemo, useState, type HTMLInputTypeAttribute } from "react";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { ArrowRight, Download, FileText, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import {
-  calculateInvoiceTotals,
-  type InvoiceLineItemDraft,
-} from "@/lib/invoice-generator";
+import { calculateInvoiceTotals, type InvoiceLineItemDraft } from "@/lib/invoice-generator";
 
 const SITE_URL = "https://www.finflowtrack.com";
 const PAGE_URL = `${SITE_URL}/tools/invoice-generator`;
@@ -181,19 +173,17 @@ function InvoiceGeneratorPage() {
 
   const invoiceReady = Boolean(
     businessName.trim() &&
-      customerName.trim() &&
-      invoiceNumber.trim() &&
-      issueDate &&
-      dueDate &&
-      totals &&
-      totals.lineItems.length > 0 &&
-      totals.lineItems.every((item) => item.description && item.quantity > 0),
+    customerName.trim() &&
+    invoiceNumber.trim() &&
+    issueDate &&
+    dueDate &&
+    totals &&
+    totals.lineItems.length > 0 &&
+    totals.lineItems.every((item) => item.description && item.quantity > 0),
   );
 
   function updateItem(id: number, changes: Partial<EditableLineItem>) {
-    setItems((current) =>
-      current.map((item) => (item.id === id ? { ...item, ...changes } : item)),
-    );
+    setItems((current) => current.map((item) => (item.id === id ? { ...item, ...changes } : item)));
     setError("");
     setMessage("");
   }
@@ -221,9 +211,7 @@ function InvoiceGeneratorPage() {
     setMessage("");
 
     if (!invoiceReady || !totals) {
-      setError(
-        "Complete the required business, customer, date, and line-item fields first.",
-      );
+      setError("Complete the required business, customer, date, and line-item fields first.");
       return;
     }
 
@@ -311,8 +299,7 @@ function InvoiceGeneratorPage() {
     });
 
     const tableY =
-      (doc as typeof doc & { lastAutoTable?: { finalY: number } }).lastAutoTable
-        ?.finalY ?? 112;
+      (doc as typeof doc & { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 112;
     let cursorY = tableY + 12;
     if (cursorY > 246) {
       doc.addPage();
@@ -363,12 +350,12 @@ function InvoiceGeneratorPage() {
     }
 
     const safeName =
-      invoiceNumber.trim().replace(/[^a-z0-9-_]/gi, "-").replace(/-+/g, "-") ||
-      "invoice";
+      invoiceNumber
+        .trim()
+        .replace(/[^a-z0-9-_]/gi, "-")
+        .replace(/-+/g, "-") || "invoice";
     doc.save(`${safeName}.pdf`);
-    setMessage(
-      "Your PDF download has started. The invoice was generated in this browser.",
-    );
+    setMessage("Your PDF download has started. The invoice was generated in this browser.");
   }
 
   return (
@@ -396,9 +383,8 @@ function InvoiceGeneratorPage() {
             Free Invoice Generator for Small Businesses
           </h1>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
-            Create a clear invoice, add your line items, calculate tax and totals,
-            and download a PDF. Fill in the details below to make an invoice for
-            a client or customer.
+            Create a clear invoice, add your line items, calculate tax and totals, and download a
+            PDF. Fill in the details below to make an invoice for a client or customer.
           </p>
         </header>
 
@@ -610,13 +596,8 @@ function InvoiceGeneratorPage() {
                 onChange={setTaxRate}
                 placeholder="0"
               />
-              <label
-                htmlFor="invoice-notes"
-                className="block space-y-1.5 sm:col-span-2"
-              >
-                <span className="text-sm font-medium">
-                  Notes or payment instructions
-                </span>
+              <label htmlFor="invoice-notes" className="block space-y-1.5 sm:col-span-2">
+                <span className="text-sm font-medium">Notes or payment instructions</span>
                 <textarea
                   id="invoice-notes"
                   rows={3}
@@ -654,9 +635,8 @@ function InvoiceGeneratorPage() {
               Download invoice PDF
             </button>
             <p className="text-xs leading-5 text-muted-foreground">
-              This tool creates a document only. It does not send invoices,
-              collect payments, or determine the tax rules that apply to your
-              business.
+              This tool creates a document only. It does not send invoices, collect payments, or
+              determine the tax rules that apply to your business.
             </p>
           </section>
 
@@ -684,23 +664,17 @@ function InvoiceGeneratorPage() {
                       </p>
                     )}
                     {businessEmail && (
-                      <p className="break-words text-xs text-slate-500">
-                        {businessEmail}
-                      </p>
+                      <p className="break-words text-xs text-slate-500">{businessEmail}</p>
                     )}
                   </div>
                   <div className="shrink-0 text-right text-xs">
                     <p className="font-semibold">{invoiceNumber || "INV-001"}</p>
-                    <p className="mt-1 text-slate-500">
-                      Issued: {issueDate || "—"}
-                    </p>
+                    <p className="mt-1 text-slate-500">Issued: {issueDate || "—"}</p>
                     <p className="text-slate-500">Due: {dueDate || "—"}</p>
                   </div>
                 </div>
                 <div className="py-4">
-                  <p className="text-[10px] font-bold tracking-wider text-slate-500">
-                    BILL TO
-                  </p>
+                  <p className="text-[10px] font-bold tracking-wider text-slate-500">BILL TO</p>
                   <p className="mt-1 break-words text-sm font-semibold">
                     {customerName || "Customer name"}
                   </p>
@@ -710,24 +684,16 @@ function InvoiceGeneratorPage() {
                     </p>
                   )}
                   {customerEmail && (
-                    <p className="break-words text-xs text-slate-500">
-                      {customerEmail}
-                    </p>
+                    <p className="break-words text-xs text-slate-500">{customerEmail}</p>
                   )}
                 </div>
                 <div className="overflow-hidden rounded-lg border">
                   <table className="w-full table-fixed text-xs">
                     <thead className="bg-slate-50 text-slate-600">
                       <tr>
-                        <th className="px-2 py-2 text-left font-medium">
-                          Description
-                        </th>
-                        <th className="w-14 px-1 py-2 text-right font-medium">
-                          Qty
-                        </th>
-                        <th className="w-24 px-1 py-2 text-right font-medium">
-                          Amount
-                        </th>
+                        <th className="px-2 py-2 text-left font-medium">Description</th>
+                        <th className="w-14 px-1 py-2 text-right font-medium">Qty</th>
+                        <th className="w-24 px-1 py-2 text-right font-medium">Amount</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -751,9 +717,7 @@ function InvoiceGeneratorPage() {
                     <span>{formatMoney(totals?.subtotal ?? 0, currency)}</span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-slate-500">
-                      Tax ({totals?.taxRate ?? 0}%)
-                    </span>
+                    <span className="text-slate-500">Tax ({totals?.taxRate ?? 0}%)</span>
                     <span>{formatMoney(totals?.tax ?? 0, currency)}</span>
                   </div>
                   <div className="flex justify-between gap-3 border-t pt-2 text-sm font-bold">
@@ -770,8 +734,8 @@ function InvoiceGeneratorPage() {
               <div className="mt-4 flex items-start gap-2 rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
                 <p>
-                  Your entries stay in this browser session. The PDF is created on
-                  your device; details are not sent to or saved by FinFlow Track.
+                  Your entries stay in this browser session. The PDF is created on your device;
+                  details are not sent to or saved by FinFlow Track.
                 </p>
               </div>
             </section>
@@ -779,9 +743,8 @@ function InvoiceGeneratorPage() {
             <section className="rounded-2xl border bg-card p-5">
               <h2 className="font-semibold">Need to manage invoices over time?</h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                This generator creates a one-time PDF. FinFlow Track's accounting
-                workspace can help you keep invoice, customer, expense, payment,
-                and receivables records together.
+                This generator creates a one-time PDF. FinFlow Track's accounting workspace can help
+                you keep invoice, customer, expense, payment, and receivables records together.
               </p>
               <Link
                 to="/auth"
@@ -812,19 +775,17 @@ function InvoiceGeneratorPage() {
                 className="font-medium text-primary hover:underline"
               >
                 small-business invoice creation guide
-              </Link>.
+              </Link>
+              .
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-semibold">
-              A note about taxes and invoice requirements
-            </h2>
+            <h2 className="text-xl font-semibold">A note about taxes and invoice requirements</h2>
             <p className="mt-4 text-sm leading-6 text-muted-foreground">
-              Invoice fields and tax rules vary by country, business type, and
-              transaction. This tool performs the arithmetic for the rate you
-              enter; it does not decide whether a tax applies or replace local
-              accounting or tax advice. Check the requirements that apply to your
-              business before issuing an invoice.
+              Invoice fields and tax rules vary by country, business type, and transaction. This
+              tool performs the arithmetic for the rate you enter; it does not decide whether a tax
+              applies or replace local accounting or tax advice. Check the requirements that apply
+              to your business before issuing an invoice.
             </p>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               You can also read our guide to{" "}
@@ -833,15 +794,13 @@ function InvoiceGeneratorPage() {
                 className="font-medium text-primary hover:underline"
               >
                 invoice payment terms
-              </Link>.
+              </Link>
+              .
             </p>
           </div>
         </section>
 
-        <section
-          className="mt-12 border-t pt-10"
-          aria-labelledby="invoice-faq-heading"
-        >
+        <section className="mt-12 border-t pt-10" aria-labelledby="invoice-faq-heading">
           <h2 id="invoice-faq-heading" className="text-2xl font-semibold">
             Invoice generator FAQs
           </h2>
@@ -851,17 +810,14 @@ function InvoiceGeneratorPage() {
                 Is this invoice generator free?
               </summary>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Yes. You can fill in the invoice and download the PDF without
-                creating an account.
+                Yes. You can fill in the invoice and download the PDF without creating an account.
               </p>
             </details>
             <details className="rounded-xl border p-4">
-              <summary className="cursor-pointer font-medium">
-                Do I need to sign up?
-              </summary>
+              <summary className="cursor-pointer font-medium">Do I need to sign up?</summary>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                No. The generator works in your browser and does not require an
-                account or email address.
+                No. The generator works in your browser and does not require an account or email
+                address.
               </p>
             </details>
             <details className="rounded-xl border p-4">
@@ -869,16 +825,15 @@ function InvoiceGeneratorPage() {
                 Are my invoice details stored?
               </summary>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                No. The tool does not send or save invoice details to FinFlow
-                Track. Download the PDF before closing or reloading the page.
+                No. The tool does not send or save invoice details to FinFlow Track. Download the
+                PDF before closing or reloading the page.
               </p>
             </details>
             <details className="rounded-xl border p-4">
               <summary className="cursor-pointer font-medium">Can I add tax?</summary>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Yes. Enter the tax percentage that applies to your transaction.
-                The tool calculates the amount, but it does not determine your
-                local tax obligations.
+                Yes. Enter the tax percentage that applies to your transaction. The tool calculates
+                the amount, but it does not determine your local tax obligations.
               </p>
             </details>
             <details className="rounded-xl border p-4">
@@ -886,10 +841,9 @@ function InvoiceGeneratorPage() {
                 Can I save invoices and track whether customers have paid?
               </summary>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                This one-time generator does not save invoice history or track
-                payments. FinFlow Track provides an account-based invoicing and
-                financial-record workflow for businesses that need ongoing
-                records.
+                This one-time generator does not save invoice history or track payments. FinFlow
+                Track provides an account-based invoicing and financial-record workflow for
+                businesses that need ongoing records.
               </p>
             </details>
             <details className="rounded-xl border p-4">
@@ -897,8 +851,8 @@ function InvoiceGeneratorPage() {
                 Does this tool replace accounting software?
               </summary>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                No. It creates a PDF document only. It does not maintain your
-                books, manage receivables, or reconcile payments.
+                No. It creates a PDF document only. It does not maintain your books, manage
+                receivables, or reconcile payments.
               </p>
             </details>
           </div>

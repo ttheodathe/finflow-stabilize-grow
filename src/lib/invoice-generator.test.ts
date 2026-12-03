@@ -11,7 +11,10 @@ test("calculates invoice line amounts, subtotal, tax, and total", () => {
     "15",
   );
 
-  assert.deepEqual(result.lineItems.map((item) => item.amount), [150, 50]);
+  assert.deepEqual(
+    result.lineItems.map((item) => item.amount),
+    [150, 50],
+  );
   assert.equal(result.subtotal, 200);
   assert.equal(result.tax, 30);
   assert.equal(result.total, 230);
@@ -40,16 +43,9 @@ test("treats blank optional numeric fields as zero", () => {
 });
 
 test("rejects negative or non-finite values", () => {
-  const invalidQuantity = [
-    { description: "Invalid", quantity: "-1", unitPrice: "10" },
-  ];
-  assert.throws(
-    () => calculateInvoiceTotals(invalidQuantity, "0"),
-    RangeError,
-  );
+  const invalidQuantity = [{ description: "Invalid", quantity: "-1", unitPrice: "10" }];
+  assert.throws(() => calculateInvoiceTotals(invalidQuantity, "0"), RangeError);
 
-  const invalidTax = [
-    { description: "Invalid", quantity: "1", unitPrice: "10" },
-  ];
+  const invalidTax = [{ description: "Invalid", quantity: "1", unitPrice: "10" }];
   assert.throws(() => calculateInvoiceTotals(invalidTax, "NaN"), RangeError);
 });
