@@ -24,7 +24,6 @@ Official methodology:
 - [Google Trends FAQ — sampling and normalization](https://support.google.com/trends/answer/4365533)
 - [Google News Initiative — understanding Trends data](https://newsinitiative.withgoogle.com/resources/trainings/fundamentals/google-trends-understanding-the-data/)
 
-
 ## What first-party Search Console says
 
 Connected property: `sc-domain:finflowtrack.com`. Latest complete 28-day window available for this brief: **November 3–30, 2026**.
