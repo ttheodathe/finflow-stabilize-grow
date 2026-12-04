@@ -47,40 +47,50 @@ const freeTools = [
 
 export const Route = createFileRoute("/tools")({
   component: ToolsPage,
-  head: () => ({
-    meta: [
-      { title: "Free Business Finance Tools and Calculators | FinFlow Track" },
-      {
-        name: "description",
-        content:
-          "Use free tools for invoicing, break-even planning, accounting software comparisons and ecommerce payouts.",
-      },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Free Business Finance Tools | FinFlow Track" },
-      {
-        property: "og:description",
-        content:
-          "Practical free tools for invoicing, business planning, accounting software research, and ecommerce payouts.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: PAGE_URL },
-    ],
-    links: [{ rel: "canonical", href: PAGE_URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "Free Business Finance Tools",
-          url: PAGE_URL,
-          description:
-            "A collection of free browser-based business finance tools for invoicing, planning, accounting software research and payout checking.",
-          isPartOf: { "@type": "WebSite", name: "FinFlow Track", url: SITE_URL },
-        }),
-      },
-    ],
-  }),
+  head: ({ matches }) => {
+    // This file is also the layout parent of /tools/* routes. Its canonical
+    // and CollectionPage schema must not leak into individual tool pages.
+    const isToolsIndex = !matches.some(({ pathname }) => pathname.startsWith("/tools/"));
+
+    return {
+      meta: [
+        { title: "Free Business Finance Tools and Calculators | FinFlow Track" },
+        {
+          name: "description",
+          content:
+            "Use free tools for invoicing, break-even planning, accounting software comparisons and ecommerce payouts.",
+        },
+        { name: "robots", content: "index, follow" },
+        { property: "og:title", content: "Free Business Finance Tools | FinFlow Track" },
+        {
+          property: "og:description",
+          content:
+            "Practical free tools for invoicing, business planning, accounting software research, and ecommerce payouts.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: PAGE_URL },
+      ],
+      ...(isToolsIndex
+        ? {
+            links: [{ rel: "canonical", href: PAGE_URL }],
+            scripts: [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "CollectionPage",
+                  name: "Free Business Finance Tools",
+                  url: PAGE_URL,
+                  description:
+                    "A collection of free browser-based business finance tools for invoicing, planning, accounting software research and payout checking.",
+                  isPartOf: { "@type": "WebSite", name: "FinFlow Track", url: SITE_URL },
+                }),
+              },
+            ],
+          }
+        : {}),
+    };
+  },
 });
 
 function ToolsPage() {
