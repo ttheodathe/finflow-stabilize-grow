@@ -84,8 +84,7 @@ const benefits = [
   {
     icon: Receipt,
     title: "Record business expenses",
-    description:
-      "Keep business spending organized so you can review the costs you have entered.",
+    description: "Keep business spending organized so you can review the costs you have entered.",
   },
   {
     icon: Users,
@@ -140,7 +139,12 @@ function SignupLandingPage() {
                 <Link
                   to="/auth"
                   search={{ mode: "signup", plan: selectedPlan }}
-                  onClick={() => trackEvent("signup_landing_cta_clicked", { plan: selectedPlan, placement: "hero" })}
+                  onClick={() =>
+                    trackEvent("signup_landing_cta_clicked", {
+                      plan: selectedPlan,
+                      placement: "hero",
+                    })
+                  }
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                 >
                   {signupCtaLabel}
@@ -166,7 +170,9 @@ function SignupLandingPage() {
                 </div>
                 <div>
                   <h2 className="font-semibold">A practical place to begin</h2>
-                  <p className="text-sm text-muted-foreground">Start with the everyday essentials</p>
+                  <p className="text-sm text-muted-foreground">
+                    Start with the everyday essentials
+                  </p>
                 </div>
               </div>
               <ul className="mt-6 space-y-4">
@@ -188,7 +194,10 @@ function SignupLandingPage() {
               </ul>
               <p className="mt-6 border-t pt-5 text-sm leading-6 text-muted-foreground">
                 Start with the tasks your business needs today. Check the{" "}
-                <Link to="/features" className="font-medium text-primary underline underline-offset-4">
+                <Link
+                  to="/features"
+                  className="font-medium text-primary underline underline-offset-4"
+                >
                   features page
                 </Link>{" "}
                 for plan-specific details.
@@ -222,21 +231,25 @@ function SignupLandingPage() {
         <section className="border-y bg-muted/30">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:py-20">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight">A useful starting point for small businesses</h2>
+              <h2 className="text-2xl font-bold tracking-tight">
+                A useful starting point for small businesses
+              </h2>
               <p className="mt-4 leading-7 text-muted-foreground">
                 If your current process relies on notebooks or scattered spreadsheets, a shared
                 workspace can make it easier to keep invoices, expenses and customer records
-                organized. FinFlow Track is designed for businesses that want a clearer view of
-                the information they record without starting with a complex accounting setup.
+                organized. FinFlow Track is designed for businesses that want a clearer view of the
+                information they record without starting with a complex accounting setup.
               </p>
             </div>
             <div>
-              <h2 className="text-2xl font-bold tracking-tight">Know what is included before you start</h2>
+              <h2 className="text-2xl font-bold tracking-tight">
+                Know what is included before you start
+              </h2>
               <p className="mt-4 leading-7 text-muted-foreground">
-                The Free plan is available at no charge and does not require a credit card to
-                create an account. Paid plans add further capabilities, including advanced
-                reporting and AI-assisted bookkeeping. Compare the current plan details on the
-                pricing page so you can choose based on your workflow.
+                The Free plan is available at no charge and does not require a credit card to create
+                an account. Paid plans add further capabilities, including advanced reporting and
+                AI-assisted bookkeeping. Compare the current plan details on the pricing page so you
+                can choose based on your workflow.
               </p>
               <Link
                 to="/pricing"
@@ -277,7 +290,10 @@ function SignupLandingPage() {
               <h3 className="font-semibold">Where can I check which features are paid?</h3>
               <p className="mt-2 leading-7 text-muted-foreground">
                 The{" "}
-                <Link to="/pricing" className="font-medium text-primary underline underline-offset-4">
+                <Link
+                  to="/pricing"
+                  className="font-medium text-primary underline underline-offset-4"
+                >
                   pricing page
                 </Link>{" "}
                 compares the plans and their limits. Some advanced capabilities are only available
@@ -293,10 +309,17 @@ function SignupLandingPage() {
             <Link
               to="/auth"
               search={{ mode: "signup", plan: selectedPlan }}
-              onClick={() => trackEvent("signup_landing_cta_clicked", { plan: selectedPlan, placement: "bottom" })}
+              onClick={() =>
+                trackEvent("signup_landing_cta_clicked", {
+                  plan: selectedPlan,
+                  placement: "bottom",
+                })
+              }
               className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground"
             >
-              {selectedPlan === "free" ? "Create your free account" : `Continue with ${selectedPlanLabel}`}
+              {selectedPlan === "free"
+                ? "Create your free account"
+                : `Continue with ${selectedPlanLabel}`}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
