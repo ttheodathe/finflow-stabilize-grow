@@ -103,6 +103,12 @@ const benefits = [
 function SignupLandingPage() {
   const { plan } = Route.useSearch();
   const selectedPlan = plan ?? "free";
+  const selectedPlanLabel =
+    selectedPlan === "pro"
+      ? "Professional"
+      : selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1);
+  const signupCtaLabel =
+    selectedPlan === "free" ? "Continue to free signup" : `Continue with ${selectedPlanLabel} plan`;
 
   return (
     <div className="min-h-screen bg-background">
@@ -135,7 +141,7 @@ function SignupLandingPage() {
                   search={{ mode: "signup", plan: selectedPlan }}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                 >
-                  Continue to free signup
+                  {signupCtaLabel}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
@@ -287,7 +293,7 @@ function SignupLandingPage() {
               search={{ mode: "signup", plan: selectedPlan }}
               className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground"
             >
-              Create your account
+              {selectedPlan === "free" ? "Create your free account" : `Continue with ${selectedPlanLabel}`}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
