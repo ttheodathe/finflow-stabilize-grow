@@ -75,7 +75,7 @@ export const Route = createFileRoute("/auth")({
                 content:
                   "Create your FinFlow Track account to manage business finances, send invoices, record expenses and track unpaid customer invoices.",
               },
-              { name: "robots", content: "index, follow" },
+              { name: "robots", content: "noindex, follow" },
             ]
           : [{ name: "robots", content: "noindex, follow" }]),
       ],
