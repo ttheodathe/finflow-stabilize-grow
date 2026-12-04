@@ -71,7 +71,7 @@ Primary source: https://www.finflowtrack.com/pricing
 
 Do not claim that Free includes payroll, CRM, HR, tax filing, bank feeds, API access, advanced reporting, AI Bookkeeper, recurring invoices, or other paid-only/unverified features. Do not describe bank reconciliation as an automatic bank-feed integration.
 
-## Competitor evidence checked December 3, 2026
+## Competitor evidence checked December 4, 2026
 
 The current results are competitive. TechnologyAdvice's September 23, 2026 comparison is written by a CPA and describes a feature-scoring methodology; the U.S. Chamber of Commerce also has a recent free-accounting comparison. FinFlow should not publish a thin rewritten list. Differentiate with a clear sourced limits matrix, country-aware caveats, and a useful decision checklist.
 
@@ -117,7 +117,7 @@ Official provider pages were checked again on December 4, 2026 and remain the so
 3. Add Odoo One App Free with its one-app/unlimited-user model. State clearly that it is not the full Odoo suite and that adding apps can trigger a paid plan.
 4. Add QuickBooks Free with its one-user/no-accountant limit, up to 2 invoices and 1 estimate per month, one connected bank account, two receipt captures per month, and three core reports. Unlimited invoicing is conditional on qualifying for QuickBooks Payments; do not present it as the standard limit.
 5. Add a separate, concise section for GnuCash and Manager desktop editions and Akaunting Standard On-Premise. Explain that they are not hosted cloud plans and that installation, hosting, backup, security maintenance, and support responsibilities differ.
-6. Add a clear "checked on December 3, 2026" note to the comparison, then recheck provider prices and limits on December 7 before publication.
+6. Add a clear "checked on December 4, 2026" note to the comparison, then recheck provider prices and limits on December 7 before publication.
 7. Make the Zoho row explicitly US-specific and state its $50,000 annual-revenue eligibility threshold and annual invoice/expense limits.
 8. Explain that Wave's payment-processing fees and optional payment features are separate from its $0 subscription price.
 9. Keep the article neutral. It is not a ranking, review, or hands-on product test. State that limitation.
@@ -134,7 +134,7 @@ Retain relevant links already present and verify that they resolve:
 - `/blog/how-to-keep-track-of-business-expenses` — expense-recording workflow.
 - `/blog/accounting-software-vs-spreadsheet` — when to move beyond spreadsheets.
 - `/pricing` — current product plan comparison.
-- `/auth?mode=signup` — signup CTA, with campaign attribution when appropriate.
+- `/signup` — public indexable signup landing page that routes visitors into the secure registration form.
 
 Do not add repeated exact-match anchors unnaturally. Add links only where they help the reader take the next step.
 
