@@ -9,7 +9,7 @@ export function ChristmasOfferBanner() {
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-6 py-10 text-center md:flex-row md:justify-between md:text-left">
         <div className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-300">
-            FinFlow Christmas 2026 · CHRISTMAS90
+            FinFlow Christmas 2026 · CODE CHRISTMAS90
           </p>
           <h2 id="christmas-offer-title" className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
             Get 90% off your first 3 months.
