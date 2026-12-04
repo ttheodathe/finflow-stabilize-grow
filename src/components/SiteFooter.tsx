@@ -9,6 +9,7 @@ const footerLinks = [
     links: [
       { label: "Features", to: "/features" },
       { label: "Pricing", to: "/pricing" },
+      { label: "Create a free account", to: "/signup" },
       { label: "Changelog", to: "/changelog" },
     ],
   },
