@@ -35,8 +35,10 @@ export async function startPolarCheckout(opts: {
     // Analytics is best-effort and must never block a valid checkout.
   }
   const planConfig = PLANS[opts.plan];
-  const checkoutValue =
+  const listPrice =
     (opts.cycle === "yearly" ? planConfig.priceYearly : planConfig.priceMonthly) ?? 0;
+  const promotionApplied = json.promotionApplied === true;
+  const checkoutValue = promotionApplied ? Number((listPrice * 0.1).toFixed(2)) : listPrice;
 
   const userId = data.session?.user?.id;
   if (userId) {
@@ -50,6 +52,7 @@ export async function startPolarCheckout(opts: {
     checkout_provider: "polar",
     currency: "USD",
     value: checkoutValue,
+    ...(promotionApplied ? { coupon: "CHRISTMAS90", promotion_discount_percent: 90 } : {}),
     items: [
       {
         item_id: opts.productId,
