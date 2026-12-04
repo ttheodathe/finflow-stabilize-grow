@@ -11,13 +11,16 @@ export function ChristmasOfferBanner() {
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-300">
             FinFlow Christmas 2026 · CODE CHRISTMAS90
           </p>
-          <h2 id="christmas-offer-title" className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2
+            id="christmas-offer-title"
+            className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl"
+          >
             Get 90% off your first 3 months.
           </h2>
           <p className="mt-3 text-sm leading-6 text-emerald-50 sm:text-base">
-            New customers and existing Free-plan customers can upgrade to monthly Pro for $1.90/month
-            or Business for $4.90/month for the first three billing cycles. Regular plan pricing
-            applies afterward. Offer ends January 5, 2027.
+            New customers and existing Free-plan customers can upgrade to monthly Pro for
+            $1.90/month or Business for $4.90/month for the first three billing cycles. Regular plan
+            pricing applies afterward. Offer ends January 5, 2027.
           </p>
         </div>
         <Link
