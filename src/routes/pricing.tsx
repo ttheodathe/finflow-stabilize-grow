@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { PlanCheckoutButton } from "@/components/PlanCheckoutButton";
 import { PLANS } from "@/lib/paddle/config";
+import { ChristmasOfferBanner } from "@/components/ChristmasOfferBanner";
 
 export const Route = createFileRoute("/pricing")({
   component: PricingPage,
@@ -37,6 +38,7 @@ function PricingPage() {
   return (
     <div className="bg-background">
       <SiteHeader />
+      <ChristmasOfferBanner />
       {/* HERO */}
 
       <section className="border-b">
