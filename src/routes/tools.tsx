@@ -54,22 +54,22 @@ export const Route = createFileRoute("/tools")({
 
     return {
       meta: [
-      { title: "Free Business Finance Tools and Calculators | FinFlow Track" },
-      {
-        name: "description",
-        content:
-          "Use free tools for invoicing, break-even planning, accounting software comparisons and ecommerce payouts.",
-      },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Free Business Finance Tools | FinFlow Track" },
-      {
-        property: "og:description",
-        content:
-          "Practical free tools for invoicing, business planning, accounting software research, and ecommerce payouts.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: PAGE_URL },
-    ],
+        { title: "Free Business Finance Tools and Calculators | FinFlow Track" },
+        {
+          name: "description",
+          content:
+            "Use free tools for invoicing, break-even planning, accounting software comparisons and ecommerce payouts.",
+        },
+        { name: "robots", content: "index, follow" },
+        { property: "og:title", content: "Free Business Finance Tools | FinFlow Track" },
+        {
+          property: "og:description",
+          content:
+            "Practical free tools for invoicing, business planning, accounting software research, and ecommerce payouts.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: PAGE_URL },
+      ],
     ...(isToolsIndex
       ? {
           links: [{ rel: "canonical", href: PAGE_URL }],
