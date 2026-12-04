@@ -35,19 +35,20 @@ These are page-level Search Console observations, not estimated market search vo
 
 **Query-level evidence supporting the proposed additions (November 4–December 1, 2026):**
 
-| Observed query                                            | Impressions | Average position |
-| --------------------------------------------------------- | ----------: | ---------------: |
-| free business accounting apps worth considering           |          47 |             9.72 |
-| easy small business accounting software free              |          31 |            22.16 |
-| what should a small business know about small business software free trials? | 20 | 10.70 |
-| is it free bookkeeping platforms with reporting features? |          15 |             9.40 |
-| which free accounting programs can track invoices?        |          14 |            10.93 |
-| free accounting solutions for a growing small business    |           9 |             7.44 |
-| best free accounting software for a small company          |           7 |             8.86 |
-| which accounting tools provide bookkeeping features for free? |        5 |             9.60 |
+| Observed query                                                               | Impressions | Average position |
+| ---------------------------------------------------------------------------- | ----------- | ---------------- |
+| ---------------------------------------------------------                    | ----------: | ---------------: |
+| free business accounting apps worth considering                              | 47          | 9.72             |
+| easy small business accounting software free                                 | 31          | 22.16            |
+| what should a small business know about small business software free trials? | 20          | 10.70            |
+| is it free bookkeeping platforms with reporting features?                    | 15          | 9.40             |
+| which free accounting programs can track invoices?                           | 14          | 10.93            |
+| free accounting solutions for a growing small business                       | 9           | 7.44             |
+| best free accounting software for a small company                            | 7           | 8.86             |
+| which accounting tools provide bookkeeping features for free?                | 5           | 9.60             |
 
 These are visible query rows, not a complete decomposition of all 750 page impressions. The query report returns 70 visible rows; some low-volume or anonymized queries are omitted. Use these rows to refine the comparison and answer intent, not to claim market-wide search volume.
- 
+
 **Country context for the same page and window:** Search Console recorded 80 US impressions (10.7% of the page's 750 impressions), 29 from Canada, 26 from Germany, 23 from France, and 18 from Italy, with additional visibility spread across other countries. This is a global Search Console property, not a US-only audience. Provider plan terms must remain explicitly regional where eligibility and limits differ.
 
 ## Indexing and page context
