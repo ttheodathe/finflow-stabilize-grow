@@ -11,6 +11,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           "/",
           "/about",
           "/pricing",
+          "/signup",
           "/features",
           "/security",
           "/privacy",
