@@ -25,16 +25,16 @@ export const Route = createFileRoute("/signup")({
   component: SignupLandingPage,
   head: () => ({
     meta: [
-      { title: "Create a Free Small Business Accounting Account | FinFlow Track" },
+      { title: "Free Small Business Accounting Signup | FinFlow Track" },
       {
         name: "description",
         content:
-          "Create a FinFlow Track account to organize business invoices, expenses, customer records and basic financial reports. Start on the Free plan with no credit card.",
+          "Manage invoices, expenses, customers and basic financial reports with FinFlow Track. Start on the Free plan with no credit card required.",
       },
       { name: "robots", content: "index, follow" },
       {
         property: "og:title",
-        content: "Create a Free Small Business Accounting Account | FinFlow Track",
+        content: "Free Small Business Accounting Signup | FinFlow Track",
       },
       {
         property: "og:description",
