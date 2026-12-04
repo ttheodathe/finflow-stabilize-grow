@@ -57,6 +57,32 @@ export const Route = createFileRoute("/about")({
           "Meet FinFlow Track, cloud accounting and financial management software based in Kigali, Rwanda and built for businesses worldwide.",
       },
     ],
+    links: [{ rel: "canonical", href: "https://www.finflowtrack.com/about" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About FinFlow Track",
+          url: "https://www.finflowtrack.com/about",
+          description:
+            "Meet FinFlow Track, cloud accounting and financial management software based in Kigali, Rwanda and built for businesses worldwide.",
+          mainEntity: {
+            "@type": "Organization",
+            name: "FinFlow Track",
+            url: "https://www.finflowtrack.com/",
+            description:
+              "Cloud accounting and financial management software for freelancers, service businesses and small teams.",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Kigali",
+              addressCountry: "RW",
+            },
+          },
+        }),
+      },
+    ],
   }),
 });
 
