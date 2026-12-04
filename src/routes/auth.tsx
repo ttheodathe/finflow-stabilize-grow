@@ -66,9 +66,7 @@ export const Route = createFileRoute("/auth")({
     return {
       meta: [
         {
-          title: isSignup
-            ? "Create your account | FinFlowTrack"
-            : "Sign in | FinFlowTrack",
+          title: isSignup ? "Create your account | FinFlowTrack" : "Sign in | FinFlowTrack",
         },
         ...(isSignup
           ? [
