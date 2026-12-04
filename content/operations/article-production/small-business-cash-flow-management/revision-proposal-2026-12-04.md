@@ -50,6 +50,7 @@ The original example expects $3,800 in receipts during Week 2. Suppose $2,500 of
 This is an illustrative calculation using the table above, not a prediction. It shows why a business should schedule receipts by the date they are realistically expected, rather than relying only on a monthly total. If the delay would make a payment difficult, verify the facts and contact the relevant customer or supplier early.
 
 The arithmetic is based on the current table:
+
 - Week 2: $3,400 opening + $1,300 receipts − $4,500 payments = $200 closing.
 - Week 3: $200 opening + $6,000 receipts − $4,200 payments = $2,000 closing.
 - Week 4: $2,000 opening + $5,700 receipts − $4,400 payments = $3,300 closing.
