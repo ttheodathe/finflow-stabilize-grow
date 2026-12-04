@@ -203,6 +203,8 @@ function RootComponent() {
   const isPublicPage = !/^\/(auth|dashboard|app|onboarding|settings)(\/|$)/.test(pathname);
 
   const [deferredReady, setDeferredReady] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   useEffect(() => {
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
@@ -218,7 +220,16 @@ function RootComponent() {
   }, []);
 
   useEffect(() => {
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (active) {
+        setIsAuthenticated(Boolean(data.session));
+        setAuthChecked(true);
+      }
+    });
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      setIsAuthenticated(Boolean(session));
+      setAuthChecked(true);
       if (event === "SIGNED_IN" && window.location.pathname === "/auth") {
         const provider = session?.user?.app_metadata?.provider;
         if (typeof provider === "string" && provider !== "email") {
@@ -249,7 +260,10 @@ function RootComponent() {
         router.invalidate();
       }
     });
-    return () => data.subscription.unsubscribe();
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
   }, [router]);
 
   // Partner & Referral module: capture ?ref= once per page load, same spot
@@ -260,7 +274,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ChristmasOfferBanner />
+      {authChecked && !isAuthenticated && !pathname.startsWith("/api") && <ChristmasOfferBanner />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {deferredReady && isPublicPage && (
