@@ -20,6 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PLANS, type PlanKey } from "@/lib/paddle/config";
+import { ChristmasOfferBanner } from "@/components/ChristmasOfferBanner";
 
 const SITE_URL = "https://www.finflowtrack.com/";
 const PAGE_TITLE = "Accounting Software for Small Businesses | FinFlow Track";
@@ -177,6 +178,7 @@ function LandingPage() {
       <Header />
       <main id="main" className="pb-20 md:pb-0">
         <Hero />
+        <ChristmasOfferBanner />
         <HowItWorks />
         <Features />
         <FreeTools />
