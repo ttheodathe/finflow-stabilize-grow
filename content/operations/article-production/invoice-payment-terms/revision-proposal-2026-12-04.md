@@ -26,17 +26,18 @@ Insert this paragraph after the existing introduction and before “What are inv
 
 Replace the current table under “Common invoice payment terms explained” with a three-column reference table. The examples below assume an invoice dated **December 4, 2026** and calendar-day counting from the invoice date when the term says Net X. The agreement may define a different starting event or calculation.
 
-| Payment term | Meaning | Illustrative timing |
-| --- | --- | --- |
-| Due upon receipt | Payment is expected when the customer receives the invoice. | Due when received; the date depends on when the invoice is received. |
-| Net 7 | Full amount due within 7 calendar days of the agreed starting date. | December 11, 2026, if December 4 is the agreed start. |
-| Net 15 | Full amount due within 15 calendar days of the agreed starting date. | December 19, 2026, if December 4 is the agreed start. |
-| Net 30 | Full amount due within 30 calendar days of the agreed starting date. | January 3, 2027, if December 4 is the agreed start. |
-| Net 60 / Net 90 | Full amount due within 60 or 90 calendar days of the agreed starting date. | February 2 / March 4, 2027, if December 4 is the agreed start. |
-| 2/10 Net 30 | A 2% discount applies if payment is received within 10 days; otherwise, the full amount is due in 30 days. | Discount deadline December 14, 2026; full due date January 3, 2027, if December 4 is the agreed start. |
-| Deposit and balance | A deposit is due before work or delivery; the remaining amount is due at the agreed milestone. | Use the dates and amounts agreed for the project. |
-| Milestone payments | Payments are due at named project stages. | Use the dates or completion events agreed for each milestone. |
-| End of month (EOM) | Payment is due at the agreed month-end point. | December 31, 2026 only when the agreement defines the current invoice month as the due month. |
+| Payment term        | Meaning                                                                                                    | Illustrative timing                                                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| ---                 | ---                                                                                                        | ---                                                                                                    |
+| Due upon receipt    | Payment is expected when the customer receives the invoice.                                                | Due when received; the date depends on when the invoice is received.                                   |
+| Net 7               | Full amount due within 7 calendar days of the agreed starting date.                                        | December 11, 2026, if December 4 is the agreed start.                                                  |
+| Net 15              | Full amount due within 15 calendar days of the agreed starting date.                                       | December 19, 2026, if December 4 is the agreed start.                                                  |
+| Net 30              | Full amount due within 30 calendar days of the agreed starting date.                                       | January 3, 2027, if December 4 is the agreed start.                                                    |
+| Net 60 / Net 90     | Full amount due within 60 or 90 calendar days of the agreed starting date.                                 | February 2 / March 4, 2027, if December 4 is the agreed start.                                         |
+| 2/10 Net 30         | A 2% discount applies if payment is received within 10 days; otherwise, the full amount is due in 30 days. | Discount deadline December 14, 2026; full due date January 3, 2027, if December 4 is the agreed start. |
+| Deposit and balance | A deposit is due before work or delivery; the remaining amount is due at the agreed milestone.             | Use the dates and amounts agreed for the project.                                                      |
+| Milestone payments  | Payments are due at named project stages.                                                                  | Use the dates or completion events agreed for each milestone.                                          |
+| End of month (EOM)  | Payment is due at the agreed month-end point.                                                              | December 31, 2026 only when the agreement defines the current invoice month as the due month.          |
 
 Immediately after the table, add:
 
