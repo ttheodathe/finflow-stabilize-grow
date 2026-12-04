@@ -48,6 +48,7 @@ Keep the existing detailed Net 30 and 2/10 Net 30 explanatory sections. They pro
 ## 4. Keep the copy-ready wording section
 
 Retain “Invoice payment terms examples you can adapt” and its existing wording blocks for:
+
 - Due upon receipt.
 - Net 15.
 - Net 30.
@@ -69,6 +70,7 @@ Add this question in the existing FAQ section:
 ## 6. Preserve the legal and contract safeguards
 
 Keep the current statements that:
+
 - payment terms should be agreed before the work or transaction;
 - the invoice should match the contract, purchase order, or accepted arrangement;
 - the due-date calculation depends on the agreed starting point and counting method;
