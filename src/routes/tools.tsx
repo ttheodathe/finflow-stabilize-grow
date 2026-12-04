@@ -47,8 +47,13 @@ const freeTools = [
 
 export const Route = createFileRoute("/tools")({
   component: ToolsPage,
-  head: () => ({
-    meta: [
+  head: ({ matches }) => {
+    // This file is also the layout parent of /tools/* routes. Its canonical
+    // and CollectionPage schema must not leak into individual tool pages.
+    const isToolsIndex = !matches.some(({ pathname }) => pathname.startsWith("/tools/"));
+
+    return {
+      meta: [
       { title: "Free Business Finance Tools and Calculators | FinFlow Track" },
       {
         name: "description",
@@ -65,22 +70,27 @@ export const Route = createFileRoute("/tools")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
     ],
-    links: [{ rel: "canonical", href: PAGE_URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "Free Business Finance Tools",
-          url: PAGE_URL,
-          description:
-            "A collection of free browser-based business finance tools for invoicing, planning, accounting software research and payout checking.",
-          isPartOf: { "@type": "WebSite", name: "FinFlow Track", url: SITE_URL },
-        }),
-      },
-    ],
-  }),
+    ...(isToolsIndex
+      ? {
+          links: [{ rel: "canonical", href: PAGE_URL }],
+          scripts: [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                name: "Free Business Finance Tools",
+                url: PAGE_URL,
+                description:
+                  "A collection of free browser-based business finance tools for invoicing, planning, accounting software research and payout checking.",
+                isPartOf: { "@type": "WebSite", name: "FinFlow Track", url: SITE_URL },
+              }),
+            },
+          ],
+        }
+      : {}),
+    };
+  },
 });
 
 function ToolsPage() {
