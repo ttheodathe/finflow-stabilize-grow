@@ -14,6 +14,41 @@ export const Route = createFileRoute("/careers")({
         content:
           "Explore careers at FinFlowTrack. Now hiring Growth & Marketing Partners worldwide (commission-based, applications reviewed on a rolling basis).",
       },
+      {
+        property: "og:title",
+        content: "Careers at FinFlow Track | Growth & Marketing Partners",
+      },
+      {
+        property: "og:description",
+        content:
+          "Explore the commission-based Growth & Marketing Partner opportunity at FinFlow Track. Applications are reviewed on a rolling basis.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://www.finflowtrack.com/careers" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Careers at FinFlow Track",
+          url: "https://www.finflowtrack.com/careers",
+          description:
+            "Explore the commission-based Growth & Marketing Partner opportunity at FinFlow Track.",
+          isPartOf: {
+            "@type": "WebSite",
+            name: "FinFlow Track",
+            url: "https://www.finflowtrack.com/",
+          },
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.finflowtrack.com/" },
+              { "@type": "ListItem", position: 2, name: "Careers", item: "https://www.finflowtrack.com/careers" },
+            ],
+          },
+        }),
+      },
     ],
   }),
 });
