@@ -60,18 +60,37 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
-  head: ({ match }) => ({
-    meta: [
-      {
-        title:
-          match.search?.mode === "signup"
-            ? "Create your account | FinFlowTrack"
-            : "Sign in | FinFlowTrack",
-      },
-      // Account pages have no value in search results.
-      { name: "robots", content: "noindex, follow" },
-    ],
-  }),
+  head: ({ match }) => {
+    const isSignup = match.search?.mode === "signup";
+
+    return {
+      meta: [
+        {
+          title: isSignup ? "Create your account | FinFlowTrack" : "Sign in | FinFlowTrack",
+        },
+        ...(isSignup
+          ? [
+              {
+                name: "description",
+                content:
+                  "Create your FinFlow Track account to manage business finances, send invoices, record expenses and track unpaid customer invoices.",
+              },
+              { name: "robots", content: "index, follow" },
+            ]
+          : [{ name: "robots", content: "noindex, follow" }]),
+      ],
+      ...(isSignup
+        ? {
+            links: [
+              {
+                rel: "canonical",
+                href: "https://www.finflowtrack.com/signup",
+              },
+            ],
+          }
+        : {}),
+    };
+  },
   component: AuthPage,
 });
 
