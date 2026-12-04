@@ -57,14 +57,19 @@ export const Route = createFileRoute("/api/public/polar/checkout")({
               .maybeSingle();
 
             if (subscriptionError) {
-              console.error("[polar-checkout] Christmas eligibility lookup failed:", subscriptionError);
+              console.error(
+                "[polar-checkout] Christmas eligibility lookup failed:",
+                subscriptionError,
+              );
               return Response.json(
                 { error: "We couldn't verify promotional eligibility. Please try again." },
                 { status: 503 },
               );
             }
 
-            const currentPlan = String(subscription?.plan ?? "free").trim().toLowerCase();
+            const currentPlan = String(subscription?.plan ?? "free")
+              .trim()
+              .toLowerCase();
             const isFreePlan = !subscription || ["free", "basic", "trial"].includes(currentPlan);
             const isSettledSubscription =
               !subscription || ["active", "trialing"].includes(String(subscription.status));
