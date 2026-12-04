@@ -274,9 +274,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {authChecked && !isAuthenticated && !pathname.startsWith("/api") && (
-        <ChristmasOfferBanner />
-      )}
+      {authChecked && !isAuthenticated && !pathname.startsWith("/api") && <ChristmasOfferBanner />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {deferredReady && isPublicPage && (
