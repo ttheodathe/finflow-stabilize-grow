@@ -55,6 +55,29 @@ export const Route = createFileRoute("/features")({
       { name: "twitter:description", content: PAGE_DESC },
     ],
     links: [{ rel: "canonical", href: "https://www.finflowtrack.com/features" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "FinFlow Track",
+          url: "https://www.finflowtrack.com/",
+          applicationCategory: "FinanceApplication",
+          operatingSystem: "Web",
+          description: PAGE_DESC,
+          featureList: [
+            "Invoicing and customer follow-ups",
+            "Business expense and supplier bill tracking",
+            "Basic and advanced financial reporting",
+            "Multi-currency records",
+            "Quick sales and inventory workflows",
+            "Team access and role-based permissions",
+            "AI Bookkeeper on eligible paid plans",
+          ],
+        }),
+      },
+    ],
   }),
 });
 

@@ -30,6 +30,41 @@ export const Route = createFileRoute("/pricing")({
       },
     ],
     links: [{ rel: "canonical", href: "https://www.finflowtrack.com/pricing" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "FinFlow Track Pricing",
+          url: "https://www.finflowtrack.com/pricing",
+          description:
+            "Compare FinFlow Track's Free, Professional, and Business plans. Review invoicing, expense tracking, reports, and paid features before choosing.",
+          isPartOf: {
+            "@type": "WebSite",
+            name: "FinFlow Track",
+            url: "https://www.finflowtrack.com/",
+          },
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: "https://www.finflowtrack.com/",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Pricing",
+                item: "https://www.finflowtrack.com/pricing",
+              },
+            ],
+          },
+        }),
+      },
+    ],
   }),
 });
 
