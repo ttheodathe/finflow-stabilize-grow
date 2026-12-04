@@ -48,8 +48,18 @@ export const Route = createFileRoute("/pricing")({
           breadcrumb: {
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.finflowtrack.com/" },
-              { "@type": "ListItem", position: 2, name: "Pricing", item: "https://www.finflowtrack.com/pricing" },
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: "https://www.finflowtrack.com/",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Pricing",
+                item: "https://www.finflowtrack.com/pricing",
+              },
             ],
           },
         }),
