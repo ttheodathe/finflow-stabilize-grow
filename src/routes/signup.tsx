@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { trackEvent } from "@/lib/analytics";
 
 const SITE_URL = "https://www.finflowtrack.com";
 const PAGE_URL = `${SITE_URL}/signup`;
@@ -139,6 +140,7 @@ function SignupLandingPage() {
                 <Link
                   to="/auth"
                   search={{ mode: "signup", plan: selectedPlan }}
+                  onClick={() => trackEvent("signup_landing_cta_clicked", { plan: selectedPlan, placement: "hero" })}
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                 >
                   {signupCtaLabel}
@@ -291,6 +293,7 @@ function SignupLandingPage() {
             <Link
               to="/auth"
               search={{ mode: "signup", plan: selectedPlan }}
+              onClick={() => trackEvent("signup_landing_cta_clicked", { plan: selectedPlan, placement: "bottom" })}
               className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground"
             >
               {selectedPlan === "free" ? "Create your free account" : `Continue with ${selectedPlanLabel}`}
