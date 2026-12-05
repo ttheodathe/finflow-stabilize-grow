@@ -18,6 +18,7 @@ Source: connected Search Console property `sc-domain:finflowtrack.com`, page-fil
 - Visible query rows cover 38.59% of page impressions; Google withholds the remaining query impressions. Do not treat the visible query list as the complete demand picture.
 
 Useful visible query examples:
+
 - “free business accounting apps worth considering” — 47 impressions, position 9.72.
 - “easy small business accounting software free” — 32 impressions, position 22.19.
 - “what should a small business know about small business software free trials?” — 20 impressions, position 10.70.
@@ -31,6 +32,7 @@ These are observed query rows, not market-wide search volumes. Some wording is a
 ## Current page and editorial baseline
 
 The existing article:
+
 - Uses the title **“Free Accounting Software for Small Business: 4 Options”**.
 - Compares FinFlow Track, Wave Starter, Zoho Books Free (US), and ZipBooks Starter.
 - Explicitly says the comparison is not a ranking and that country availability and plan limits vary.
