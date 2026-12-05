@@ -18,6 +18,7 @@ Source: connected Search Console property `sc-domain:finflowtrack.com`, page-fil
 - Visible query rows cover 28.86% of page impressions; the remaining query impressions are not represented in the visible query list.
 
 Useful visible query examples:
+
 - “accounts payable aging report” — 12 impressions, position 53.75.
 - “accounts payable aging” — 9 impressions, position 45.11.
 - “ap aging report” — 5 impressions, position 67.40.
@@ -31,6 +32,7 @@ The main head term is still ranking beyond the first page, while a small number 
 ## Current page baseline
 
 The existing article already covers:
+
 - What an AP aging report is and the fields it contains.
 - Current, 1–30, 31–60, 61–90, and 91+ day buckets.
 - Aging by due date, invoice date, or posting date.
