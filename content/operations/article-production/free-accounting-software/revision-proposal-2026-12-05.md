@@ -54,6 +54,7 @@ These are comparison checks, not recommendations for a specific provider.
 ## 5. Preserve the article's trust signals
 
 Retain:
+
 - The explanation that the comparison is not a ranking or hands-on performance test.
 - Country-specific plan caveats.
 - Official provider pricing links.
