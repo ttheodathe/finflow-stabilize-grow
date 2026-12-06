@@ -14,6 +14,7 @@ import {
 import { getRelatedPosts } from "@/lib/blog/posts";
 import { blogCategories, editorialTeam, getCategoryBySlug } from "@/lib/blog/categories";
 import { TableOfContents } from "@/components/blog/TableOfContents";
+import { rememberArticleAttribution, trackEvent } from "@/lib/analytics";
 
 // Kept local (same value as in "@/lib/blog/posts") so this route's head/loader do not
 // statically import the blog content bundle. A static import here pulled every
@@ -247,6 +248,31 @@ function BlogArticlePage() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
           {/* Article content */}
           <article
+            onClick={(event) => {
+              const target = event.target;
+              if (!(target instanceof Element)) return;
+              const anchor = target.closest("a");
+              const href = anchor?.getAttribute("href");
+              if (!anchor || !href) return;
+
+              let destination: URL;
+              try {
+                destination = new URL(href, window.location.origin);
+              } catch {
+                return;
+              }
+              if (destination.origin !== window.location.origin) return;
+
+              const targetPath = destination.pathname.replace(/\/+$/, "") || "/";
+              if (!/^\/(signup|auth|pricing|features)(\/|$)/.test(targetPath)) return;
+
+              rememberArticleAttribution(article.slug);
+              trackEvent("article_cta_click", {
+                article_slug: article.slug,
+                target_path: targetPath,
+                link_text: (anchor.textContent || "").trim().slice(0, 80),
+              });
+            }}
             className="
               prose prose-slate max-w-none
               prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-slate-900

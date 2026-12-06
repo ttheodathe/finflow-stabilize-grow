@@ -19,6 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { captureReferralFromUrl } from "@/lib/referral";
 import {
   consumeOAuthSignupAttempt,
+  consumeArticleAttribution,
   trackEvent,
   trackEventOnce,
   wasAccountCreatedDuringAttempt,
@@ -241,7 +242,11 @@ function RootComponent() {
             createdProviderIdentity &&
             wasAccountCreatedDuringAttempt(session.user.created_at, startedAt)
           ) {
-            trackEventOnce("sign_up", session.user.id, { method: provider });
+            const contentOriginSlug = consumeArticleAttribution();
+            trackEventOnce("sign_up", session.user.id, {
+              method: provider,
+              ...(contentOriginSlug ? { content_origin_slug: contentOriginSlug } : {}),
+            });
           }
         }
       }

@@ -18,6 +18,23 @@ key events configured on the GA4 property as of 2026-11-24:
 - `invoice_created` / `expense_created`: successful creation of first-party accounting records.
 - `first_value_action_completed`: the first invoice or expense recorded for a company.
 
+## Editorial content attribution
+
+- `article_cta_click`: emitted when a reader clicks an article link to an internal signup, authentication, pricing, or features page. It includes the article slug, target path, and visible link text.
+- A recent article source is kept in the current browser tab's session storage for up to seven days. It is a non-personal article slug only; no email, name, account ID, or financial information is stored in the attribution value.
+- `sign_up`: when a genuinely new email or Google account is confirmed by the existing signup checks, the event includes `content_origin_slug` if the visitor reached signup from a tracked article CTA in that tab.
+- `first_value_action_completed`: remains the activation milestone emitted after the first successfully persisted invoice or expense for a company. It does not include a company identifier or financial-record details.
+
+For reporting, an authorized GA4 administrator should register these event-scoped custom dimensions in **Admin → Custom definitions**:
+
+| Display name        | Event parameter       |
+| ------------------- | --------------------- |
+| Article slug        | `article_slug`        |
+| Content origin slug | `content_origin_slug` |
+| Target path         | `target_path`         |
+
+Mark `sign_up` and `first_value_action_completed` as key events if these are the agreed acquisition and activation KPIs. Keep `qualify_lead`, `close_convert_lead`, and `purchase` separate as paid-conversion milestones. These GA4 property settings require an administrator; application code cannot register custom dimensions or change key-event configuration.
+
 ## Purchase payload rules
 
 The Polar order ID is sent as GA4's `transaction_id` for deduplication.

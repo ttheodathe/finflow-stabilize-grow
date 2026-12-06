@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { rememberVerificationEmail, resolveNextRoute } from "@/lib/auth-flow";
 import {
   clearOAuthSignupAttempt,
+  consumeArticleAttribution,
   rememberOAuthSignupAttempt,
   trackEvent,
   trackEventOnce,
@@ -244,7 +245,11 @@ function AuthPage() {
           createdEmailIdentity &&
           wasAccountCreatedDuringAttempt(data.user.created_at, signupStartedAt)
         ) {
-          trackEventOnce("sign_up", data.user.id, { method: "email" });
+          const contentOriginSlug = consumeArticleAttribution();
+          trackEventOnce("sign_up", data.user.id, {
+            method: "email",
+            ...(contentOriginSlug ? { content_origin_slug: contentOriginSlug } : {}),
+          });
         }
         if (data.session) {
           trackEvent("auth_completed", { method: "email", mode: "signup" });
