@@ -1,10 +1,10 @@
 ---
-title: "Invoice Payment Terms: Examples, Net 30, and How to Choose"
-description: "Understand common invoice payment terms, compare Net 15 and Net 30, use practical examples, and make payment due dates clear to customers."
+title: "Invoice Payment Terms: Net 15, Net 30 & Examples"
+description: "See invoice payment terms examples and wording for Net 15, Net 30, deposits and due-upon-receipt invoices. Learn how to show the due date."
 slug: "invoice-payment-terms"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-22"
-updatedAt: "2026-11-22"
+updatedAt: "2026-12-06"
 category: "invoicing-payments"
 tags:
   - invoice payment terms
@@ -19,13 +19,15 @@ coverImage: "/images/blog/invoice-payment-terms.svg"
 coverImageAlt: "An invoice paired with a payment calendar and a clearly marked due-date checkpoint."
 ---
 
-# Invoice Payment Terms: Examples, Net 30, and How to Choose
+# Invoice Payment Terms: Net 15, Net 30 & Examples
 
 An invoice tells a customer how much they owe. **Invoice payment terms explain when payment is due, whether an early-payment discount applies, and what the customer should do to settle the balance.**
 
 Clear terms help both sides plan. A customer can route an invoice through the right approval process, while the business issuing it can estimate when money may arrive and follow up consistently.
 
 This guide explains common payment terms, shows how to calculate due dates, compares options such as Net 15 and Net 30, and provides wording examples you can adapt to an agreement. The examples are illustrative, not legal or accounting advice.
+
+**Quick answer:** Invoice payment terms state when an invoice must be paid and any agreed conditions, such as a deposit or early-payment discount. Common examples include Due upon receipt, Net 15, Net 30, Net 60, 2/10 Net 30, and milestone payments. Show the agreed term and a specific calendar due date where possible. Make sure the wording matches the agreement, including the event that starts the payment period.
 
 ## What are invoice payment terms?
 
@@ -64,7 +66,7 @@ Terms such as EOM can be interpreted differently across agreements. Do not rely 
 
 Net 30 generally means the full invoice amount is due within 30 days of the date or event specified in the agreement. Many business invoices count from the invoice date, but the parties should confirm the starting point and any exceptions.
 
-For example, if an invoice is dated November 22, 2026 and the agreed terms are Net 30 from the invoice date, the illustrative due date is December 22, 2026.
+For example, if an invoice is dated December 6, 2026 and the agreed terms are Net 30 from the invoice date, the illustrative due date is January 5, 2027.
 
 The word "Net" refers to the amount due after any agreed discounts or adjustments. It does not mean that a customer automatically receives 30 business days. Unless the agreement says otherwise, businesses commonly use calendar days for net terms. State the actual due date so neither party has to guess.
 
@@ -249,6 +251,10 @@ You can [explore FinFlow Track](/) and review the [available plans](/pricing) to
 ### What are standard invoice payment terms?
 
 Common examples include due upon receipt, Net 7, Net 15, Net 30, Net 60, deposits, milestone payments, and early-payment discounts. The appropriate term depends on the transaction and what both parties agree.
+
+### What does due upon receipt mean?
+
+“Due upon receipt” means the customer is expected to pay when they receive the invoice, according to the timing the parties agreed. It is not the same as a fixed number of days such as Net 15 or Net 30. If the customer needs a precise deadline, state the agreed due date or explain when the receipt period begins.
 
 ### Is Net 30 30 calendar days or business days?
 
