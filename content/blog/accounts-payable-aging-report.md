@@ -1,10 +1,10 @@
 ---
 title: "Accounts Payable Aging Report: How to Prepare and Read One"
-description: "Learn what an accounts payable aging report shows, how to calculate overdue supplier balances, use aging buckets, reconcile totals, and plan payment reviews."
+description: "Learn how to prepare an accounts payable aging report with a worked example, days-past-due formula, aging buckets, and reconciliation checks."
 slug: "accounts-payable-aging-report"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-21"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-06"
 category: "small-business-finance"
 tags:
   - accounts payable aging report
@@ -31,6 +31,10 @@ For a small business, the report can answer questions such as:
 - Does the accounts payable detail agree with the payable balance in the general ledger?
 
 This guide explains how to prepare an accounts payable aging report, calculate its aging buckets, interpret the results, and use it in a regular finance review. The examples are illustrative and are not actual business records.
+
+**Quick answer:** An accounts payable aging report lists unpaid supplier invoices and groups their remaining balances by how long they have been outstanding or overdue. To prepare one, choose an as-of date and aging basis, collect all open supplier invoices and credits, calculate days past due from the agreed due dates, group the balances into clearly defined buckets, and reconcile the total to the accounts payable control account.
+
+**Due-date aging formula:** Days past due = Report date − Invoice due date. If the due date is later than the report date, classify the invoice as current or not due. Invoice-date aging answers a different question: how long the invoice has existed, regardless of whether it is overdue.
 
 ## What Is an Accounts Payable Aging Report?
 
