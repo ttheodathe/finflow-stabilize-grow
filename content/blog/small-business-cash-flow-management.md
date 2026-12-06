@@ -1,10 +1,10 @@
 ---
 title: "Cash Flow Management for Small Business: 7 Practical Steps"
-description: "Manage small business cash flow with practical steps to track receipts, collect invoices, schedule bills, forecast cash needs, and protect a cash buffer."
+description: "Manage small business cash flow with a weekly cash check, dated receipts and bills, a rolling forecast, and a plan for possible cash gaps."
 slug: "small-business-cash-flow-management"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-10-26"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-06"
 category: "small-business-finance"
 tags:
   - cash flow management for small business
@@ -28,6 +28,21 @@ A business can be busy and profitable but still experience a cash shortage. Cust
 This guide gives you a practical system for managing cash flow in a small business, whether you currently use a notebook, spreadsheet, or accounting software.
 
 **Quick answer:** Record sales when they happen and payments when money is actually received. Reconcile your cash and bank records, list expected receipts and due payments by date, review the next 4–13 weeks, follow up overdue invoices, and make spending decisions using the projected cash balance—not sales or profit alone.
+
+## A 20-minute weekly cash check
+
+Choose a consistent time each week and review the same information in the same order. The aim is to identify a timing problem early, not to produce a perfect forecast.
+
+1. **Confirm cash available now.** Start with recorded cash and cleared bank balances. Keep uncleared or disputed amounts separate.
+2. **List expected receipts by date.** Include the customer, invoice or sale reference, expected amount, due date, and how confident you are that the money will arrive.
+3. **List payments by due date.** Include supplier invoices, rent, wages or contractor costs, taxes, loan repayments, utilities, and other commitments. Mark payments that cannot be moved under the agreed terms.
+4. **Calculate the expected closing balance.** For each week, use opening cash plus expected receipts minus planned payments. Carry the closing balance into the next week.
+5. **Check the lowest projected balance.** Identify which week has the least available cash, then verify the largest receipts and payments driving that result.
+6. **Choose one next action and owner.** For example, confirm a customer’s payment date, correct a missing transaction, or review a discretionary purchase before committing to it.
+
+A short written record of the review is useful: the date checked, the lowest projected balance, the assumptions that changed, and the person responsible for the next action.
+
+For a full rolling forecast with a blank template and spreadsheet formulas, see [13-Week Cash Flow Forecast for Small Business: Template and Worked Example](/blog/13-week-cash-flow-forecast-template).
 
 ## A simple cash flow management checklist
 
@@ -102,7 +117,7 @@ Separate the list into:
 
 Use realistic dates. A customer saying that payment will be made next week is useful information, but it is not the same as cleared money. Update the expected date when a customer gives you new information.
 
-A weekly review of unpaid invoices is often more useful than looking only at the total amount owed. See [Accounts Receivable Management for Small Business](/blog/accounts-receivable-management) for a process to review and follow up customer balances.
+A weekly review of unpaid invoices is often more useful than looking only at the total amount owed. See [Accounts Receivable Management for Small Business](/blog/accounts-receivable-management) for a process to review and follow up customer balances. For examples of agreed due dates and wording such as Net 15, Net 30, and due upon receipt, see [Invoice Payment Terms: Examples, Net 30, and How to Choose](/blog/invoice-payment-terms).
 
 ### 4. Schedule payments and upcoming obligations
 
@@ -160,6 +175,22 @@ The following example is illustrative only. It assumes one currency and does not
 | 4    |       $4,500 |            $3,200 |           $4,400 |                 $3,300 |
 
 The lowest projected balance in this example is $2,700 in Week 2. That is the week to review before it arrives. The owner could confirm the expected customer receipts, check whether any supplier payment dates are flexible under the agreed terms, and avoid optional purchases that are not yet needed.
+
+### What if a customer payment arrives two weeks late?
+
+The original example expects $3,800 in receipts during Week 2. Suppose $2,500 of that amount is delayed until Week 4. The total expected receipts across the four weeks have not changed, but the timing has.
+
+- Week 2 receipts fall from $3,800 to $1,300, so the projected Week 2 closing balance falls from $2,700 to $200.
+- Week 3 then starts at $200 rather than $2,700. After the existing $6,000 of Week 3 receipts and $4,200 of payments, its projected closing balance becomes $2,000.
+- Week 4 includes the delayed $2,500. After the existing $4,400 of payments, its projected closing balance returns to $3,300.
+
+This is an illustrative calculation using the table above, not a prediction. It shows why a business should schedule receipts by the date they are realistically expected, rather than relying only on a monthly total. If the delay would make a payment difficult, verify the facts and contact the relevant customer or supplier early.
+
+The arithmetic is:
+
+- Week 2: $3,400 opening + $1,300 receipts − $4,500 payments = $200 closing.
+- Week 3: $200 opening + $6,000 receipts − $4,200 payments = $2,000 closing.
+- Week 4: $2,000 opening + $5,700 receipts − $4,400 payments = $3,300 closing.
 
 The forecast does not guarantee that the money will arrive. If a customer delays a payment, update the expected receipt date and recalculate later weeks. A forecast is useful because it shows where to ask questions and make decisions; it is not a promise about future cash.
 
@@ -229,6 +260,10 @@ Start by recording sales and payments separately, reconciling cash and bank acti
 ### How often should a small business review cash flow?
 
 A weekly review is a practical starting point for many small businesses. Record transactions as they happen, check cash and bank balances regularly, and complete a more detailed monthly review. Businesses with tight cash or highly variable receipts may need to review more often.
+
+### What should I check in a weekly small business cash flow review?
+
+Check the cash that is actually available, customer payments expected by date, overdue invoices, bills due before the next review, and the lowest projected cash balance in the weeks ahead. Compare the forecast with what was actually received and paid, update changed dates, and record the next action. Keep expected receipts separate from money that has cleared.
 
 ### What are common cash flow management strategies?
 
