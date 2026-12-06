@@ -253,7 +253,7 @@ function BlogArticlePage() {
               if (!(target instanceof Element)) return;
               const anchor = target.closest("a");
               const href = anchor?.getAttribute("href");
-              if (!href) return;
+              if (!anchor || !href) return;
 
               let destination: URL;
               try {
