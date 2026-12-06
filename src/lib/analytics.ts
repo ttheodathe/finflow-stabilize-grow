@@ -2,6 +2,49 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const OAUTH_SIGNUP_ATTEMPT_STORAGE_KEY = "finflow:oauth-signup-attempt";
 
+export const ARTICLE_ATTRIBUTION_STORAGE_KEY = "finflow:article-attribution";
+
+/**
+ * Keep the last editorial article that sent a visitor toward signup or pricing.
+ * The value is a non-personal article slug and stays in this tab's session only.
+ */
+export function rememberArticleAttribution(slug: string): void {
+  if (typeof window === "undefined" || !/^[a-z0-9-]{1,100}$/.test(slug)) return;
+  try {
+    window.sessionStorage.setItem(
+      ARTICLE_ATTRIBUTION_STORAGE_KEY,
+      JSON.stringify({ slug, recordedAt: Date.now() }),
+    );
+  } catch {
+    // Attribution is best-effort and must never block navigation.
+  }
+}
+
+/** Consume a recent article source once, after a verified new signup. */
+export function consumeArticleAttribution(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(ARTICLE_ATTRIBUTION_STORAGE_KEY);
+    window.sessionStorage.removeItem(ARTICLE_ATTRIBUTION_STORAGE_KEY);
+    if (!raw) return null;
+    const value = JSON.parse(raw) as { slug?: unknown; recordedAt?: unknown };
+    const now = Date.now();
+    if (
+      typeof value.slug !== "string" ||
+      !/^[a-z0-9-]{1,100}$/.test(value.slug) ||
+      typeof value.recordedAt !== "number" ||
+      !Number.isFinite(value.recordedAt) ||
+      value.recordedAt > now + 60_000 ||
+      now - value.recordedAt > 7 * 24 * 60 * 60 * 1000
+    ) {
+      return null;
+    }
+    return value.slug;
+  } catch {
+    return null;
+  }
+}
+
 type AnalyticsValue = string | number | boolean;
 type AnalyticsParams = Record<string, AnalyticsValue | Array<Record<string, AnalyticsValue>>>;
 
