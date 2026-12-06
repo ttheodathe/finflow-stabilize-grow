@@ -2,7 +2,7 @@ name: SEO Scheduler 1 - Search Intelligence
 
 on:
   schedule:
-    - cron: "5 13,14 * * *"
+    - cron: "5 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,15 +21,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Gate scheduled execution to 9:05 AM US Eastern (DST-aware)
+      - name: Gate scheduled execution to 5:05 AM Kigali (UTC+2)
         id: time-gate
         shell: bash
         run: |
-          if [[ "$GITHUB_EVENT_NAME" != "schedule" ]] || [[ "$(TZ=America/New_York date +%H)" == "09" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" != "schedule" ]] || [[ "$(TZ=Africa/Kigali date +%H)" == "05" ]]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Ignoring seasonal duplicate UTC cron; target is 9:05 AM America/New_York."
+            echo "Scheduled run is gated to 5:05 AM Africa/Kigali."
           fi
       - name: Collect and rank search opportunities
         if: steps.time-gate.outputs.run == 'true'
