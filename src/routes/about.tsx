@@ -11,7 +11,6 @@ import {
   Mail,
   MapPin,
   Package,
-  Receipt,
   Users,
   Wallet,
 } from "lucide-react";
