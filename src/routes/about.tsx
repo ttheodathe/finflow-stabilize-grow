@@ -1,608 +1,328 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  BadgeCheck,
-  Banknote,
   BarChart3,
   Bot,
   Building2,
-  Cloud,
-  CreditCard,
-  Eye,
   FileText,
   Globe2,
-  Handshake,
-  KeyRound,
+  Info,
   Landmark,
-  Lock,
   Mail,
   MapPin,
   Package,
-  RefreshCw,
-  Repeat,
-  ScrollText,
-  Shield,
-  ShieldCheck,
-  Sparkles,
-  Target,
-  Truck,
+  Receipt,
   Users,
   Wallet,
-  Zap,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-export const Route = createFileRoute("/about")({
-  component: AboutPage,
-  head: () => ({
-    meta: [
-      { title: "About FinFlow Track | Company & Product" },
-      {
-        name: "description",
-        content:
-          "Meet FinFlow Track, cloud accounting and financial management software based in Kigali, Rwanda and built for businesses worldwide.",
-      },
-      {
-        property: "og:title",
-        content: "About FinFlow Track | Company & Product",
-      },
-      {
-        property: "og:description",
-        content:
-          "Meet FinFlow Track, cloud accounting and financial management software based in Kigali, Rwanda and built for businesses worldwide.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://www.finflowtrack.com/about" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          name: "About FinFlow Track",
-          url: "https://www.finflowtrack.com/about",
-          description:
-            "Meet FinFlow Track, cloud accounting and financial management software based in Kigali, Rwanda and built for businesses worldwide.",
-          mainEntity: {
-            "@type": "Organization",
-            name: "FinFlow Track",
-            url: "https://www.finflowtrack.com/",
-            description:
-              "Cloud accounting and financial management software for freelancers, service businesses and small teams.",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Kigali",
-              addressCountry: "RW",
-            },
-          },
-        }),
-      },
-    ],
-  }),
-});
+const PAGE_URL = "https://www.finflowtrack.com/about";
+const PAGE_DESCRIPTION =
+  "FinFlow Track is cloud accounting and financial management software for owner-led service businesses and small product sellers. Manage invoices, payments, expenses, inventory and financial reports.";
 
-const audiences = [
-  "Freelancers",
-  "Startups",
-  "SMEs",
-  "Agencies",
-  "NGOs",
-  "Accountants",
-  "Growing businesses",
-];
-
-const coreValues = [
+const faqs = [
   {
-    icon: Eye,
-    title: "Transparency",
-    desc: "Clear pricing, clear communication, and no hidden fees. What you see is what you get.",
+    question: "What is FinFlow Track?",
+    answer:
+      "FinFlow Track is cloud accounting and financial management software. It helps small businesses create invoices, manage customer records, record payments, track expenses and review financial reports.",
   },
   {
-    icon: Shield,
-    title: "Security",
-    desc: "Every account and every transaction is treated as something worth protecting properly.",
+    question: "Who is FinFlow Track designed for?",
+    answer:
+      "FinFlow Track is designed primarily for owner-led service businesses, including consultants, freelancers, small agencies, IT and digital service providers, and cleaning or maintenance businesses. Small product sellers can also use its sales and inventory workflows.",
   },
   {
-    icon: Sparkles,
-    title: "Innovation",
-    desc: "We build with modern tools, including AI-assisted workflows, to keep bookkeeping fast.",
+    question: "Does FinFlow Track have a free plan?",
+    answer:
+      "Yes. FinFlow Track offers a Free plan. Features and usage limits vary by plan; check the pricing page for current details.",
   },
   {
-    icon: Handshake,
-    title: "Customer Success",
-    desc: "We build for the people actually using the software — not just for a feature checklist.",
+    question: "Can FinFlow Track connect directly to my bank?",
+    answer:
+      "FinFlow Track does not currently provide direct bank-feed connections. Supported workflows include importing bank statement data from CSV files; bank reconciliation availability depends on the plan.",
   },
   {
-    icon: Lock,
-    title: "Privacy",
-    desc: "Financial data is sensitive. We treat it that way, by default, for every customer.",
+    question: "Does FinFlow Track include an AI Bookkeeper?",
+    answer:
+      "The AI Bookkeeper is available on paid plans. It can help users ask questions about financial information in their account, but its output should be checked and it does not replace a qualified accountant.",
   },
   {
-    icon: RefreshCw,
-    title: "Reliability",
-    desc: "Software that's available when you need it, with steady, predictable improvements.",
+    question: "Can I export financial information?",
+    answer:
+      "Financial reports can be exported to CSV, and invoices can be exported to PDF.",
   },
 ];
 
-const trustReasons = [
-  { icon: CreditCard, title: "Transparent pricing", desc: "Clear plans, published upfront." },
+const capabilities = [
   {
-    icon: BadgeCheck,
-    title: "No hidden fees",
-    desc: "No surprise charges buried in the fine print.",
-  },
-  {
-    icon: KeyRound,
-    title: "Secure authentication",
-    desc: "Modern, secure sign-in for every account.",
+    icon: FileText,
+    title: "Invoicing",
+    description:
+      "Create customer invoices, share them by email or secure link, and download invoice PDFs. Recurring invoices are available on eligible paid plans.",
   },
   {
     icon: Users,
-    title: "Role-based permissions",
-    desc: "Control exactly what each team member can access.",
-  },
-  { icon: ScrollText, title: "Audit logs", desc: "Track changes across your financial records." },
-  {
-    icon: Lock,
-    title: "Encrypted communication",
-    desc: "Data in transit is protected end to end.",
+    title: "Customers and payments",
+    description:
+      "Keep customer records, record payments received, and review outstanding invoice balances.",
   },
   {
-    icon: Cloud,
-    title: "Cloud infrastructure",
-    desc: "Access your books from anywhere, on any device.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Continuous updates",
-    desc: "The product keeps improving, release after release.",
-  },
-  {
-    icon: Handshake,
-    title: "Reliable support",
-    desc: "A team that actually responds when you need help.",
-  },
-];
-
-const securityPoints = [
-  {
-    icon: Lock,
-    title: "HTTPS encryption",
-    desc: "All traffic between your browser and FinFlowTrack is encrypted.",
-  },
-  {
-    icon: Users,
-    title: "Role-based access",
-    desc: "Team permissions are scoped to what each role actually needs.",
-  },
-  {
-    icon: KeyRound,
-    title: "Secure authentication",
-    desc: "Account access is protected with modern authentication practices.",
-  },
-  {
-    icon: Cloud,
-    title: "Automatic backups",
-    desc: "Your data is backed up as part of normal cloud operations.",
-  },
-  {
-    icon: ScrollText,
-    title: "Audit logs",
-    desc: "Key actions across your account are recorded and reviewable.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "GDPR-conscious privacy",
-    desc: "Privacy practices designed with data protection principles in mind.",
-  },
-  {
-    icon: Eye,
-    title: "Continuous monitoring",
-    desc: "We monitor the platform on an ongoing basis to catch issues early.",
-  },
-];
-
-const products = [
-  { icon: FileText, title: "Invoicing" },
-  { icon: BarChart3, title: "Accounting" },
-  { icon: Users, title: "CRM" },
-  { icon: Package, title: "Inventory" },
-  { icon: Target, title: "Projects" },
-  { icon: Wallet, title: "Expenses" },
-  { icon: Banknote, title: "Payroll" },
-  { icon: ScrollText, title: "Reports" },
-  { icon: Bot, title: "AI Bookkeeper" },
-  { icon: Building2, title: "Multi-company" },
-  { icon: Repeat, title: "Subscriptions" },
-];
-
-const roadmap = [
-  { icon: Bot, title: "AI", desc: "Deeper AI-assisted bookkeeping and financial insights." },
-  { icon: Zap, title: "Mobile Apps", desc: "Manage your business finances on the go." },
-  { icon: Globe2, title: "Public API", desc: "Connect FinFlowTrack to the rest of your stack." },
-  {
-    icon: Landmark,
-    title: "Bank Integrations",
-    desc: "Direct connections to streamline reconciliation.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Automation",
-    desc: "Automate recurring, repetitive financial workflows.",
+    icon: Wallet,
+    title: "Expenses and bills",
+    description:
+      "Record business expenses and supplier bills so operating costs are reflected in your financial records.",
   },
   {
     icon: BarChart3,
-    title: "Advanced Reporting",
-    desc: "Deeper, more customizable financial reporting.",
+    title: "Financial reports",
+    description:
+      "Review profit and loss, balance sheet, cash flow, and receivables or payables aging reports.",
+  },
+  {
+    icon: Globe2,
+    title: "Multi-currency",
+    description:
+      "Record transactions in supported currencies. The exchange rate is locked when a transaction is recorded.",
+  },
+  {
+    icon: Package,
+    title: "Product sales and inventory",
+    description:
+      "Small product businesses can record sales and manage inventory using features available on eligible paid plans.",
+  },
+  {
+    icon: Landmark,
+    title: "Bank statement workflows",
+    description:
+      "Import bank statement data from CSV files. Direct, automatic bank-feed connections are not currently available.",
+  },
+  {
+    icon: Bot,
+    title: "AI Bookkeeper",
+    description:
+      "Ask questions about financial information in your account with the AI Bookkeeper, available on paid plans.",
   },
 ];
 
-const timeline = [
-  {
-    year: "2026",
-    items: ["Company established", "FinFlowTrack released", "Cloud platform launched"],
-  },
-  {
-    year: "Future",
-    items: ["Global expansion", "Marketplace", "Mobile apps"],
-  },
-];
-
-const trustMetrics = [
-  { icon: Globe2, label: "Global Businesses Supported" },
-  { icon: Banknote, label: "Multi-Currency Ready" },
-  { icon: Cloud, label: "Cloud Based" },
-  { icon: Zap, label: "99.9% Uptime Target" },
-  { icon: Sparkles, label: "Modern Infrastructure" },
-  { icon: Lock, label: "Privacy Focused" },
+const audiences = [
+  "Consultants and freelancers",
+  "Small marketing and creative agencies",
+  "IT and digital service providers",
+  "Cleaning and maintenance businesses",
+  "Small product sellers",
 ];
 
 function AboutPage() {
   return (
-    <div className="bg-background">
+    <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
-
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden border-b bg-gradient-subtle">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute -top-40 left-1/2 h-[600px] w-[1100px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute bottom-0 right-0 h-[400px] w-[600px] rounded-full bg-secondary/10 blur-3xl" />
-        </div>
-        <div className="container mx-auto max-w-5xl px-6 py-24 text-center">
-          <Badge
-            variant="secondary"
-            className="mb-6 gap-1.5 border-border/60 bg-card/80 px-3 py-1.5 backdrop-blur"
-          >
-            <Building2 className="h-3.5 w-3.5 text-primary" />
-            About FinFlowTrack
-          </Badge>
-          <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
-            Modern cloud accounting software <br className="hidden md:inline" />
-            for <span className="gradient-text">growing businesses</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            FinFlowTrack is built in Kigali, Rwanda, for businesses around the world. Our
-            cloud-based platform helps growing teams manage invoices, expenses, and financial
-            performance with clarity.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg" className="bg-gradient-hero shadow-glow hover:opacity-95">
-              <Link to="/auth" search={{ mode: "signup" }}>
-                Start Free <ArrowRight className="ml-1 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/contact">Contact Sales</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. COMPANY OVERVIEW */}
-      <section className="border-b py-24">
-        <div className="container mx-auto max-w-5xl px-6">
-          <Badge variant="secondary" className="mb-4">
-            Who we are
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Company overview</h2>
-          <div className="mt-6 grid gap-8 md:grid-cols-2">
-            <p className="text-base leading-relaxed text-muted-foreground">
-              FinFlowTrack exists to make accounting and financial management simpler for businesses
-              that don't have a large finance department behind them. Bookkeeping, invoicing, and
-              reporting shouldn't require a specialist just to get started — they should be
-              accessible to whoever is actually running the business.
+      <main>
+        <section className="border-b bg-gradient-subtle">
+          <div className="mx-auto max-w-5xl px-6 py-20 text-center md:py-24">
+            <Badge variant="secondary" className="mb-5">
+              About FinFlow Track
+            </Badge>
+            <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
+              Accounting and financial management for small businesses
+            </h1>
+            <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+              FinFlow Track is cloud-based software for owner-led service businesses and small
+              product sellers. It brings invoicing, payment records, expense tracking and financial
+              reporting into one workspace.
             </p>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              The platform is built global-first, with native multi-currency support, cloud
-              accounting that works from anywhere, and AI-powered workflows that reduce the manual
-              work of categorizing transactions and preparing reports.
-            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button asChild size="lg" className="bg-gradient-hero shadow-glow hover:opacity-95">
+                <Link to="/auth" search={{ mode: "signup" }}>
+                  Start with the Free plan <ArrowRight className="ml-1 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/features">Explore features</Link>
+              </Button>
+            </div>
           </div>
-          <div className="mt-10">
-            <div className="text-sm font-semibold text-muted-foreground">Who we serve</div>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {audiences.map((a) => (
+        </section>
+
+        <section className="border-b py-16 md:py-20">
+          <div className="mx-auto max-w-5xl px-6">
+            <div className="grid gap-8 md:grid-cols-2 md:items-start">
+              <div>
+                <Badge variant="secondary" className="mb-4">
+                  Company
+                </Badge>
+                <h2 className="text-3xl font-bold tracking-tight">Built in Kigali, Rwanda</h2>
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  FinFlow Track is developed in Kigali, Rwanda, for small businesses that need a
+                  practical way to keep track of sales, spending and financial performance. The
+                  product is delivered online for businesses in supported markets.
+                </p>
+              </div>
+              <Card className="border-border/60">
+                <CardContent className="space-y-4 p-6">
+                  <div className="flex items-center gap-3">
+                    <MapPin className="h-5 w-5 text-primary" />
+                    <span className="text-sm">Kigali, Rwanda</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-5 w-5 text-primary" />
+                    <a href="mailto:support@finflowtrack.com" className="text-sm hover:text-primary">
+                      support@finflowtrack.com
+                    </a>
+                  </div>
+                  <div className="border-t border-border pt-4">
+                    <p className="text-sm text-muted-foreground">
+                      Product capabilities, plan limits and current prices are documented on the
+                      public product pages.
+                    </p>
+                    <Link
+                      to="/pricing"
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                    >
+                      View plans and pricing <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b py-16 md:py-20">
+          <div className="mx-auto max-w-5xl px-6">
+            <Badge variant="secondary" className="mb-4">
+              Who it serves
+            </Badge>
+            <h2 className="text-3xl font-bold tracking-tight">
+              Practical finance workflows for small teams
+            </h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+              The primary audience is owner-led service businesses with small teams. FinFlow Track
+              also supports small product sellers that need to record sales and manage stock.
+            </p>
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {audiences.map((audience) => (
                 <div
-                  key={a}
-                  className="rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium shadow-soft"
+                  key={audience}
+                  className="rounded-xl border border-border bg-card px-5 py-4 text-sm font-medium"
                 >
-                  {a}
+                  {audience}
                 </div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 4. OPERATING LOCATION */}
-      <section className="border-b py-16">
-        <div className="container mx-auto max-w-5xl px-6 text-center">
-          <Badge variant="secondary" className="mb-4">
-            Operating location
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Built in Kigali, Rwanda</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            FinFlow Track serves businesses internationally through a cloud-based platform. Our
-            operating base is in Rwanda; product availability and features may vary by market.
-          </p>
-        </div>
-      </section>
-
-      {/* 5 & 6. MISSION & VISION */}
-      <section className="border-b bg-muted/20 py-24">
-        <div className="container mx-auto max-w-5xl px-6">
-          <div className="grid gap-8 md:grid-cols-2">
-            <Card className="border-border/60">
-              <CardContent className="p-8">
-                <Target className="h-8 w-8 text-primary" />
-                <h3 className="mt-4 text-2xl font-bold tracking-tight">Our Mission</h3>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                  To simplify accounting and financial management so that any business — regardless
-                  of size or location — can understand and control its own finances without needing
-                  specialized expertise just to get started.
-                </p>
-              </CardContent>
-            </Card>
-            <Card className="border-border/60">
-              <CardContent className="p-8">
-                <Sparkles className="h-8 w-8 text-secondary" />
-                <h3 className="mt-4 text-2xl font-bold tracking-tight">Our Vision</h3>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                  A world where every freelancer, startup, and small business has access to the same
-                  quality of financial tools as larger, well-resourced companies — cloud-based,
-                  global-first, and built for how businesses actually operate today.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. CORE VALUES */}
-      <section className="border-b py-24">
-        <div className="container mx-auto max-w-6xl px-6">
-          <Badge variant="secondary" className="mb-4">
-            What we stand for
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Our core values</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {coreValues.map((v) => (
-              <div
-                key={v.title}
-                className="rounded-2xl border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-elevated"
-              >
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-hero shadow-glow">
-                  <v.icon className="h-5 w-5 text-primary-foreground" />
-                </div>
-                <h3 className="font-semibold">{v.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{v.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. WHY BUSINESSES TRUST FINFLOWTRACK */}
-      <section className="border-b bg-muted/20 py-24">
-        <div className="container mx-auto max-w-6xl px-6">
-          <Badge variant="secondary" className="mb-4">
-            Trust
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Why businesses trust FinFlowTrack
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {trustReasons.map((r) => (
-              <div key={r.title} className="rounded-2xl border border-border bg-card p-6">
-                <r.icon className="h-6 w-6 text-primary" />
-                <h3 className="mt-3 font-semibold">{r.title}</h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{r.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. SECURITY & PRIVACY */}
-      <section className="border-b py-24">
-        <div className="container mx-auto max-w-6xl px-6">
-          <Badge variant="secondary" className="mb-4">
-            Security & privacy
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            How we protect your data
-          </h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
-            Security and privacy are built into how FinFlowTrack operates, not treated as an
-            afterthought.
-          </p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {securityPoints.map((s) => (
-              <div key={s.title} className="rounded-2xl border border-border bg-card p-6">
-                <s.icon className="h-6 w-6 text-secondary" />
-                <h3 className="mt-3 font-semibold">{s.title}</h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. WHAT WE BUILD */}
-      <section className="border-b bg-muted/20 py-24">
-        <div className="container mx-auto max-w-6xl px-6">
-          <Badge variant="secondary" className="mb-4">
-            Product
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">What we build</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {products.map((p) => (
-              <div
-                key={p.title}
-                className="flex items-center gap-3 rounded-xl border border-border bg-card px-5 py-4"
-              >
-                <p.icon className="h-5 w-5 flex-none text-primary" />
-                <span className="text-sm font-medium">{p.title}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 11. ROADMAP */}
-      <section className="border-b py-24">
-        <div className="container mx-auto max-w-5xl px-6">
-          <Badge variant="secondary" className="mb-4">
-            What's next
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Our roadmap</h2>
-          <div className="mt-10 space-y-6">
-            {roadmap.map((r, i) => (
-              <div key={r.title} className="flex gap-5">
-                <div className="flex flex-col items-center">
-                  <div className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gradient-hero shadow-glow">
-                    <r.icon className="h-5 w-5 text-primary-foreground" />
-                  </div>
-                  {i < roadmap.length - 1 && <div className="mt-2 h-full w-px flex-1 bg-border" />}
-                </div>
-                <div className="pb-8">
-                  <h3 className="font-semibold">{r.title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{r.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 12. COMPANY TIMELINE */}
-      <section className="border-b bg-muted/20 py-24">
-        <div className="container mx-auto max-w-5xl px-6">
-          <Badge variant="secondary" className="mb-4">
-            Timeline
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Company timeline</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {timeline.map((t) => (
-              <Card key={t.year} className="border-border/60">
-                <CardContent className="p-7">
-                  <div className="text-2xl font-bold text-primary">{t.year}</div>
-                  <ul className="mt-4 space-y-2">
-                    {t.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-sm">
-                        <div className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-secondary" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 13. TRUST METRICS */}
-      <section className="border-b py-24">
-        <div className="container mx-auto max-w-6xl px-6">
-          <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-            {trustMetrics.map((m) => (
-              <div key={m.label} className="text-center">
-                <m.icon className="mx-auto h-6 w-6 text-primary" />
-                <div className="mt-3 text-sm font-medium text-muted-foreground">{m.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 14. CONTACT INFORMATION */}
-      <section className="border-b bg-muted/20 py-24">
-        <div className="container mx-auto max-w-3xl px-6">
-          <Badge variant="secondary" className="mb-4">
-            Contact
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Get in touch</h2>
-          <Card className="mt-8 border-border/60">
-            <CardContent className="space-y-4 p-8">
-              <div className="flex items-center gap-3">
-                <Building2 className="h-5 w-5 flex-none text-primary" />
-                <span className="text-sm">FinFlow Track</span>
-              </div>
-              <Separator />
-              <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 flex-none text-primary" />
-                <span className="text-sm">Kigali, Rwanda</span>
-              </div>
-              <Separator />
-              <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 flex-none text-primary" />
-                <a href="mailto:support@finflowtrack.com" className="text-sm hover:text-primary">
-                  support@finflowtrack.com
-                </a>
-              </div>
-              <Separator />
-              <div className="flex items-center gap-3">
-                <Globe2 className="h-5 w-5 flex-none text-primary" />
-                <a
-                  href="https://finflowtrack.com"
-                  className="text-sm hover:text-primary"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  https://finflowtrack.com
-                </a>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* 15. FINAL CTA */}
-      <section className="px-6 py-24">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-hero p-12 text-center shadow-glow md:p-20">
-          <div className="absolute inset-0 opacity-30">
-            <div className="absolute -left-20 -top-20 h-80 w-80 rounded-full bg-white/20 blur-3xl" />
-            <div className="absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-secondary/30 blur-3xl" />
-          </div>
-          <div className="relative">
-            <h2 className="text-3xl font-bold tracking-tight text-primary-foreground md:text-5xl">
-              Join businesses building healthier financial workflows
+        <section className="border-b bg-muted/20 py-16 md:py-20">
+          <div className="mx-auto max-w-6xl px-6">
+            <Badge variant="secondary" className="mb-4">
+              Product capabilities
+            </Badge>
+            <h2 className="text-3xl font-bold tracking-tight">
+              What you can do with FinFlow Track
             </h2>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                variant="secondary"
-                className="bg-card text-foreground hover:bg-card/90"
-              >
+            <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
+              FinFlow Track combines day-to-day bookkeeping workflows with reports that help
+              business owners understand what has been invoiced, paid, spent and remains outstanding.
+              Some capabilities are limited to paid plans.
+            </p>
+            <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {capabilities.map((item) => (
+                <Card key={item.title} className="border-border/60">
+                  <CardContent className="p-6">
+                    <item.icon className="h-6 w-6 text-primary" />
+                    <h3 className="mt-4 font-semibold">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/features" className="text-sm font-semibold text-primary hover:underline">
+                Full feature list
+              </Link>
+              <Link to="/pricing" className="text-sm font-semibold text-primary hover:underline">
+                Plan limits and pricing
+              </Link>
+              <Link to="/help" className="text-sm font-semibold text-primary hover:underline">
+                Help center
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b py-16 md:py-20">
+          <div className="mx-auto max-w-5xl px-6">
+            <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-6 md:p-8">
+              <Info className="mt-0.5 h-6 w-6 flex-none text-primary" />
+              <div>
+                <h2 className="text-xl font-semibold">Important product details</h2>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                  <li>
+                    Direct bank-feed connections are not currently available. Bank statement
+                    information can be imported using supported CSV workflows.
+                  </li>
+                  <li>
+                    Feature availability and usage limits depend on the selected plan. Check the
+                    pricing page before choosing a plan.
+                  </li>
+                  <li>
+                    The AI Bookkeeper is an assistive feature, not a substitute for professional
+                    accounting advice or review.
+                  </li>
+                  <li>
+                    FinFlow Track is a web-based product. Do not assume native iOS or Android apps
+                    or integrations are available unless listed on the current feature pages.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b bg-muted/20 py-16 md:py-20">
+          <div className="mx-auto max-w-5xl px-6">
+            <Badge variant="secondary" className="mb-4">
+              Frequently asked questions
+            </Badge>
+            <h2 className="text-3xl font-bold tracking-tight">
+              FinFlow Track questions and answers
+            </h2>
+            <div className="mt-8 space-y-4">
+              {faqs.map((faq) => (
+                <Card key={faq.question} className="border-border/60">
+                  <CardContent className="p-6">
+                    <h3 className="font-semibold">{faq.question}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {faq.answer}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="px-6 py-16 md:py-20">
+          <div className="mx-auto max-w-4xl rounded-3xl bg-gradient-hero p-8 text-center shadow-glow md:p-14">
+            <Building2 className="mx-auto h-8 w-8 text-primary-foreground" />
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-primary-foreground">
+              See whether FinFlow Track fits your business
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/85">
+              Review the feature list and plan limits, or start with the Free plan and explore the
+              core workflows.
+            </p>
+            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button asChild size="lg" variant="secondary">
                 <Link to="/auth" search={{ mode: "signup" }}>
-                  Start Free <ArrowRight className="ml-1 h-4 w-4" />
+                  Get started free
                 </Link>
               </Button>
               <Button
@@ -611,14 +331,80 @@ function AboutPage() {
                 variant="outline"
                 className="border-white/30 bg-white/10 text-primary-foreground hover:bg-white/20"
               >
-                <Link to="/contact">Contact Us</Link>
+                <Link to="/contact">Contact us</Link>
               </Button>
             </div>
           </div>
-        </div>
-      </section>
-
+        </section>
+      </main>
       <SiteFooter />
     </div>
   );
 }
+
+export const Route = createFileRoute("/about")({
+  component: AboutPage,
+  head: () => ({
+    meta: [
+      { title: "About FinFlow Track | Accounting Software for Small Businesses" },
+      { name: "description", content: PAGE_DESCRIPTION },
+      { property: "og:title", content: "About FinFlow Track | Accounting Software for Small Businesses" },
+      { property: "og:description", content: PAGE_DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: PAGE_URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About FinFlow Track",
+          url: PAGE_URL,
+          description: PAGE_DESCRIPTION,
+          mainEntity: {
+            "@type": "Organization",
+            name: "FinFlow Track",
+            url: "https://www.finflowtrack.com/",
+            description:
+              "Cloud accounting and financial management software for owner-led service businesses and small product sellers.",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Kigali",
+              addressCountry: "RW",
+            },
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "FinFlow Track",
+          applicationCategory: "FinanceApplication",
+          operatingSystem: "Web",
+          url: "https://www.finflowtrack.com/",
+          description: PAGE_DESCRIPTION,
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+            description: "A Free plan is available. Paid plans and feature limits are listed on the pricing page.",
+          },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }),
+      },
+    ],
+  }),
+});
