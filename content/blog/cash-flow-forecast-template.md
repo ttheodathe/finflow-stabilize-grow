@@ -93,4 +93,4 @@ A practical routine is to issue invoices promptly, record payments when received
 
 A cash flow forecast turns future cash timing into something the business can review and manage. Begin with a verified opening balance, estimate receipts and payments in the periods they are expected to occur, and calculate the closing balance. Use cautious assumptions, update the forecast regularly, and investigate gaps early. Create a forecast and adapt it to the way your business operates. A simple forecast maintained consistently is more useful than a complicated forecast that quickly becomes outdated.
 
-*Educational information only. Adapt this resource to your business records and applicable local requirements. It is not a substitute for professional accounting or tax advice.*
+_Educational information only. Adapt this resource to your business records and applicable local requirements. It is not a substitute for professional accounting or tax advice._
