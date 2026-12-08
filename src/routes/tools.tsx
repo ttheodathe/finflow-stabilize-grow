@@ -166,7 +166,8 @@ function ToolsPage() {
                 Practical finance guides
               </h2>
               <p className="mt-2 text-muted-foreground">
-                Step-by-step resources to help you organize sales records and plan future cash needs.
+                Step-by-step resources to help you organize sales records and plan future cash
+                needs.
               </p>
             </div>
             <div className="grid gap-5 md:grid-cols-2">
@@ -174,9 +175,12 @@ function ToolsPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <FileText className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 text-xl font-semibold">Sales Book Format for Small Businesses</h3>
+                <h3 className="mt-5 text-xl font-semibold">
+                  Sales Book Format for Small Businesses
+                </h3>
                 <p className="mt-3 leading-7 text-muted-foreground">
-                  Learn which columns to include, how to record cash and credit sales, and how to review customer balances.
+                  Learn which columns to include, how to record cash and credit sales, and how to
+                  review customer balances.
                 </p>
                 <Link
                   to="/blog/$slug"
@@ -193,7 +197,8 @@ function ToolsPage() {
                 </div>
                 <h3 className="mt-5 text-xl font-semibold">Cash Flow Forecast Template Guide</h3>
                 <p className="mt-3 leading-7 text-muted-foreground">
-                  Build a weekly forecast, estimate when money will arrive and leave, and identify possible cash gaps earlier.
+                  Build a weekly forecast, estimate when money will arrive and leave, and identify
+                  possible cash gaps earlier.
                 </p>
                 <Link
                   to="/blog/$slug"
