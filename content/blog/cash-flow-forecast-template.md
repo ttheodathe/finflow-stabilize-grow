@@ -1,6 +1,6 @@
 ---
-title: "Cash Flow Forecast Template for Small Businesses: A Practical Guide"
-description: "Build a practical cash flow forecast, estimate weekly receipts and payments, spot potential cash gaps, and download a free editable Excel forecasting template."
+title: "Cash Flow Forecasting for Small Businesses: A Practical Guide"
+description: "Learn to build a practical cash flow forecast, estimate weekly receipts and payments, and spot potential cash gaps before they become urgent."
 slug: "cash-flow-forecast-template"
 author: "FinFlow Track Editorial Team"
 publishedAt: "2026-12-08"
@@ -77,11 +77,11 @@ Update the forecast at least weekly, or more often if cash movements are frequen
 
 ## How to use the free cash flow forecast template
 
-The accompanying workbook includes a **12-week forecast**, a **monthly view**, and an **assumptions** sheet. Enter the actual opening cash in the first forecast week, then add expected customer receipts, other inflows, operating payments, and other outflows in the week you expect each amount to clear. Net movement and closing cash calculate automatically; each following opening balance links to the previous closing balance.
+A practical workbook can include a **12-week forecast**, a **monthly view**, and an **assumptions** sheet. Enter the actual opening cash in the first forecast week, then add expected customer receipts, other inflows, operating payments, and other outflows in the week you expect each amount to clear. Net movement and closing cash should calculate automatically; each following opening balance should link to the previous closing balance.
 
 The template begins with illustrative zero values rather than invented business forecasts. Replace them with your own information. For Google Sheets, upload the .xlsx file to Google Drive and open it with Google Sheets. Check date formats and formulas after conversion. Use one currency per forecast and add rows or separate tabs if your business needs more categories. Keep a copy of each forecast version so you can compare what you expected with what happened.
 
-The companion PDF and editable Excel workbook will be linked from this resource page once the downloadable files are added to the public resource library. In the meantime, you can build a forecast using the steps and formulas above.
+A downloadable workbook is not yet available on this page. You can build a forecast in Excel or Google Sheets using the steps and formulas above.
 
 ## How FinFlow Track supports cash visibility
 
@@ -91,6 +91,6 @@ A practical routine is to issue invoices promptly, record payments when received
 
 ## Conclusion
 
-A cash flow forecast turns future cash timing into something the business can review and manage. Begin with a verified opening balance, estimate receipts and payments in the periods they are expected to occur, and calculate the closing balance. Use cautious assumptions, update the forecast regularly, and investigate gaps early. Download the template and adapt it to the way your business operates. A simple forecast maintained consistently is more useful than a complicated forecast that quickly becomes outdated.
+A cash flow forecast turns future cash timing into something the business can review and manage. Begin with a verified opening balance, estimate receipts and payments in the periods they are expected to occur, and calculate the closing balance. Use cautious assumptions, update the forecast regularly, and investigate gaps early. Create a forecast and adapt it to the way your business operates. A simple forecast maintained consistently is more useful than a complicated forecast that quickly becomes outdated.
 
 *Educational information only. Adapt this resource to your business records and applicable local requirements. It is not a substitute for professional accounting or tax advice.*
