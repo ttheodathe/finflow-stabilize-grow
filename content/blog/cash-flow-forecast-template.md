@@ -81,7 +81,7 @@ The accompanying workbook includes a **12-week forecast**, a **monthly view**, a
 
 The template begins with illustrative zero values rather than invented business forecasts. Replace them with your own information. For Google Sheets, upload the .xlsx file to Google Drive and open it with Google Sheets. Check date formats and formulas after conversion. Use one currency per forecast and add rows or separate tabs if your business needs more categories. Keep a copy of each forecast version so you can compare what you expected with what happened.
 
-**Downloads:** [Cash flow forecast guide (PDF)](/downloads/finflowtrack-cash-flow-forecast-guide.pdf) · [Editable cash flow forecast template (Excel)](/downloads/finflowtrack-cash-flow-forecast-template.xlsx)
+The companion PDF and editable Excel workbook will be linked from this resource page once the downloadable files are added to the public resource library. In the meantime, you can build a forecast using the steps and formulas above.
 
 ## How FinFlow Track supports cash visibility
 
