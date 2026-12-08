@@ -180,6 +180,7 @@ function LandingPage() {
         <HowItWorks />
         <Features />
         <FreeTools />
+        <FinanceGuides />
         <Trust />
         <Pricing />
         <Faq />
@@ -621,6 +622,63 @@ function FreeTools() {
             </article>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function FinanceGuides() {
+  return (
+    <section aria-labelledby="finance-guides-heading" className="border-t border-border bg-background py-20">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <Badge variant="secondary" className="mb-4">
+            Free finance education
+          </Badge>
+          <h2 id="finance-guides-heading" className="text-3xl font-bold tracking-tight md:text-4xl">
+            Practical guides for everyday business finances
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Learn how to keep clearer sales records and plan for the cash your business will need.
+          </p>
+        </div>
+        <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+          <article className="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/40">
+            <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-hero shadow-glow">
+              <FileText className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
+            </div>
+            <h3 className="text-xl font-semibold">Sales Book Format for Small Businesses</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Set up a sales register, record cash and credit transactions, track outstanding balances, and review sales consistently.
+            </p>
+            <Link
+              to="/blog/$slug"
+              params={{ slug: "sales-book-format" }}
+              className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Read the sales book guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+          <article className="rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/40">
+            <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-hero shadow-glow">
+              <BarChart3 className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
+            </div>
+            <h3 className="text-xl font-semibold">Cash Flow Forecast Template Guide</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Estimate weekly receipts and payments, calculate closing cash, and identify possible cash gaps before they become urgent.
+            </p>
+            <Link
+              to="/blog/$slug"
+              params={{ slug: "cash-flow-forecast-template" }}
+              className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Read the cash flow guide <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+        </div>
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          Browse more practical resources in the <Link to="/tools" className="font-medium text-primary underline underline-offset-2">Free Business Tools</Link> library.
+        </p>
       </div>
     </section>
   );
