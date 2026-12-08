@@ -629,7 +629,10 @@ function FreeTools() {
 
 function FinanceGuides() {
   return (
-    <section aria-labelledby="finance-guides-heading" className="border-t border-border bg-background py-20">
+    <section
+      aria-labelledby="finance-guides-heading"
+      className="border-t border-border bg-background py-20"
+    >
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Badge variant="secondary" className="mb-4">
@@ -649,7 +652,8 @@ function FinanceGuides() {
             </div>
             <h3 className="text-xl font-semibold">Sales Book Format for Small Businesses</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Set up a sales register, record cash and credit transactions, track outstanding balances, and review sales consistently.
+              Set up a sales register, record cash and credit transactions, track outstanding
+              balances, and review sales consistently.
             </p>
             <Link
               to="/blog/$slug"
@@ -665,7 +669,8 @@ function FinanceGuides() {
             </div>
             <h3 className="text-xl font-semibold">Cash Flow Forecast Template Guide</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Estimate weekly receipts and payments, calculate closing cash, and identify possible cash gaps before they become urgent.
+              Estimate weekly receipts and payments, calculate closing cash, and identify possible
+              cash gaps before they become urgent.
             </p>
             <Link
               to="/blog/$slug"
@@ -677,7 +682,11 @@ function FinanceGuides() {
           </article>
         </div>
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          Browse more practical resources in the <Link to="/tools" className="font-medium text-primary underline underline-offset-2">Free Business Tools</Link> library.
+          Browse more practical resources in the{" "}
+          <Link to="/tools" className="font-medium text-primary underline underline-offset-2">
+            Free Business Tools
+          </Link>{" "}
+          library.
         </p>
       </div>
     </section>
