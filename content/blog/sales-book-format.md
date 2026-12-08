@@ -31,19 +31,19 @@ A sales book is not automatically a complete accounting system. It does not repl
 
 A useful sales book format should be detailed enough to answer questions later, but simple enough to update every day. Consider including:
 
-| Column | What to record |
-| --- | --- |
-| Date | The date the sale or invoice was recorded; apply one consistent rule |
-| Invoice or receipt number | A unique reference that links the entry to its source document |
-| Customer | The customer name or approved customer reference |
-| Description | A short description of the product or service |
-| Payment method | Cash, bank transfer, card, mobile money, or another method |
-| Sale amount | The total amount charged, using the correct currency |
-| Amount paid | The amount actually received and recorded |
-| Balance due | Sale amount less payments received |
-| Due date | The agreed payment date for credit sales |
-| Status | Paid, unpaid, or overdue, based on the balance and due date |
-| Notes | Concise context, such as a dispute or agreed installment |
+| Column                    | What to record                                                       |
+| ------------------------- | -------------------------------------------------------------------- |
+| Date                      | The date the sale or invoice was recorded; apply one consistent rule |
+| Invoice or receipt number | A unique reference that links the entry to its source document       |
+| Customer                  | The customer name or approved customer reference                     |
+| Description               | A short description of the product or service                        |
+| Payment method            | Cash, bank transfer, card, mobile money, or another method           |
+| Sale amount               | The total amount charged, using the correct currency                 |
+| Amount paid               | The amount actually received and recorded                            |
+| Balance due               | Sale amount less payments received                                   |
+| Due date                  | The agreed payment date for credit sales                             |
+| Status                    | Paid, unpaid, or overdue, based on the balance and due date          |
+| Notes                     | Concise context, such as a dispute or agreed installment             |
 
 For businesses selling in multiple currencies, do not add unlike currencies into one total. Keep separate currency registers or convert using a documented accounting policy. Retain the original transaction currency and the exchange-rate details required by your bookkeeping process.
 
@@ -95,4 +95,4 @@ FinFlow Track provides invoicing, customer management, payment recording, receiv
 
 A good sales book format makes it easier to see what the business sold, what customers paid, and what remains outstanding. Start with a small set of consistent fields, record transactions promptly, keep supporting documents, and review the totals on a regular schedule. Create a register, adapt the columns to your process, and reconcile the information to your accounting records. Consistency matters more than complexity.
 
-*Educational information only. Adapt this resource to your business records and applicable local requirements. It is not a substitute for professional accounting or tax advice.*
+_Educational information only. Adapt this resource to your business records and applicable local requirements. It is not a substitute for professional accounting or tax advice._
