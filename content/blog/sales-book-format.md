@@ -1,6 +1,6 @@
 ---
-title: "Sales Book Format for Small Businesses: A Practical Guide and Free Template"
-description: "Learn how to set up a sales book, record cash and credit sales, track payments, and download a practical Excel sales ledger template for your small business."
+title: "Sales Book Format for Small Businesses: A Practical Guide"
+description: "Learn how to set up a sales book, record cash and credit sales, track payments, and review a practical sales ledger for your small business."
 slug: "sales-book-format"
 author: "FinFlow Track Editorial Team"
 publishedAt: "2026-12-08"
@@ -79,11 +79,11 @@ Use access controls and backups. Limit customer personal information to what is 
 
 ## How to use the free sales book template
 
-The accompanying Excel workbook is designed around a **Sales Register**, a **Monthly Summary**, and a **Read Me** sheet. Enter one row for each invoice or receipt, use a unique reference, and enter the sale amount and amount paid in the same currency. The balance and status fields calculate from the values entered. Sample rows are illustrative and should be replaced or deleted before use.
+A useful workbook can be organized around a **Sales Register**, a **Monthly Summary**, and a **Read Me** sheet. Enter one row for each invoice or receipt, use a unique reference, and enter the sale amount and amount paid in the same currency. The balance and status fields can calculate from the values entered. Sample rows should be illustrative and clearly replaceable.
 
 For Google Sheets, upload the .xlsx file to Google Drive and open it with Google Sheets. Review the formulas and date formats after conversion because spreadsheet locale settings can affect separators and date interpretation. Keep one currency per register. For a stronger audit trail where customers make multiple installments, maintain a separate payment log with one row per payment and link it to the invoice reference.
 
-The companion PDF and editable Excel workbook will be linked from this resource page once the downloadable files are added to the public resource library. In the meantime, you can build the register using the columns and review steps above.
+A downloadable workbook is not yet available on this page. You can build the register in Excel or Google Sheets using the columns and review steps above.
 
 ## When to move beyond a spreadsheet
 
@@ -93,6 +93,6 @@ FinFlow Track provides invoicing, customer management, payment recording, receiv
 
 ## Conclusion
 
-A good sales book format makes it easier to see what the business sold, what customers paid, and what remains outstanding. Start with a small set of consistent fields, record transactions promptly, keep supporting documents, and review the totals on a regular schedule. Download the template, adapt the columns to your process, and reconcile the information to your accounting records. Consistency matters more than complexity.
+A good sales book format makes it easier to see what the business sold, what customers paid, and what remains outstanding. Start with a small set of consistent fields, record transactions promptly, keep supporting documents, and review the totals on a regular schedule. Create a register, adapt the columns to your process, and reconcile the information to your accounting records. Consistency matters more than complexity.
 
 *Educational information only. Adapt this resource to your business records and applicable local requirements. It is not a substitute for professional accounting or tax advice.*
