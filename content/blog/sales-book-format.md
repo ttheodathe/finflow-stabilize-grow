@@ -83,7 +83,7 @@ The accompanying Excel workbook is designed around a **Sales Register**, a **Mon
 
 For Google Sheets, upload the .xlsx file to Google Drive and open it with Google Sheets. Review the formulas and date formats after conversion because spreadsheet locale settings can affect separators and date interpretation. Keep one currency per register. For a stronger audit trail where customers make multiple installments, maintain a separate payment log with one row per payment and link it to the invoice reference.
 
-**Downloads:** [Sales book guide (PDF)](/downloads/finflowtrack-sales-book-guide.pdf) · [Editable sales book template (Excel)](/downloads/finflowtrack-sales-book-template.xlsx)
+The companion PDF and editable Excel workbook will be linked from this resource page once the downloadable files are added to the public resource library. In the meantime, you can build the register using the columns and review steps above.
 
 ## When to move beyond a spreadsheet
 
