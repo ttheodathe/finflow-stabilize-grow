@@ -58,7 +58,7 @@ export const Route = createFileRoute("/tools")({
         {
           name: "description",
           content:
-            "Use free tools for invoicing, break-even planning, accounting software comparisons and ecommerce payouts.",
+            "Use free business finance tools, calculators, and practical guides for sales records and cash flow planning.",
         },
         { name: "robots", content: "index, follow" },
         { property: "og:title", content: "Free Business Finance Tools | FinFlow Track" },
@@ -156,6 +156,60 @@ function ToolsPage() {
                 </Link>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="finance-guides-heading" className="border-t bg-background">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+            <div className="mb-8 max-w-2xl">
+              <h2 id="finance-guides-heading" className="text-2xl font-semibold tracking-tight">
+                Practical finance guides
+              </h2>
+              <p className="mt-2 text-muted-foreground">
+                Step-by-step resources to help you organize sales records and plan future cash
+                needs.
+              </p>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2">
+              <article className="rounded-2xl border bg-card p-6 shadow-sm sm:p-7">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <FileText className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 text-xl font-semibold">
+                  Sales Book Format for Small Businesses
+                </h3>
+                <p className="mt-3 leading-7 text-muted-foreground">
+                  Learn which columns to include, how to record cash and credit sales, and how to
+                  review customer balances.
+                </p>
+                <Link
+                  to="/blog/$slug"
+                  params={{ slug: "sales-book-format" }}
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Read the sales book guide
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </article>
+              <article className="rounded-2xl border bg-card p-6 shadow-sm sm:p-7">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Calculator className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 text-xl font-semibold">Cash Flow Forecast Template Guide</h3>
+                <p className="mt-3 leading-7 text-muted-foreground">
+                  Build a weekly forecast, estimate when money will arrive and leave, and identify
+                  possible cash gaps earlier.
+                </p>
+                <Link
+                  to="/blog/$slug"
+                  params={{ slug: "cash-flow-forecast-template" }}
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Read the cash flow guide
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </article>
+            </div>
           </div>
         </section>
 
