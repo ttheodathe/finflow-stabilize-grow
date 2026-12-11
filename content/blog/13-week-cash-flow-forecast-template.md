@@ -4,7 +4,7 @@ description: "Use a 13-week cash flow forecast template with weekly formulas, a 
 slug: "13-week-cash-flow-forecast-template"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-10-27"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-12"
 category: "small-business-finance"
 tags:
   - 13-week cash flow forecast
@@ -26,6 +26,8 @@ A business can look profitable on paper and still struggle to pay a supplier, co
 A **13-week cash flow forecast** helps you look ahead one week at a time. It estimates the cash your business will receive, the payments it expects to make, and the balance likely to remain at the end of each week.
 
 This guide gives you a practical template, a worked example, formulas you can use in a spreadsheet, and a weekly routine for keeping the forecast useful. The figures are illustrative examples, not financial projections for any particular business. For the broader process of choosing a forecasting horizon and updating projections, read [Cash Flow Forecasting for Small Business](/blog/cash-flow-forecasting-small-business).
+
+**Download the 13-week cash flow forecast template:** [Download the spreadsheet template (CSV)](/downloads/13-week-cash-flow-forecast-template.csv). Open it in Excel or Google Sheets, enter the Week 1 start date and your actual opening cash balance, then review the formulas and assumptions before using it. The CSV includes the weekly receipts, payments, net cash flow, closing cash, and minimum-buffer rows; save your own working copy so you can update it each week.
 
 ## What Is a 13-Week Cash Flow Forecast?
 
