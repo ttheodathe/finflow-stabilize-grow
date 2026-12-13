@@ -1,6 +1,6 @@
 ---
-title: "Daily Sales Record Book Format: Business Template"
-description: "See what to write in a daily sales record book, how to total sales, track unpaid transactions, and review cash and digital payments."
+title: "Sales Day Book Format: Daily Sales Record Book for Small Business"
+description: "Learn a practical sales day book format for small business, with daily sales record columns, examples, payment status, and end-of-day checks."
 slug: "daily-sales-record-book-format"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
@@ -12,19 +12,21 @@ tags:
   - sales register template
   - small business sales records
   - cash sales
+  - sales day book format
+  - sales register book format
 draft: false
 featured: false
 coverImage: "/images/blog/daily-sales-record-book-format.svg"
 coverImageAlt: "A daily sales register showing transaction rows and a checked end-of-day total."
 ---
 
-# Daily Sales Record Book Format for Small Business
+# Sales Day Book Format: Daily Sales Record Book for Small Business
 
 A daily sales record book should make it easy to answer four questions: what did the business sell, how much was charged, how much has been received, and what remains unpaid?
 
 The format does not need to be complicated. A small shop may begin with a paper register, while a business with more products or several people recording transactions may prefer a spreadsheet or accounting system. What matters is that records are complete, consistent, and easy to check.
 
-This guide explains a practical daily sales record book format for small businesses, with examples you can adapt to your products, services, currency, and local requirements. For the full recording process, see [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business).
+This guide explains a practical sales day book format for small businesses, with daily sales record columns and examples you can adapt to your products, services, currency, and local requirements. A sales day book (also called a daily sales book or sales register) is a chronological record of sales; keep the payment status clear so that a sale is not mistaken for money already received. For the full recording process, see [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business).
 
 ## 1. Choose the right level of detail
 
