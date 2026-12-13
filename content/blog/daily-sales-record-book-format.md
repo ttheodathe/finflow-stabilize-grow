@@ -4,7 +4,7 @@ description: "Learn a practical sales day book format for small business, with d
 slug: "daily-sales-record-book-format"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-13"
 category: "small-business-finance"
 tags:
   - daily sales record book format
