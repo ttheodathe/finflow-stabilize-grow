@@ -50,9 +50,8 @@ The first page is the best apparent fit for the cash-flow-management queries. Th
 
 The repository contains:
 
-- `content/blog/how-to-keep-track-of-business-expenses.md`
-- `content/blog/weekly-expense-tracking-for-freelancers.md`
 - `content/blog/how-to-keep-track-of-business-expenses.md` (existing broad small-business guide)
+- `content/blog/weekly-expense-tracking-for-freelancers.md` (narrower freelancer workflow)
 - A prepared but unpublished Rwanda-specific expense article under `content/operations/article-production/track-small-business-expenses-rwanda/`
 
 The broad expense guide already covers spreadsheets, software selection, reconciliation, categories, receipts, and FinFlow Track. A new generic expense article would be duplicative. Refresh the existing broad guide instead.
