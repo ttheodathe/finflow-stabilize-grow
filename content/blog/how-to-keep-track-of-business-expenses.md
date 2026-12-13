@@ -4,7 +4,7 @@ description: "Learn how to manage business expenses online, record transactions,
 slug: "how-to-keep-track-of-business-expenses"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-08-23"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-13"
 category: "small-business-finance"
 tags:
   - business expense tracking
