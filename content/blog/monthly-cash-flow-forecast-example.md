@@ -27,13 +27,13 @@ A monthly cash flow forecast is an estimate of the cash a business expects to re
 
 A forecast focuses on cash timing. It is different from a profit and loss statement because a sale made on credit may be recorded as revenue before the customer pays. A forecast should place that receipt in the month the business reasonably expects to collect it. Likewise, include a supplier payment in the month it is expected to leave the bank, not automatically in the month an invoice arrives.
 
-A monthly forecast is useful for planning recurring costs, reviewing seasonal patterns, and looking beyond the next few weeks. It can complement a rolling 13-week forecast, which gives more detail about near-term payment dates. For the shorter-term method, see FinFlow Track's [13-Week Cash Flow Forecast Template](/blog/13-week-cash-flow-forecast-template).
+It complements a rolling 13-week forecast, which gives more detail about near-term payment dates. For the shorter-term method, see FinFlow Track's [13-Week Cash Flow Forecast Template](/blog/13-week-cash-flow-forecast-template).
 
 ## Monthly cash flow forecast example
 
 Consider a small service business preparing a forecast for January, February, and March. It begins January with $8,000 in available cash. The owner estimates customer collections based on issued invoices and expected payment dates, then lists operating costs and other planned payments.
 
-The example uses a single currency and simplified categories. It does not include tax calculations, financing assumptions, or every possible transaction. A real forecast should reflect the business's actual bank balances, contracts, payment history, tax obligations, and planned commitments.
+The example uses one currency and simplified categories. A real forecast should reflect actual bank balances, contracts, payment history, tax obligations, and planned commitments.
 
 | Cash flow item | January | February | March |
 | --- | ---: | ---: | ---: |
