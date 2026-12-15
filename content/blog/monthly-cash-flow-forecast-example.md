@@ -113,9 +113,7 @@ Prepare a cautious version that delays uncertain receipts or increases costs whe
 
 ## Monthly forecast vs 13-week cash flow forecast
 
-A monthly forecast is useful for medium-term planning and recurring budget reviews. A 13-week forecast is more detailed and can help track the timing of near-term receipts and payments by week. They are complementary rather than competing tools.
-
-A business may use a monthly forecast to understand the overall direction of cash over the next year, while maintaining a rolling 13-week forecast for immediate commitments. If cash is tight or customer payment dates are uncertain, weekly detail can be especially valuable because a month-end total may conceal a short-lived cash gap.
+A monthly forecast supports medium-term planning, while a 13-week forecast tracks near-term receipts and payments by week. They are complementary: use the monthly view for the broader direction of cash and the weekly view when payment timing is tight or uncertain. A month-end total can conceal a short-lived cash gap.
 
 For a broader explanation of forecasting methods and assumptions, read [Cash Flow Forecasting for Small Businesses](/blog/cash-flow-forecasting-small-business). If you are setting spending limits alongside your forecast, the [Business Budget Guide](/blog/how-to-create-a-business-budget) explains how to plan expected income and expenses.
 
