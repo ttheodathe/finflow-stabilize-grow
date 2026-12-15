@@ -19,7 +19,7 @@ draft: false
 
 A business can make sales, send invoices, and report a profit while still having difficulty paying bills on time. The reason is often timing: money from customers may arrive after rent, payroll, supplier invoices, or loan payments are due. A **monthly cash flow forecast** helps an owner look ahead by estimating when cash will come in, when it will go out, and what balance may remain at the end of each month.
 
-This guide walks through a practical cash flow forecast example for a small service business. It explains the rows to include, shows a three-month worked projection, and provides a spreadsheet-ready layout you can adapt. All figures are fictional and are included to explain the method, not to predict what any real business will earn or spend.
+This guide presents a three-month example and spreadsheet layout for a small service business. All figures are fictional and are included to explain the method, not to predict what any real business will earn or spend.
 
 ## What is a monthly cash flow forecast?
 
