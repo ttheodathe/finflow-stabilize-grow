@@ -83,13 +83,9 @@ Record each qualifying invoice once. Use the invoice date consistently, preserve
 
 Recalculate invoice totals and compare the day book entries with the issued invoices. Check that the net, tax, and total columns reconcile under the applicable rules. Investigate missing invoice numbers, duplicate entries, unusual amounts, or inconsistent currencies before posting totals.
 
-### 5. Post to the ledger and retain an audit trail
+### 5. Post entries and review customer balances
 
-Use the business's established posting process to update individual customer accounts and the relevant general ledger accounts. Record posting references where applicable. Keep invoices, credit notes, and supporting correspondence in an organized location so a later reviewer can trace each figure.
-
-### 6. Review outstanding customer balances
-
-The sales day book records credit sales, but it does not by itself show whether every customer has paid. Review the sales ledger or accounts receivable report to identify open invoices, part-payments, disputed amounts, and overdue balances. Follow up according to the business's normal credit-control process.
+Post individual customer amounts to the sales ledger and the appropriate totals to the general ledger under your established accounting process. Retain invoices, credit notes, and posting references. Then review the receivables report for part-payments, disputes, and overdue balances; the day book alone does not show whether customers have paid.
 
 ## Sales day book vs sales book vs sales register
 
@@ -107,17 +103,14 @@ For a broader explanation of sales records, see [Sales Book Format for Small Bus
 
 ## Common mistakes to avoid
 
-- **Recording cash sales as credit sales:** Keep immediate receipts in the appropriate cash or point-of-sale record.
-- **Entering an invoice more than once:** Use unique invoice numbers and check for duplicates.
-- **Treating the day book as the customer ledger:** Post individual customer amounts to the sales ledger so balances can be reviewed.
-- **Changing the original sale when a payment arrives:** Record the receipt separately and update the customer's balance.
-- **Mixing currencies:** Keep transactions in their original currency or follow a documented conversion and reporting policy.
-- **Ignoring credit notes:** Record approved returns, discounts, and corrections through the proper process and retain their references.
-- **Treating the book as a complete accounting system:** Maintain the related cash, expense, inventory, tax, and general ledger records required by the business.
+- **Mixing cash and credit sales:** Record immediate receipts in the cash book or point-of-sale records.
+- **Duplicating or losing invoices:** Use unique references and retain source documents and credit notes.
+- **Overwriting payment history:** Record receipts separately and update the customer account.
+- **Mixing currencies or relying on the day book alone:** Keep a consistent currency policy and maintain the other accounting records your business requires.
 
 ## Should you use a paper book, spreadsheet, or accounting software?
 
-A paper book can work for a very small operation with few credit invoices and one person responsible for bookkeeping. A spreadsheet provides easier sorting and totals, but it needs careful access control, backups, consistent formulas, and a process for preserving changes. As invoice volume grows, a bookkeeping platform can help connect invoices, customers, payments, receivables, and reports.
+A paper book may suit a very small operation. A spreadsheet makes sorting and totaling easier but needs backups, access controls, and checked formulas. As invoice volume grows, accounting software can connect invoices, customers, payments, receivables, and reports.
 
 FinFlow Track supports invoicing, customer management, payment recording, receivables tracking, and financial reports. A practical workflow is to add a customer, issue an invoice, share it, record the payment when it is received, and review outstanding receivables. The software can support the underlying records, while the business remains responsible for checking invoice details and applying the accounting treatment appropriate to its circumstances.
 
