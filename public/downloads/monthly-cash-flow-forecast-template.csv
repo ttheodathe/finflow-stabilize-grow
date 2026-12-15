@@ -1,5 +1,5 @@
 Cash Flow Item,January,February,March,April,May,June,July,August,September,October,November,December
-Opening cash balance,,,,,,,,,,,,
+Opening cash balance,,=B16,=C16,=D16,=E16,=F16,=G16,=H16,=I16,=J16,=K16,=L16
 Customer invoice collections,,,,,,,,,,,,
 Cash sales and other receipts,,,,,,,,,,,,
 Other confirmed receipts,,,,,,,,,,,,
