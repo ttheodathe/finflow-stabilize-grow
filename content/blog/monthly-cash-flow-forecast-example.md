@@ -107,13 +107,9 @@ Use these basic formulas:
 
 In a spreadsheet, if opening cash is in column B, inflows in C, outflows in D, net cash flow in E, and closing cash in F, a first-month row 2 could use `=C2-D2` in E2 and `=B2+E2` in F2. The next month's opening balance in B3 should link to the previous closing balance with `=F2`.
 
-### 6. Build a cautious scenario
+### 6. Test a cautious scenario and update it
 
-Prepare a second view that tests what happens if a major customer pays late, sales are lower than expected, or an essential cost increases. Change the assumptions rather than hiding uncertainty inside one unexplained total. A scenario is a planning tool, not a prediction.
-
-### 7. Compare forecast with actual results
-
-At the end of each month, replace the completed month's estimates with actual receipts and payments. Review the differences: which customers paid later, which costs were higher, and which assumptions were too optimistic? Use what happened to improve the next forecast rather than repeating the same estimates unchanged.
+Prepare a cautious version that delays uncertain receipts or increases costs where evidence supports that possibility. At month-end, replace estimates with actual results, investigate significant differences, and revise the remaining forecast. Do not repeat assumptions that have consistently proved unrealistic.
 
 ## Monthly forecast vs 13-week cash flow forecast
 
@@ -125,19 +121,14 @@ For a broader explanation of forecasting methods and assumptions, read [Cash Flo
 
 ## Common monthly cash flow forecasting mistakes
 
-- **Confusing revenue with cash received:** Record customer receipts in the period they are expected to arrive, not simply when an invoice is issued.
-- **Forgetting one-off costs:** Include annual renewals, equipment, tax, insurance, and irregular supplier payments.
-- **Using an unverified opening balance:** Reconcile cash and bank records before forecasting.
-- **Assuming every customer pays on time:** Use realistic collection assumptions and review overdue invoices.
-- **Mixing currencies without a method:** Keep currencies separate or document a consistent conversion basis.
-- **Leaving the forecast unchanged:** Update it with actual results and revised expectations every month.
-- **Treating a positive month-end balance as proof that timing is safe:** Review large payments and receipts within the month, and use a weekly forecast when necessary.
+- **Confusing sales with receipts:** Schedule collections when they are expected to arrive.
+- **Missing irregular payments:** Include tax, annual renewals, equipment, and other known commitments.
+- **Using unrealistic assumptions:** Check customer payment history and update estimates with actual results.
+- **Ignoring timing within the month:** Use a weekly forecast when large receipts and payments fall on different dates.
 
 ## Use business records to improve forecast quality
 
-A forecast is only as useful as the information behind it. Keep invoices current, record customer payments when received, enter expenses with expected due dates, and review outstanding receivables. These records help you estimate collections and payments more realistically.
-
-FinFlow Track supports invoicing, expense recording, payment recording, receivables management, and financial reports, including cash flow reporting. Keeping these records organized can make a monthly review easier. Future cash receipts and payments still require your own estimates and judgment; a report of past activity is not automatically a forecast.
+A forecast is only as useful as the records behind it. Keep invoices current, record payments when received, enter expenses with due dates, and review receivables. FinFlow Track supports invoicing, expense recording, payment recording, receivables management, and cash flow reporting. These records inform your estimates, but historical reports are not forecasts; future receipts and payments still require your judgment.
 
 ## Download a monthly cash flow forecast spreadsheet layout
 
