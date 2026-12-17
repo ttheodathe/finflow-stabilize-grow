@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Calculator, FileText, Receipt, Search, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FreeBusinessAttractions } from "@/components/FreeBusinessAttractions";
 
 const SITE_URL = "https://www.finflowtrack.com";
 const PAGE_URL = `${SITE_URL}/tools`;
@@ -158,6 +159,8 @@ function ToolsPage() {
             ))}
           </div>
         </section>
+
+        <FreeBusinessAttractions />
 
         <section aria-labelledby="finance-guides-heading" className="border-t bg-background">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
