@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, Calculator, Clock3 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FreeBusinessAttractions } from "@/components/FreeBusinessAttractions";
-import { trackEvent } from "@/lib/analytics";
+import { rememberFinanceToolAttribution, trackEvent } from "@/lib/analytics";
 
 const SITE_URL = "https://www.finflowtrack.com";
 
@@ -150,7 +150,7 @@ function ToolLandingPage() {
             <div className="mt-8 rounded-xl border bg-card p-6">
               <h2 className="text-xl font-semibold">Want your business records in one place?</h2>
               <p className="mt-2 leading-7 text-muted-foreground">FinFlow Track brings invoicing, expense tracking, customer records and financial reports into one workspace.</p>
-              <Link to="/auth" search={{ mode: "signup" }} onClick={() => trackEvent("finance_tool_signup_click", { tool_name: page.tool })} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground">Start with the Free plan <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/auth" search={{ mode: "signup" }} onClick={() => { rememberFinanceToolAttribution(page.tool); trackEvent("finance_tool_signup_click", { tool_name: page.tool }); }} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground">Start with the Free plan <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>
         </section>
