@@ -4,6 +4,44 @@ export const OAUTH_SIGNUP_ATTEMPT_STORAGE_KEY = "finflow:oauth-signup-attempt";
 
 export const ARTICLE_ATTRIBUTION_STORAGE_KEY = "finflow:article-attribution";
 
+export const FINANCE_TOOL_ATTRIBUTION_STORAGE_KEY = "finflow:finance-tool-attribution";
+
+/** Remember a non-personal tool slug for signup attribution in this browser tab. */
+export function rememberFinanceToolAttribution(tool: string): void {
+  if (typeof window === "undefined" || !/^[a-z0-9_-]{1,80}$/.test(tool)) return;
+  try {
+    window.sessionStorage.setItem(
+      FINANCE_TOOL_ATTRIBUTION_STORAGE_KEY,
+      JSON.stringify({ tool, recordedAt: Date.now() }),
+    );
+  } catch {
+    // Attribution is best-effort and must never block signup.
+  }
+}
+
+/** Consume recent finance-tool attribution once after a verified new signup. */
+export function consumeFinanceToolAttribution(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(FINANCE_TOOL_ATTRIBUTION_STORAGE_KEY);
+    window.sessionStorage.removeItem(FINANCE_TOOL_ATTRIBUTION_STORAGE_KEY);
+    if (!raw) return null;
+    const value = JSON.parse(raw) as { tool?: unknown; recordedAt?: unknown };
+    const now = Date.now();
+    if (
+      typeof value.tool !== "string" ||
+      !/^[a-z0-9_-]{1,80}$/.test(value.tool) ||
+      typeof value.recordedAt !== "number" ||
+      !Number.isFinite(value.recordedAt) ||
+      value.recordedAt > now + 60_000 ||
+      now - value.recordedAt > 7 * 24 * 60 * 60 * 1000
+    ) return null;
+    return value.tool;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Keep the last editorial article that sent a visitor toward signup or pricing.
  * The value is a non-personal article slug and stays in this tab's session only.
