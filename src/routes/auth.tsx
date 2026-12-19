@@ -11,6 +11,7 @@ import { rememberVerificationEmail, resolveNextRoute } from "@/lib/auth-flow";
 import {
   clearOAuthSignupAttempt,
   consumeArticleAttribution,
+  consumeFinanceToolAttribution,
   rememberOAuthSignupAttempt,
   trackEvent,
   trackEventOnce,
@@ -246,9 +247,11 @@ function AuthPage() {
           wasAccountCreatedDuringAttempt(data.user.created_at, signupStartedAt)
         ) {
           const contentOriginSlug = consumeArticleAttribution();
+          const financeToolOrigin = consumeFinanceToolAttribution();
           trackEventOnce("sign_up", data.user.id, {
             method: "email",
             ...(contentOriginSlug ? { content_origin_slug: contentOriginSlug } : {}),
+            ...(financeToolOrigin ? { finance_tool_origin: financeToolOrigin } : {}),
           });
         }
         if (data.session) {
