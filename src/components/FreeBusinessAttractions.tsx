@@ -1,11 +1,16 @@
 import { useMemo, useState } from "react";
-import { ArrowDownToLine, BookOpen, Calculator, Clock3, Plus, Trash2 } from "lucide-react";
+import { ArrowDownToLine, BookOpen, Calculator, Clock3, FileSpreadsheet, FileText, Plus, Trash2 } from "lucide-react";
+import { jsPDF } from "jspdf";
+import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 type Attraction = "books" | "forecast" | "aging";
 
-function downloadCsv(filename: string, rows: (string | number)[][]) {
+type ExportRow = (string | number)[][];
+
+function downloadCsv(filename: string, rows: ExportRow, tool: string) {
+  trackEvent("finance_tool_export", { tool_name: tool, export_format: "csv" });
   const csv = rows
     .map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))
     .join("\r\n");
@@ -15,7 +20,58 @@ function downloadCsv(filename: string, rows: (string | number)[][]) {
   anchor.href = url;
   anchor.download = filename;
   anchor.click();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadExcel(filename: string, rows: ExportRow, tool: string) {
+  trackEvent("finance_tool_export", { tool_name: tool, export_format: "excel_xml" });
+  const xmlEscape = (value: string | number) =>
+    String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const body = rows.map((row) => `<Row>${row.map((cell) => `<Cell><Data ss:Type="String">${xmlEscape(cell)}</Data></Cell>`).join("")}</Row>`).join("");
+  const workbook = `<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="FinFlow Export"><Table>${body}</Table></Worksheet></Workbook>`;
+  const blob = new Blob([workbook], { type: "application/vnd.ms-excel;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename.replace(/\.csv$/i, ".xls");
+  anchor.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadPdf(filename: string, rows: ExportRow, tool: string) {
+  trackEvent("finance_tool_export", { tool_name: tool, export_format: "pdf" });
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const left = 14;
+  let y = 18;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(15);
+  doc.text("FinFlow Track - " + tool, left, y);
+  y += 10;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  rows.forEach((row) => {
+    const line = row.map((cell) => String(cell)).join(" | ");
+    const wrapped = doc.splitTextToSize(line, 180) as string[];
+    if (y + wrapped.length * 4 > 282) {
+      doc.addPage();
+      y = 16;
+    }
+    doc.text(wrapped, left, y);
+    y += wrapped.length * 4 + 2;
+  });
+  doc.setFontSize(7);
+  doc.text("Planning and recordkeeping aid. Verify entries before relying on this export.", left, 288);
+  doc.save(filename.replace(/\.csv$/i, ".pdf"));
+}
+
+function ExportActions({ filename, rows, tool }: { filename: string; rows: ExportRow; tool: string }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button size="sm" onClick={() => downloadExcel(filename, rows, tool)}><FileSpreadsheet className="mr-2 h-4 w-4" />Excel</Button>
+      <Button size="sm" variant="outline" onClick={() => downloadPdf(filename, rows, tool)}><FileText className="mr-2 h-4 w-4" />PDF</Button>
+      <Button size="sm" variant="ghost" onClick={() => downloadCsv(filename, rows, tool)}><ArrowDownToLine className="mr-2 h-4 w-4" />CSV</Button>
+    </div>
+  );
 }
 
 const money = (value: number) =>
@@ -39,7 +95,7 @@ export function FreeBusinessAttractions() {
         </div>
         <div className="grid gap-3 md:grid-cols-3" role="tablist" aria-label="Free finance tools">
           {tabs.map((tab) => (
-            <button key={tab.id} type="button" role="tab" aria-selected={active === tab.id} onClick={() => setActive(tab.id)} className={`rounded-xl border p-4 text-left transition-colors ${active === tab.id ? "border-primary bg-primary/5 ring-1 ring-primary/20" : "bg-card hover:border-primary/40"}`}>
+            <button key={tab.id} type="button" role="tab" aria-selected={active === tab.id} onClick={() => { setActive(tab.id); trackEvent("finance_tool_open", { tool_name: tab.id }); }} className={`rounded-xl border p-4 text-left transition-colors ${active === tab.id ? "border-primary bg-primary/5 ring-1 ring-primary/20" : "bg-card hover:border-primary/40"}`}>
               <tab.icon className="h-5 w-5 text-primary" aria-hidden="true" />
               <span className="mt-3 block font-semibold">{tab.title}</span>
               <span className="mt-1 block text-sm leading-6 text-muted-foreground">{tab.description}</span>
@@ -57,7 +113,7 @@ export function FreeBusinessAttractions() {
   );
 }
 
-function BusinessBookBuilder() {
+export function BusinessBookBuilder() {
   const [bookType, setBookType] = useState("Daily sales book");
   const [business, setBusiness] = useState("");
   const [rows, setRows] = useState([{ date: new Date().toISOString().slice(0, 10), reference: "", description: "", amount: "0", payment: "Cash" }]);
@@ -66,7 +122,7 @@ function BusinessBookBuilder() {
   return <div>
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><h3 className="text-2xl font-semibold">Business Book Builder</h3><p className="mt-1 text-sm text-muted-foreground">Start with a simple register. Add rows and export a spreadsheet-compatible CSV.</p></div>
-      <Button onClick={() => downloadCsv("finflow-business-book.csv", [["Book type", bookType], ["Business", business], [], ["Date", "Reference", "Description", "Amount", "Payment method"], ...rows.map((r) => [r.date, r.reference, r.description, r.amount, r.payment]), ["", "", "Total", total, ""]])}><ArrowDownToLine className="mr-2 h-4 w-4" />Export CSV</Button>
+      <ExportActions filename="finflow-business-book.csv" tool="business_book_builder" rows={[["Book type", bookType], ["Business", business], [], ["Date", "Reference", "Description", "Amount", "Payment method"], ...rows.map((r) => [r.date, r.reference, r.description, r.amount, r.payment]), ["", "", "Total", total, ""]]} />
     </div>
     <div className="mt-5 grid gap-4 sm:grid-cols-2">
       <label className="text-sm font-medium">Book type<select className="mt-1 flex h-10 w-full rounded-md border bg-background px-3" value={bookType} onChange={(e) => setBookType(e.target.value)}><option>Daily sales book</option><option>Cash book</option><option>Expense book</option><option>Purchase book</option></select></label>
@@ -79,20 +135,20 @@ function BusinessBookBuilder() {
   </div>;
 }
 
-function CashFlowForecast() {
+export function CashFlowForecast() {
   const [opening, setOpening] = useState("1000");
   const [weeks, setWeeks] = useState(Array.from({ length: 13 }, (_, i) => ({ week: i + 1, receipts: "0", payments: "0" })));
   const forecast = useMemo(() => { let balance = Number(opening) || 0; return weeks.map((w) => { const start = balance; balance += (Number(w.receipts) || 0) - (Number(w.payments) || 0); return { ...w, start, end: balance }; }); }, [opening, weeks]);
   const update = (i: number, key: "receipts" | "payments", value: string) => setWeeks((old) => old.map((w, n) => n === i ? { ...w, [key]: value } : w));
   return <div>
-    <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="text-2xl font-semibold">13-Week Cash Flow Forecast</h3><p className="mt-1 text-sm text-muted-foreground">Enter expected cash receipts and payments for each week.</p></div><Button onClick={() => downloadCsv("finflow-13-week-cash-flow-forecast.csv", [["Week", "Opening balance", "Expected receipts", "Expected payments", "Closing balance"], ...forecast.map((w) => [w.week, w.start, w.receipts, w.payments, w.end])])}><ArrowDownToLine className="mr-2 h-4 w-4" />Export CSV</Button></div>
+    <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="text-2xl font-semibold">13-Week Cash Flow Forecast</h3><p className="mt-1 text-sm text-muted-foreground">Enter expected cash receipts and payments for each week.</p></div><ExportActions filename="finflow-13-week-cash-flow-forecast.csv" tool="cash_flow_forecast" rows={[["Week", "Opening balance", "Expected receipts", "Expected payments", "Closing balance"], ...forecast.map((w) => [w.week, w.start, w.receipts, w.payments, w.end])]} /></div>
     <label className="mt-5 block max-w-xs text-sm font-medium">Opening cash balance<Input className="mt-1" type="number" value={opening} onChange={(e) => setOpening(e.target.value)} /></label>
     <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[650px] text-sm"><thead><tr className="border-b text-left text-muted-foreground"><th className="p-2">Week</th><th className="p-2">Opening</th><th className="p-2">Receipts</th><th className="p-2">Payments</th><th className="p-2">Closing</th></tr></thead><tbody>{forecast.map((w, i) => <tr className="border-b" key={w.week}><td className="p-2 font-medium">Week {w.week}</td><td className="p-2 tabular-nums">{money(w.start)}</td><td className="p-2"><Input type="number" value={w.receipts} onChange={(e) => update(i, "receipts", e.target.value)} /></td><td className="p-2"><Input type="number" value={w.payments} onChange={(e) => update(i, "payments", e.target.value)} /></td><td className={`p-2 font-semibold tabular-nums ${w.end < 0 ? "text-destructive" : ""}`}>{money(w.end)}</td></tr>)}</tbody></table></div>
     <p className="mt-4 text-sm text-muted-foreground">Projected closing balance after week 13: <strong className="text-foreground">{money(forecast[12]?.end ?? 0)}</strong>. This is a planning estimate based only on the figures entered.</p>
   </div>;
 }
 
-function ReceivablesAging() {
+export function ReceivablesAging() {
   const [asOf, setAsOf] = useState(new Date().toISOString().slice(0, 10));
   const [invoices, setInvoices] = useState([{ customer: "", reference: "", dueDate: new Date().toISOString().slice(0, 10), balance: "0" }]);
   const groups = useMemo(() => {
@@ -109,7 +165,7 @@ function ReceivablesAging() {
   }, [asOf, invoices]);
   const update = (i: number, key: keyof (typeof invoices)[number], value: string) => setInvoices((old) => old.map((row, n) => n === i ? { ...row, [key]: value } : row));
   return <div>
-    <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="text-2xl font-semibold">Receivables Aging Calculator</h3><p className="mt-1 text-sm text-muted-foreground">Estimate how long customer invoice balances have been overdue.</p></div><Button onClick={() => downloadCsv("finflow-receivables-aging.csv", [["Customer", "Invoice reference", "Due date", "Outstanding balance", "Days overdue", "Age group"], ...groups.detail.map((r) => [r.customer, r.reference, r.dueDate, r.balance, r.days, r.bucket]), [], ["Total outstanding", groups.total]])}><ArrowDownToLine className="mr-2 h-4 w-4" />Export CSV</Button></div>
+    <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="text-2xl font-semibold">Receivables Aging Calculator</h3><p className="mt-1 text-sm text-muted-foreground">Estimate how long customer invoice balances have been overdue.</p></div><ExportActions filename="finflow-receivables-aging.csv" tool="receivables_aging" rows={[["Report date", asOf], ["Customer", "Invoice reference", "Due date", "Outstanding balance", "Days overdue", "Age group"], ...groups.detail.map((r) => [r.customer, r.reference, r.dueDate, r.balance, r.days, r.bucket]), [], ["Total outstanding", groups.total]]} /></div>
     <label className="mt-5 block max-w-xs text-sm font-medium">Report date<Input className="mt-1" type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} /></label>
     <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[620px] text-sm"><thead><tr className="border-b text-left text-muted-foreground"><th className="p-2">Customer</th><th className="p-2">Invoice ref.</th><th className="p-2">Due date</th><th className="p-2">Balance</th><th className="p-2"> </th></tr></thead><tbody>{invoices.map((row, i) => <tr className="border-b" key={i}><td className="p-2"><Input value={row.customer} onChange={(e) => update(i, "customer", e.target.value)} placeholder="Customer" /></td><td className="p-2"><Input value={row.reference} onChange={(e) => update(i, "reference", e.target.value)} placeholder="INV-001" /></td><td className="p-2"><Input type="date" value={row.dueDate} onChange={(e) => update(i, "dueDate", e.target.value)} /></td><td className="p-2"><Input type="number" min="0" step="0.01" value={row.balance} onChange={(e) => update(i, "balance", e.target.value)} /></td><td className="p-2"><Button variant="ghost" size="icon" aria-label="Remove invoice" disabled={invoices.length === 1} onClick={() => setInvoices((old) => old.filter((_, n) => n !== i))}><Trash2 className="h-4 w-4" /></Button></td></tr>)}</tbody></table></div>
     <Button className="mt-4" variant="outline" onClick={() => setInvoices((old) => [...old, { customer: "", reference: "", dueDate: asOf, balance: "0" }])}><Plus className="mr-2 h-4 w-4" />Add invoice</Button>
