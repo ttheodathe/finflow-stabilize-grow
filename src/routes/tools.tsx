@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Calculator, FileText, Receipt, Search, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FreeBusinessAttractions } from "@/components/FreeBusinessAttractions";
 
 const SITE_URL = "https://www.finflowtrack.com";
 const PAGE_URL = `${SITE_URL}/tools`;
@@ -156,6 +157,62 @@ function ToolsPage() {
                 </Link>
               </article>
             ))}
+          </div>
+        </section>
+
+        <FreeBusinessAttractions />
+
+        <section aria-labelledby="business-record-tools-heading" className="border-t bg-background">
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+            <div className="mb-8 max-w-2xl">
+              <h2
+                id="business-record-tools-heading"
+                className="text-2xl font-semibold tracking-tight"
+              >
+                Free business record templates and calculators
+              </h2>
+              <p className="mt-2 text-muted-foreground">
+                Open a dedicated tool page with practical instructions, FAQs and downloadable files.
+              </p>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              <a
+                href="/tools/business-book-builder"
+                className="rounded-xl border bg-card p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <h3 className="font-semibold">Business Book Builder</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Create a daily sales book, cash book, expense register or purchase book.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+                  Build a business book <ArrowRight className="h-4 w-4" />
+                </span>
+              </a>
+              <a
+                href="/tools/13-week-cash-flow-forecast"
+                className="rounded-xl border bg-card p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <h3 className="font-semibold">13-Week Cash Flow Forecast</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Estimate weekly receipts, payments and your projected cash balance.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+                  Build a cash forecast <ArrowRight className="h-4 w-4" />
+                </span>
+              </a>
+              <a
+                href="/tools/receivables-aging-calculator"
+                className="rounded-xl border bg-card p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <h3 className="font-semibold">Receivables Aging Calculator</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Group outstanding customer invoices by how long they have been overdue.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-2 font-semibold text-primary">
+                  Review receivables <ArrowRight className="h-4 w-4" />
+                </span>
+              </a>
+            </div>
           </div>
         </section>
 

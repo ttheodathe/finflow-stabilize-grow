@@ -20,6 +20,7 @@ import { captureReferralFromUrl } from "@/lib/referral";
 import {
   consumeOAuthSignupAttempt,
   consumeArticleAttribution,
+  consumeFinanceToolAttribution,
   trackEvent,
   trackEventOnce,
   wasAccountCreatedDuringAttempt,
@@ -243,9 +244,11 @@ function RootComponent() {
             wasAccountCreatedDuringAttempt(session.user.created_at, startedAt)
           ) {
             const contentOriginSlug = consumeArticleAttribution();
+            const financeToolOrigin = consumeFinanceToolAttribution();
             trackEventOnce("sign_up", session.user.id, {
               method: provider,
               ...(contentOriginSlug ? { content_origin_slug: contentOriginSlug } : {}),
+              ...(financeToolOrigin ? { finance_tool_origin: financeToolOrigin } : {}),
             });
           }
         }
