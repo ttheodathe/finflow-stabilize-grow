@@ -35,7 +35,8 @@ export function consumeFinanceToolAttribution(): string | null {
       !Number.isFinite(value.recordedAt) ||
       value.recordedAt > now + 60_000 ||
       now - value.recordedAt > 7 * 24 * 60 * 60 * 1000
-    ) return null;
+    )
+      return null;
     return value.tool;
   } catch {
     return null;
