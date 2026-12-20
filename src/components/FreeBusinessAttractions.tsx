@@ -137,11 +137,7 @@ const tabs: { id: Attraction; title: string; description: string; icon: typeof B
   },
 ];
 
-export function FreeBusinessAttractions({
-  initialTool = "books",
-}: {
-  initialTool?: Attraction;
-}) {
+export function FreeBusinessAttractions({ initialTool = "books" }: { initialTool?: Attraction }) {
   const [active, setActive] = useState<Attraction>(initialTool);
   return (
     <section aria-labelledby="free-attractions-heading" className="border-t bg-muted/20">
