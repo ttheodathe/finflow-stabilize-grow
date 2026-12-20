@@ -137,8 +137,8 @@ const tabs: { id: Attraction; title: string; description: string; icon: typeof B
   },
 ];
 
-export function FreeBusinessAttractions() {
-  const [active, setActive] = useState<Attraction>("books");
+export function FreeBusinessAttractions({ initialTool = "books" }: { initialTool?: Attraction }) {
+  const [active, setActive] = useState<Attraction>(initialTool);
   return (
     <section aria-labelledby="free-attractions-heading" className="border-t bg-muted/20">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-18">
