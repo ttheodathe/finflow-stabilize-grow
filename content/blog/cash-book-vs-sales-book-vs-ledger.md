@@ -1,10 +1,10 @@
 ---
 title: "Cash Book vs. Sales Book vs. Ledger: What's the Difference?"
-description: "Understand what a sales book, cash book, journal, and general ledger each record, and how small businesses use them without double-counting sales or receipts."
+description: "Compare what a sales book, cash book, and general ledger record, when each is used, and how to avoid confusing sales with payments received."
 slug: "cash-book-vs-sales-book-vs-ledger"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-11-27"
+updatedAt: "2026-12-21"
 category: "accounting-basics"
 tags:
   - cash book vs sales book
@@ -41,7 +41,7 @@ Useful sales information includes:
 - Discount and applicable tax
 - Payment terms or status
 
-For a small shop, a daily sales register can include both immediately paid and unpaid transactions, provided their payment status is clear. See [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business).
+For a small shop, a daily sales register can include both immediately paid and unpaid transactions, provided their payment status is clear. See [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business). For a practical explanation of sales book fields and transaction entries, see [Sales Book Format](/blog/sales-book-format).
 
 ## 2. What does a cash book record?
 

@@ -4,7 +4,7 @@ description: "See what to write in a daily sales record book, how to total sales
 slug: "daily-sales-record-book-format"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-21"
 category: "small-business-finance"
 tags:
   - daily sales record book format
@@ -24,7 +24,7 @@ A daily sales record book should make it easy to answer four questions: what did
 
 The format does not need to be complicated. A small shop may begin with a paper register, while a business with more products or several people recording transactions may prefer a spreadsheet or accounting system. What matters is that records are complete, consistent, and easy to check.
 
-This guide explains a practical daily sales record book format for small businesses, with examples you can adapt to your products, services, currency, and local requirements. For the full recording process, see [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business).
+This guide explains a practical daily sales record book format for small businesses, with examples you can adapt to your products, services, currency, and local requirements. For the full recording process, see [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business). For a broader guide to sales book columns and cash-versus-credit entries, see [Sales Book Format](/blog/sales-book-format).
 
 ## 1. Choose the right level of detail
 

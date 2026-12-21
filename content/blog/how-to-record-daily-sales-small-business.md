@@ -1,10 +1,10 @@
 ---
 title: "How to Record Daily Sales for a Small Business"
-description: "Learn how to record daily sales, track products and quantities, record payments, and reconcile cash and digital totals at day-end."
+description: "Learn how to record daily sales for a small business, capture products and quantities, separate cash and credit sales, track payments, and reconcile each day."
 slug: "how-to-record-daily-sales-small-business"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-21"
 category: "small-business-finance"
 tags:
   - how to record daily sales
@@ -213,7 +213,7 @@ These are illustrative sample entries, not actual business transactions. For a s
 
 Protect formulas, restrict editing where appropriate, and keep a backup. If several people enter sales, agree on who can create, edit, approve, and reconcile records.
 
-For a ready-to-adapt paper register layout, see [Daily Sales Record Book Format](/blog/daily-sales-record-book-format). For a spreadsheet approach, see [How to Track Product Sales in Excel](/blog/track-product-sales-in-excel).
+For a ready-to-adapt paper register layout, see [Daily Sales Record Book Format](/blog/daily-sales-record-book-format). For a broader explanation of sales book columns and how to record cash and credit sales, see [Sales Book Format](/blog/sales-book-format). For a spreadsheet approach, see [How to Track Product Sales in Excel](/blog/track-product-sales-in-excel).
 
 ## Common Daily Sales Recording Mistakes
 
