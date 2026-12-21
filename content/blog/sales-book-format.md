@@ -1,10 +1,10 @@
 ---
-title: "Sales Book Format for Small Businesses: A Practical Guide"
-description: "Learn how to set up a sales book, record cash and credit sales, track payments, and review a practical sales ledger for your small business."
+title: "Sales Book Format: Example Columns and How to Use Them"
+description: "Explore a practical sales book format, the columns to include, and how to record cash and credit sales, payments, and outstanding balances."
 slug: "sales-book-format"
 author: "FinFlow Track Editorial Team"
 publishedAt: "2026-12-08"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-21"
 category: "small-business-finance"
 tags:
   - sales book format
@@ -17,7 +17,7 @@ featured: false
 draft: false
 ---
 
-A reliable sales record helps you answer basic but important questions: what did the business sell, who owes money, how much cash has been collected, and which invoices still need attention? A **sales book** provides a consistent place to capture those details. It can be a paper ledger, spreadsheet, or part of an accounting system. The best format is the one your team can maintain accurately and review regularly.
+A reliable sales record helps you answer basic but important questions: what did the business sell, who owes money, how much cash has been collected, and which invoices still need attention? A **sales book** provides a consistent place to capture those details. It can be a paper ledger, spreadsheet, or part of an accounting system. The best format is the one your team can maintain accurately and review regularly. For a transaction-by-transaction daily workflow, see [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business). If you need a register layout with daily columns and sample rows, see [Daily Sales Record Book Format](/blog/daily-sales-record-book-format).
 
 For a small business, the sales book is more than a list of transactions. It supports customer follow-up, cash planning, management reporting, and the preparation of complete accounting records. This guide explains the fields to include, how to record different types of sales, and how to use an editable template without making bookkeeping unnecessarily complicated.
 
