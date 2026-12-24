@@ -4,7 +4,7 @@ description: "Learn how to manage accounts receivable, track overdue invoices, i
 slug: "accounts-receivable-management"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-08-19"
-updatedAt: "2026-08-19"
+updatedAt: "2026-12-24"
 category: "small-business-finance"
 tags:
   - accounts receivable management
@@ -437,6 +437,31 @@ Example:
 | Client D |      $0 |        $0 |         $0 |       $800 |   $1,200 |
 
 An aging report helps management identify where attention may be needed.
+
+### How to calculate the aging buckets
+
+Choose an **as-of date** and use each invoice's remaining unpaid balance. Calculate days overdue from the contractual due date, not from the invoice date. If the due date has not passed, classify the balance as current. Otherwise, place the remaining balance in one overdue bucket only.
+
+For example, consider this illustrative report as of **September 30**:
+
+| Invoice | Open balance | Due date | Days overdue | Aging bucket |
+| --- | ---: | --- | ---: | --- |
+| INV-1041 | $2,400 | October 10 | Not yet due | Current |
+| INV-1042 | $1,500 | September 20 | 10 | 1–30 days |
+| INV-1043 | $900 | August 25 | 36 | 31–60 days |
+| INV-1044 | $700 | July 5 | 87 | 61–90 days |
+| INV-1045 | $500 | June 20 | 102 | 90+ days |
+| **Total** | **$6,000** |  |  |  |
+
+In this example, **$3,600 is overdue** and $2,400 is not yet due. The figures are illustrative; use the remaining balance after any payments or approved credit notes, and apply your documented policy for the reporting date and day-count convention.
+
+### How to use the aging report
+
+1. **Check accuracy first.** Match open balances to invoices and receipts. Investigate unapplied payments, credit notes, and disputed items before deciding what to collect.
+2. **Prioritize with context.** Review older and larger valid balances, but also consider the customer relationship, agreed terms, dispute status, and concentration risk.
+3. **Assign the next action.** Record who will follow up, what needs to happen, and the date for the next review. Keep collection notes factual and professional.
+
+For practical reminder timing and wording, see [how to follow up on late invoice payments](/blog/reducing-late-invoice-payments). To connect expected collection dates with cash needs, see [cash-flow forecasting for a small business](/blog/cash-flow-forecasting-small-business).
 
 # What Is Days Sales Outstanding?
 
