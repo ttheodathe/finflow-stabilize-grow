@@ -410,6 +410,15 @@ function BlogArticlePage() {
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to="/signup"
+              onClick={() => {
+                rememberArticleAttribution(article.slug);
+                trackEvent("article_cta_click", {
+                  article_slug: article.slug,
+                  target_path: "/signup",
+                  link_text: "Start Free",
+                  placement: "bottom_product_cta",
+                });
+              }}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-slate-100"
             >
               Start Free
@@ -417,6 +426,15 @@ function BlogArticlePage() {
             </Link>
             <Link
               to="/pricing"
+              onClick={() => {
+                rememberArticleAttribution(article.slug);
+                trackEvent("article_cta_click", {
+                  article_slug: article.slug,
+                  target_path: "/pricing",
+                  link_text: "View Pricing",
+                  placement: "bottom_product_cta",
+                });
+              }}
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
             >
               View Pricing
