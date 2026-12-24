@@ -47,6 +47,7 @@ export const Route = createFileRoute("/blog_/$slug")({
 
     return {
       meta: [
+        { name: "robots", content: "max-image-preview:large" },
         { title: article.title },
         { name: "description", content: article.excerpt },
         { property: "og:title", content: article.title },
