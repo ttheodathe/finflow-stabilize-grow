@@ -28,12 +28,12 @@ The distinction matters when a business sells goods on credit, receives a deposi
 
 ## Cash book vs. sales book vs. ledger: at a glance
 
-| Record | What it records | Main question it answers |
-| --- | --- | --- |
-| Sales book | Sales transactions, invoices, and related customer balances | What did the business sell, and what is still due? |
-| Cash book | Money received and paid through cash and bank accounts | What money came in or went out? |
-| Journal | Transactions entered chronologically with debit and credit details | How should each transaction be recorded? |
-| General ledger | Transactions grouped into individual accounts and balances | What is the recorded balance of each account? |
+| Record         | What it records                                                    | Main question it answers                           |
+| -------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
+| Sales book     | Sales transactions, invoices, and related customer balances        | What did the business sell, and what is still due? |
+| Cash book      | Money received and paid through cash and bank accounts             | What money came in or went out?                    |
+| Journal        | Transactions entered chronologically with debit and credit details | How should each transaction be recorded?           |
+| General ledger | Transactions grouped into individual accounts and balances         | What is the recorded balance of each account?      |
 
 A credit sale may appear in the sales records before payment is received. When the customer pays later, record the receipt against the original balance and update the cash or bank records. The sections below explain how the records work together.
 
