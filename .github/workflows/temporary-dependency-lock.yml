@@ -1,0 +1,34 @@
+name: Temporary dependency lockfile resolution
+
+on:
+  push:
+    branches:
+      - seo/dec26-gsc-sales-records-refresh
+
+permissions:
+  contents: read
+
+jobs:
+  resolve-lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - name: Regenerate package lock
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Verify parser and email renderer
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --input-type=module -e 'import { convert } from "html-to-text"; import { render } from "@react-email/render"; import React from "react"; const plain = convert("<html><body><p>Hello <b>FinFlow</b></p></body></html>"); if (!plain.includes("Hello FinFlow")) throw new Error("html-to-text parser smoke test failed"); const html = await render(React.createElement("p", null, "FinFlow email renderer smoke test")); if (!html.includes("FinFlow email renderer smoke test")) throw new Error("React Email render smoke test failed"); console.log("Email rendering and HTML-to-text smoke tests passed.");'
+      - name: Upload regenerated lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 1
