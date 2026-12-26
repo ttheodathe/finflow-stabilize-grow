@@ -1,10 +1,10 @@
 ---
 title: "How to Record Daily Sales for a Small Business"
-description: "Learn how to record daily sales for a small business, capture products and quantities, separate cash and credit sales, track payments, and reconcile each day."
+description: "Learn how to record daily sales, track cash and credit payments, reconcile daily totals, and keep clear records across multiple business locations."
 slug: "how-to-record-daily-sales-small-business"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-12-21"
+updatedAt: "2026-12-26"
 category: "small-business-finance"
 tags:
   - how to record daily sales
@@ -14,6 +14,9 @@ tags:
   - product sales
   - sales record keeping
   - inventory management
+  - daily sales reconciliation
+  - multi-location sales reconciliation
+  - salon sales records
 draft: false
 featured: false
 coverImage: "/images/blog/how-to-record-daily-sales-small-business.svg"
@@ -168,6 +171,33 @@ At the end of the day, review the transactions entered. Check for missing sales,
 
 Compare recorded cash receipts with the cash counted, while allowing for documented opening cash, refunds, expenses paid from the till, and other movements. Reconcile bank and electronic payments against their statements when those records are available.
 
+## How to Reconcile Daily Sales Across Multiple Locations
+
+A salon or other service business with several branches should close each location separately before combining the results. This makes it easier to identify a missing entry, an incorrect payment status, or a difference that needs investigation. Use the same sales categories, payment labels, and closing time rules at every location.
+
+A practical branch-level routine is:
+
+1. Give each branch a consistent location code and use it on sales, receipts, refunds, and adjustment records.
+2. Have the branch lead review completed services and product sales, discounts, refunds, and cancellations before closing.
+3. Separate sales recorded today from payments collected today against older invoices. They are different measures.
+4. Reconcile cash, card, bank transfer, and other payment channels separately against the relevant till count, processor report, or bank activity.
+5. Send the signed-off branch summary to the person consolidating the business-wide report. Keep the original branch detail available for follow-up.
+
+### Illustrative multi-location daily summary
+
+The figures below are examples only. They show how a manager can compare the value of sales recorded today with payments received against those same sales.
+
+| Branch | Gross sales | Refunds and voids | Net sales | Received against today's sales | Outstanding from today's sales |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Central | $1,250 | $50 | $1,200 | $1,150 | $50 |
+| East | $980 | $20 | $960 | $960 | $0 |
+| West | $760 | $0 | $760 | $700 | $60 |
+| **Total** | **$2,990** | **$70** | **$2,920** | **$2,810** | **$110** |
+
+Do not automatically treat the difference between net sales and payments received as a cash shortage. It may be an unpaid customer balance or a payment that is due later. Confirm that any outstanding amount is supported by an invoice, service record, or other approved documentation. Reconcile physical cash separately: compare expected cash receipts with the counted amount after accounting for the opening float, documented refunds, and authorized cash movements.
+
+Keep payment settlements that arrive later linked to the original transaction and branch. Also record payments collected today for older invoices separately, so the consolidated report does not mistake an old receivable collection for a new sale. For the broader sales-register layout, see [Daily Sales Record Book Format](/blog/daily-sales-record-book-format).
+
 ## How to Record Cash Sales and Credit Sales
 
 Cash sales and credit sales should not be treated as if they are the same.
@@ -320,6 +350,10 @@ No. A sale can be paid immediately, paid later, or remain outstanding. Keep the 
 ### How often should I reconcile daily sales?
 
 Review sales entries at the end of each trading day where practical. Compare cash receipts with the cash count and reconcile bank or electronic payments when the relevant statements or transaction reports are available. The right frequency depends on transaction volume and business risk.
+
+### How do I reconcile daily sales across multiple salon locations?
+
+Close each branch separately using the same sales categories and payment labels. Review refunds, discounts, unpaid services, and payment-channel totals at each location, then consolidate the approved branch summaries. Keep receipts and outstanding customer balances linked to the branch and original transaction, and investigate cash-count differences separately from unpaid sales.
 
 ## Final Thoughts
 

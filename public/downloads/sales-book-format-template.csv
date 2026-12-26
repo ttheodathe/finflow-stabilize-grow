@@ -1,0 +1,4 @@
+Date,Sale reference,Customer,Description,Payment method,Currency,Sale amount,Amount paid,Balance due,Due date,Status,Notes
+2026-12-01,INV-1001,Example customer,Illustrative service,Bank transfer,USD,850.00,850.00,0.00,2026-12-01,Paid,Illustrative example - replace before use
+2026-12-02,INV-1002,Example customer,Illustrative service,Bank transfer,USD,240.00,100.00,140.00,2027-01-15,Partly paid,Illustrative example - replace before use
+,,,,,,,,,,,

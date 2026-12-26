@@ -1,10 +1,10 @@
 ---
-title: "Sales Book Format: Example Columns and How to Use Them"
-description: "Explore a practical sales book format, the columns to include, and how to record cash and credit sales, payments, and outstanding balances."
+title: "Sales Book Format: Columns, Examples & Template"
+description: "Use this sales book format to record cash and credit sales, payments, balances, and due dates. See example columns and download a spreadsheet-ready template."
 slug: "sales-book-format"
 author: "FinFlow Track Editorial Team"
 publishedAt: "2026-12-08"
-updatedAt: "2026-12-21"
+updatedAt: "2026-12-26"
 category: "small-business-finance"
 tags:
   - sales book format
@@ -17,7 +17,9 @@ featured: false
 draft: false
 ---
 
-A reliable sales record helps you answer basic but important questions: what did the business sell, who owes money, how much cash has been collected, and which invoices still need attention? A **sales book** provides a consistent place to capture those details. It can be a paper ledger, spreadsheet, or part of an accounting system. The best format is the one your team can maintain accurately and review regularly. For a transaction-by-transaction daily workflow, see [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business). If you need a register layout with daily columns and sample rows, see [Daily Sales Record Book Format](/blog/daily-sales-record-book-format).
+A reliable **sales book format** makes it possible to see what the business sold, what the customer was charged, how much has been received, and what remains due. Use a dated entry with a unique invoice or receipt reference, a clear payment status, and supporting evidence. The same core columns can work in a paper ledger or a spreadsheet.
+
+**Quick format:** Date, invoice or receipt reference, customer, product or service, payment method, sale amount, amount received, balance due, due date, and status. For the step-by-step daily process, see [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business). For a daily register with sample entries, see [Daily Sales Record Book Format](/blog/daily-sales-record-book-format).
 
 For a small business, the sales book is more than a list of transactions. It supports customer follow-up, cash planning, management reporting, and the preparation of complete accounting records. This guide explains the fields to include, how to record different types of sales, and how to use an editable template without making bookkeeping unnecessarily complicated.
 
@@ -25,7 +27,7 @@ For a small business, the sales book is more than a list of transactions. It sup
 
 A sales book is a chronological record of sales made by a business during a defined period. Depending on the business and its accounting process, it may record invoices issued, cash sales, credit sales, or a summary of sales from a point-of-sale system. It helps the owner review sales activity and connect each transaction to supporting evidence such as an invoice, receipt, or order.
 
-A sales book is not automatically a complete accounting system. It does not replace bank reconciliations, expense records, inventory records, tax records, or a general ledger. Instead, it is one useful record within a wider bookkeeping process. Keep its purpose clear: record what was sold, the amount charged, the amount received, and the amount still due.
+A sales book is not automatically a complete accounting system. It does not replace bank reconciliations, expense records, inventory records, tax records, or a general ledger. Instead, it is one useful record within a wider bookkeeping process. Keep its purpose clear: record what was sold, the amount charged, the amount received, and the amount still due. For a practical comparison of the sales book, cash book, journal, and general ledger, see [Cash Book vs. Sales Book vs. Ledger](/blog/cash-book-vs-sales-book-vs-ledger).
 
 ## Essential columns in a sales book format
 
@@ -83,7 +85,7 @@ A useful workbook can be organized around a **Sales Register**, a **Monthly Summ
 
 For Google Sheets, upload the .xlsx file to Google Drive and open it with Google Sheets. Review the formulas and date formats after conversion because spreadsheet locale settings can affect separators and date interpretation. Keep one currency per register. For a stronger audit trail where customers make multiple installments, maintain a separate payment log with one row per payment and link it to the invoice reference.
 
-A downloadable workbook is not yet available on this page. You can build the register in Excel or Google Sheets using the columns and review steps above.
+Download the [sales book format template (CSV)](/downloads/sales-book-format-template.csv) to start a register in Excel or Google Sheets. The file includes clearly labeled illustrative rows; replace them with your own records before use. Keep one currency per register, calculate each outstanding balance as the sale amount less payments received, and use a separate payment log when customers pay in installments. After opening the CSV in Google Sheets or Excel, check date, decimal, and currency formats against your locale.
 
 ## When to move beyond a spreadsheet
 
