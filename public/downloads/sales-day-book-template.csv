@@ -1,0 +1,4 @@
+Date,Invoice Number,Customer Name,Details,Ledger Folio,Net Amount,Tax,Invoice Total,Due Date,Currency,Notes
+2026-12-03,INV-104,Northside Studio,Office supplies,SL-014,400,40,440,2026-12-31,USD,Illustrative row - replace with actual data
+2026-12-04,INV-105,Greenway Services,Cleaning materials,SL-021,250,25,275,2027-01-03,USD,Illustrative row - replace with actual data
+2026-12-05,INV-106,Riverbend Cafe,Packaging supplies,SL-009,180,18,198,2027-01-04,USD,Illustrative row - replace with actual data
