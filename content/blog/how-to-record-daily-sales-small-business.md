@@ -187,12 +187,12 @@ A practical branch-level routine is:
 
 The figures below are examples only. They show how a manager can compare the value of sales recorded today with payments received against those same sales.
 
-| Branch | Gross sales | Refunds and voids | Net sales | Received against today's sales | Outstanding from today's sales |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Central | $1,250 | $50 | $1,200 | $1,150 | $50 |
-| East | $980 | $20 | $960 | $960 | $0 |
-| West | $760 | $0 | $760 | $700 | $60 |
-| **Total** | **$2,990** | **$70** | **$2,920** | **$2,810** | **$110** |
+| Branch    | Gross sales | Refunds and voids |  Net sales | Received against today's sales | Outstanding from today's sales |
+| --------- | ----------: | ----------------: | ---------: | -----------------------------: | -----------------------------: |
+| Central   |      $1,250 |               $50 |     $1,200 |                         $1,150 |                            $50 |
+| East      |        $980 |               $20 |       $960 |                           $960 |                             $0 |
+| West      |        $760 |                $0 |       $760 |                           $700 |                            $60 |
+| **Total** |  **$2,990** |           **$70** | **$2,920** |                     **$2,810** |                       **$110** |
 
 Do not automatically treat the difference between net sales and payments received as a cash shortage. It may be an unpaid customer balance or a payment that is due later. Confirm that any outstanding amount is supported by an invoice, service record, or other approved documentation. Reconcile physical cash separately: compare expected cash receipts with the counted amount after accounting for the opening float, documented refunds, and authorized cash movements.
 
