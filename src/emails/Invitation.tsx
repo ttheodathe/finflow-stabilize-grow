@@ -9,7 +9,7 @@ import {
   Img,
   Hr,
   Preview,
-} from "@react-email/components";
+} from "./email-components";
 
 interface InvitationProps {
   inviterName?: string;
