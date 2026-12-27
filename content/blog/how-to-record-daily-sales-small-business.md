@@ -233,10 +233,10 @@ A practical branch-level close can follow this sequence:
 
 A simple daily summary can use one row per location:
 
-| Location | Net sales | Cash expected | Cash counted | Electronic payments matched | Unpaid balances | Difference and follow-up |
-| --- | ---: | ---: | ---: | --- | ---: | --- |
-| Branch A | Example only | Example only | Example only | Yes / No | Example only | Note the variance |
-| Branch B | Example only | Example only | Example only | Yes / No | Example only | Note the variance |
+| Location |    Net sales | Cash expected | Cash counted | Electronic payments matched | Unpaid balances | Difference and follow-up |
+| -------- | -----------: | ------------: | -----------: | --------------------------- | --------------: | ------------------------ |
+| Branch A | Example only |  Example only | Example only | Yes / No                    |    Example only | Note the variance        |
+| Branch B | Example only |  Example only | Example only | Yes / No                    |    Example only | Note the variance        |
 
 The labels above are a template, not real salon results. Record actual amounts in the business's reporting currency and use separate totals for other currencies. For an auditable process, retain the underlying transaction and payment references rather than relying only on the summary.
 
