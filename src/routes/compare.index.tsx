@@ -646,9 +646,9 @@ function CompareHubPage() {
             <div className="rounded-xl border bg-background p-6">
               <h3 className="font-semibold">Will it work in your country and as you grow?</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Confirm local plan availability, supported currencies, user and company limits,
-                data export, and the cost of the next tier. Recheck provider terms before making a
-                final decision because product limits can change.
+                Confirm local plan availability, supported currencies, user and company limits, data
+                export, and the cost of the next tier. Recheck provider terms before making a final
+                decision because product limits can change.
               </p>
             </div>
           </div>
