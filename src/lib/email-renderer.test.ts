@@ -22,7 +22,11 @@ test("escapes dynamic text rather than treating it as HTML", () => {
     createElement(
       "html",
       null,
-      createElement("body", null, createElement("p", null, "<script>alert('x')</script> & welcome")),
+      createElement(
+        "body",
+        null,
+        createElement("p", null, "<script>alert('x')</script> & welcome"),
+      ),
     ),
   );
 
@@ -36,7 +40,11 @@ test("does not include React's image preload hints in email HTML", () => {
       "html",
       null,
       createElement("head"),
-      createElement("body", null, createElement("img", { src: "https://www.finflowtrack.com/logo.png", alt: "FinFlowTrack" })),
+      createElement(
+        "body",
+        null,
+        createElement("img", { src: "https://www.finflowtrack.com/logo.png", alt: "FinFlowTrack" }),
+      ),
     ),
   );
 
