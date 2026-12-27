@@ -4,7 +4,7 @@ description: "Explore a practical sales book format, the columns to include, and
 slug: "sales-book-format"
 author: "FinFlow Track Editorial Team"
 publishedAt: "2026-12-08"
-updatedAt: "2026-12-21"
+updatedAt: "2026-12-28"
 category: "small-business-finance"
 tags:
   - sales book format
@@ -77,13 +77,15 @@ Common errors include missing invoice references, entering the same sale twice, 
 
 Use access controls and backups. Limit customer personal information to what is needed, protect shared files, and avoid sending a workbook containing customer details to people who do not need it. Keep source invoices and receipts in an organized, secure location, and follow local retention requirements.
 
-## How to use the free sales book template
+## Build and export a sales book register
 
-A useful workbook can be organized around a **Sales Register**, a **Monthly Summary**, and a **Read Me** sheet. Enter one row for each invoice or receipt, use a unique reference, and enter the sale amount and amount paid in the same currency. The balance and status fields can calculate from the values entered. Sample rows should be illustrative and clearly replaceable.
+You do not need to start from a blank spreadsheet. Use the free [Business Book Builder](/tools/business-book-builder) to create a starter sales register in your browser. Choose **Daily sales book**, add rows, review the entries, and export an Excel-compatible workbook, PDF, or CSV file for your records.
 
-For Google Sheets, upload the .xlsx file to Google Drive and open it with Google Sheets. Review the formulas and date formats after conversion because spreadsheet locale settings can affect separators and date interpretation. Keep one currency per register. For a stronger audit trail where customers make multiple installments, maintain a separate payment log with one row per payment and link it to the invoice reference.
+The builder's starter fields are date, reference, description, amount, and payment method. The fuller sales-book workflow described above may need additional columns such as customer, amount received, balance due, due date, and payment status. After exporting, add any fields your business needs. If customers pay in installments, keep a separate payment log and link each payment to the original sale or invoice reference.
 
-A downloadable workbook is not yet available on this page. You can build the register in Excel or Google Sheets using the columns and review steps above.
+For Excel or Google Sheets, review the exported file's date and number formats, test any formulas, and retain a backup. Keep each currency separate unless your accounting policy specifies a documented conversion process.
+
+**Create your register:** [Open the free Business Book Builder](/tools/business-book-builder).
 
 ## When to move beyond a spreadsheet
 

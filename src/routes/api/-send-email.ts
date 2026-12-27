@@ -1,4 +1,4 @@
-import { render } from "@react-email/render";
+import { renderEmail } from "@/lib/email-renderer";
 import WelcomeEmail from "@/emails/Welcome";
 import { sendEmail } from "@/lib/email";
 
@@ -17,16 +17,15 @@ export async function POST(request: Request) {
           success: false,
           message: "Email address is required.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    const html = await render(
+    const html = renderEmail(
       WelcomeEmail({
         firstName: body.firstName,
-        dashboardUrl:
-          process.env.APP_URL || "https://www.finflowtrack.com/dashboard",
-      })
+        dashboardUrl: process.env.APP_URL || "https://www.finflowtrack.com/dashboard",
+      }),
     );
 
     const result = await sendEmail({
@@ -50,7 +49,7 @@ export async function POST(request: Request) {
       },
       {
         status: 500,
-      }
+      },
     );
   }
 }

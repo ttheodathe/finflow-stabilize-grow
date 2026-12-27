@@ -21,12 +21,12 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       {
-        title: "FinFlow Track Pricing — Plans for Service Businesses",
+        title: "FinFlow Track Pricing: Free Plan, Prices and Features",
       },
       {
         name: "description",
         content:
-          "Compare FinFlow Track's Free, Professional, and Business plans. Review invoicing, expense tracking, reports, and paid features before choosing.",
+          "Compare FinFlow Track's ongoing $0 Free plan with Professional and Business plans. Review features, company limits, team access, and paid upgrades.",
       },
     ],
     links: [{ rel: "canonical", href: "https://www.finflowtrack.com/pricing" }],
@@ -483,6 +483,19 @@ function PricingPage() {
               <p className="mt-4 text-muted-foreground leading-8">
                 Yes. The Free plan is ideal for freelancers, consultants, and new businesses. As
                 your business grows, you can upgrade without losing your existing data.
+              </p>
+            </div>
+
+            <div className="rounded-xl border bg-background p-8">
+              <h3 className="text-xl font-semibold">Is the Free plan time-limited or a trial?</h3>
+
+              <p className="mt-4 text-muted-foreground leading-8">
+                No. The Free plan is a separate $0/month plan, not a short trial that requires
+                upgrading to keep the basic plan. It includes one company and up to two team
+                members, with basic accounting, invoice creation, expense tracking, customer
+                management, and basic reports. Inventory, bank reconciliation, advanced reports, and
+                role-based permissions are not included in Free. Review the plan comparison above to
+                confirm the limits that apply to your workflow.
               </p>
             </div>
 

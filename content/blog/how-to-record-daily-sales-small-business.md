@@ -4,7 +4,7 @@ description: "Learn how to record daily sales for a small business, capture prod
 slug: "how-to-record-daily-sales-small-business"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-12-21"
+updatedAt: "2026-12-28"
 category: "small-business-finance"
 tags:
   - how to record daily sales
@@ -214,6 +214,33 @@ These are illustrative sample entries, not actual business transactions. For a s
 Protect formulas, restrict editing where appropriate, and keep a backup. If several people enter sales, agree on who can create, edit, approve, and reconcile records.
 
 For a ready-to-adapt paper register layout, see [Daily Sales Record Book Format](/blog/daily-sales-record-book-format). For a broader explanation of sales book columns and how to record cash and credit sales, see [Sales Book Format](/blog/sales-book-format). For a spreadsheet approach, see [How to Track Product Sales in Excel](/blog/track-product-sales-in-excel).
+
+## How to Reconcile Daily Sales Across Multiple Salon Locations
+
+A salon with more than one branch should keep the daily detail for each location separate before preparing a combined business summary. This makes it easier to find a till difference, an unrecorded refund, or a payment that was assigned to the wrong branch.
+
+Use the same reporting cut-off time, service categories, payment labels, and transaction rules at every location. Give each branch a consistent location code and record it with every sale. If a booking or payment system already provides a location reference, retain that reference rather than creating a second one.
+
+A practical branch-level close can follow this sequence:
+
+1. **Close each location separately.** Confirm the reporting date, shift or cut-off time, and location code.
+2. **Check the sales register.** Review completed services and product sales, discounts, returns, cancellations, and corrections. Keep service revenue and retail product sales distinguishable where that helps management.
+3. **Separate sales from receipts.** Show sales recorded, payments received by method, and unpaid or partially paid customer balances as different figures.
+4. **Reconcile cash.** Compare expected closing cash with the physical count. A basic control is: opening float + cash received - cash refunds - approved cash expenses paid from the till - cash removed from the drawer.
+5. **Reconcile electronic payments.** Match card, bank-transfer, and mobile-payment records to the relevant provider or bank statement. Allow for documented fees, reversals, and settlement timing; a card total and a bank deposit may not be identical.
+6. **Record and investigate differences.** Keep the original transaction reference, the amount of the difference, the explanation, who reviewed it, and any follow-up action.
+7. **Combine the locations only after their individual checks.** The group summary should add comparable sales and receipt figures for the same reporting period and currency. Do not hide a branch-level variance inside the combined total.
+
+A simple daily summary can use one row per location:
+
+| Location |    Net sales | Cash expected | Cash counted | Electronic payments matched | Unpaid balances | Difference and follow-up |
+| -------- | -----------: | ------------: | -----------: | --------------------------- | --------------: | ------------------------ |
+| Branch A | Example only |  Example only | Example only | Yes / No                    |    Example only | Note the variance        |
+| Branch B | Example only |  Example only | Example only | Yes / No                    |    Example only | Note the variance        |
+
+The labels above are a template, not real salon results. Record actual amounts in the business's reporting currency and use separate totals for other currencies. For an auditable process, retain the underlying transaction and payment references rather than relying only on the summary.
+
+A small salon can start with a separate tab or exported register for each location. The [Business Book Builder](/tools/business-book-builder) creates a simple sales register that can be adapted after export by adding a location column. For more detail on the columns and example rows, see [Daily Sales Record Book Format](/blog/daily-sales-record-book-format) and [Sales Book Format](/blog/sales-book-format). This does not imply that every accounting platform has built-in branch-level reporting; verify that capability before choosing one.
 
 ## Common Daily Sales Recording Mistakes
 

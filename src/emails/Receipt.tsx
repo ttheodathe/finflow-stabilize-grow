@@ -9,7 +9,7 @@ import {
   Img,
   Hr,
   Preview,
-} from "@react-email/components";
+} from "./email-components";
 
 interface ReceiptProps {
   customerName?: string;
@@ -36,15 +36,12 @@ export default function Receipt({
     <Html>
       <Head />
 
-      <Preview>
-        Your FinFlowTrack payment receipt is ready
-      </Preview>
+      <Preview>Your FinFlowTrack payment receipt is ready</Preview>
 
       <Body
         style={{
           backgroundColor: "#f6f8fb",
-          fontFamily:
-            "Inter, Arial, Helvetica, sans-serif",
+          fontFamily: "Inter, Arial, Helvetica, sans-serif",
           margin: 0,
           padding: "40px 0",
         }}
@@ -56,11 +53,9 @@ export default function Receipt({
             padding: "40px",
             maxWidth: "520px",
             margin: "0 auto",
-            boxShadow:
-              "0 4px 12px rgba(0,0,0,0.05)",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
           }}
         >
-
           {/* Logo */}
           <Section
             style={{
@@ -78,7 +73,6 @@ export default function Receipt({
             />
           </Section>
 
-
           {/* Header */}
           <Text
             style={{
@@ -90,7 +84,6 @@ export default function Receipt({
           >
             Payment Receipt
           </Text>
-
 
           <Text
             style={{
@@ -109,11 +102,9 @@ export default function Receipt({
               lineHeight: "24px",
             }}
           >
-            Thank you for your payment. This email confirms
-            that your transaction with {companyName} has been
-            successfully completed.
+            Thank you for your payment. This email confirms that your transaction with {companyName}{" "}
+            has been successfully completed.
           </Text>
-
 
           {/* Receipt Details */}
           <Section
@@ -124,7 +115,6 @@ export default function Receipt({
               margin: "25px 0",
             }}
           >
-
             <Text
               style={{
                 fontSize: "14px",
@@ -145,7 +135,6 @@ export default function Receipt({
             >
               {receiptNumber}
             </Text>
-
 
             <Text
               style={{
@@ -168,7 +157,6 @@ export default function Receipt({
               {currency} {amount}
             </Text>
 
-
             <Text
               style={{
                 fontSize: "14px",
@@ -189,7 +177,6 @@ export default function Receipt({
               {paymentDate}
             </Text>
 
-
             <Text
               style={{
                 fontSize: "14px",
@@ -209,9 +196,7 @@ export default function Receipt({
             >
               {paymentMethod}
             </Text>
-
           </Section>
-
 
           {/* CTA */}
           <Section
@@ -236,14 +221,12 @@ export default function Receipt({
             </Button>
           </Section>
 
-
           <Hr
             style={{
               borderColor: "#e5e7eb",
               margin: "30px 0",
             }}
           />
-
 
           <Text
             style={{
@@ -252,11 +235,9 @@ export default function Receipt({
               color: "#6b7280",
             }}
           >
-            Keep this receipt for your records.
-            If you have any questions about this payment,
-            please contact FinFlowTrack support.
+            Keep this receipt for your records. If you have any questions about this payment, please
+            contact FinFlowTrack support.
           </Text>
-
 
           {/* Footer */}
           <Text
@@ -267,10 +248,8 @@ export default function Receipt({
               marginTop: "30px",
             }}
           >
-            © {new Date().getFullYear()} FinFlowTrack.
-            All rights reserved.
+            © {new Date().getFullYear()} FinFlowTrack. All rights reserved.
           </Text>
-
         </Container>
       </Body>
     </Html>

@@ -9,7 +9,7 @@ import {
   Img,
   Hr,
   Preview,
-} from "@react-email/components";
+} from "./email-components";
 
 interface InvitationProps {
   inviterName?: string;
@@ -26,15 +26,12 @@ export default function Invitation({
     <Html>
       <Head />
 
-      <Preview>
-        You have been invited to join {companyName} on FinFlowTrack
-      </Preview>
+      <Preview>You have been invited to join {companyName} on FinFlowTrack</Preview>
 
       <Body
         style={{
           backgroundColor: "#f6f8fb",
-          fontFamily:
-            "Inter, Arial, Helvetica, sans-serif",
+          fontFamily: "Inter, Arial, Helvetica, sans-serif",
           margin: 0,
           padding: "40px 0",
         }}
@@ -46,11 +43,9 @@ export default function Invitation({
             padding: "40px",
             maxWidth: "520px",
             margin: "0 auto",
-            boxShadow:
-              "0 4px 12px rgba(0,0,0,0.05)",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
           }}
         >
-
           {/* Logo */}
           <Section
             style={{
@@ -68,7 +63,6 @@ export default function Invitation({
             />
           </Section>
 
-
           {/* Heading */}
           <Text
             style={{
@@ -81,7 +75,6 @@ export default function Invitation({
           >
             You're invited to join FinFlowTrack
           </Text>
-
 
           {/* Message */}
           <Text
@@ -101,8 +94,7 @@ export default function Invitation({
               color: "#4b5563",
             }}
           >
-            <strong>{inviterName}</strong> has invited you
-            to collaborate with{" "}
+            <strong>{inviterName}</strong> has invited you to collaborate with{" "}
             <strong>{companyName}</strong> on FinFlowTrack.
           </Text>
 
@@ -113,11 +105,9 @@ export default function Invitation({
               color: "#4b5563",
             }}
           >
-            FinFlowTrack helps teams manage invoices,
-            expenses, cash flow, and business finances
+            FinFlowTrack helps teams manage invoices, expenses, cash flow, and business finances
             from one simple platform.
           </Text>
-
 
           {/* CTA */}
           <Section
@@ -131,8 +121,7 @@ export default function Invitation({
               style={{
                 backgroundColor: "#10b981",
                 color: "#ffffff",
-                padding:
-                  "14px 28px",
+                padding: "14px 28px",
                 borderRadius: "8px",
                 fontWeight: "600",
                 fontSize: "16px",
@@ -143,7 +132,6 @@ export default function Invitation({
             </Button>
           </Section>
 
-
           {/* Link fallback */}
           <Text
             style={{
@@ -152,8 +140,7 @@ export default function Invitation({
               color: "#6b7280",
             }}
           >
-            If the button does not work, copy and paste
-            this link into your browser:
+            If the button does not work, copy and paste this link into your browser:
           </Text>
 
           <Text
@@ -166,14 +153,12 @@ export default function Invitation({
             {inviteUrl}
           </Text>
 
-
           <Hr
             style={{
               borderColor: "#e5e7eb",
               margin: "30px 0",
             }}
           />
-
 
           {/* Security */}
           <Text
@@ -183,11 +168,9 @@ export default function Invitation({
               color: "#6b7280",
             }}
           >
-            If you were not expecting this invitation,
-            you can ignore this email. No action is
+            If you were not expecting this invitation, you can ignore this email. No action is
             required.
           </Text>
-
 
           {/* Footer */}
           <Text
@@ -198,10 +181,8 @@ export default function Invitation({
               marginTop: "30px",
             }}
           >
-            © {new Date().getFullYear()} FinFlowTrack.
-            All rights reserved.
+            © {new Date().getFullYear()} FinFlowTrack. All rights reserved.
           </Text>
-
         </Container>
       </Body>
     </Html>

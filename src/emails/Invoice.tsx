@@ -10,7 +10,7 @@ import {
   Preview,
   Section,
   Text,
-} from "@react-email/components";
+} from "./email-components";
 
 interface InvoiceEmailProps {
   companyName: string;
@@ -109,12 +109,16 @@ export default function InvoiceEmail({
             >
               <tbody>
                 <tr>
-                  <td><strong>Invoice</strong></td>
+                  <td>
+                    <strong>Invoice</strong>
+                  </td>
                   <td>{invoiceNumber}</td>
                 </tr>
 
                 <tr>
-                  <td><strong>Amount Due</strong></td>
+                  <td>
+                    <strong>Amount Due</strong>
+                  </td>
                   <td>
                     {currency}
                     {amount}
@@ -122,7 +126,9 @@ export default function InvoiceEmail({
                 </tr>
 
                 <tr>
-                  <td><strong>Due Date</strong></td>
+                  <td>
+                    <strong>Due Date</strong>
+                  </td>
                   <td>{dueDate}</td>
                 </tr>
               </tbody>
@@ -156,8 +162,7 @@ export default function InvoiceEmail({
                 lineHeight: "28px",
               }}
             >
-              If you've already completed payment, please disregard this
-              reminder.
+              If you've already completed payment, please disregard this reminder.
             </Text>
 
             <Hr />
@@ -171,9 +176,7 @@ export default function InvoiceEmail({
               Questions?
             </Text>
 
-            <Link href="mailto:support@finflowtrack.com">
-              support@finflowtrack.com
-            </Link>
+            <Link href="mailto:support@finflowtrack.com">support@finflowtrack.com</Link>
           </Section>
 
           <Section
@@ -186,12 +189,8 @@ export default function InvoiceEmail({
             }}
           >
             © {new Date().getFullYear()} {companyName}
-
             <br />
-
-            <Link href="https://www.finflowtrack.com">
-              www.finflowtrack.com
-            </Link>
+            <Link href="https://www.finflowtrack.com">www.finflowtrack.com</Link>
           </Section>
         </Container>
       </Body>

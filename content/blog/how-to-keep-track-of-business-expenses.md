@@ -4,13 +4,14 @@ description: "Track small-business expenses, organize receipts, categorize purch
 slug: "how-to-keep-track-of-business-expenses"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-08-23"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-28"
 category: "small-business-finance"
 tags:
   - business expense tracking
   - keep track of business expenses
   - small business expenses
   - expense management
+  - video production expense checklist
   - bookkeeping
   - business finance
 featured: false
@@ -537,6 +538,35 @@ Useful fields can include:
 - Amount
 
 Project-level tracking is particularly useful when management needs to understand project profitability.
+
+# Expense Tracking Checklist for a Video Production Company
+
+Video production costs are easier to review when each transaction is linked to the production or client project it belongs to. Use a consistent project code and record the supplier, payment date, amount, currency, payment account, and receipt or invoice reference. The category list below is a recordkeeping aid; it does not decide the accounting or tax treatment of a cost.
+
+| Expense area               | Examples to record                                                              | Supporting record to keep                                 |
+| -------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Equipment and rentals      | Camera, lighting, audio, grip, storage media, and equipment hire                | Rental agreement, supplier invoice, return record         |
+| Crew and contractors       | Camera operators, sound technicians, editors, assistants, and other contractors | Contract or purchase order, invoice, payment confirmation |
+| Locations and permissions  | Studio hire, location fees, permits, and access costs                           | Booking confirmation, permit, receipt                     |
+| Travel and accommodation   | Transport, mileage records, lodging, and approved travel costs                  | Receipts, itinerary, reimbursement record                 |
+| Production supplies        | Props, set materials, wardrobe, consumables, and expendables                    | Supplier receipt and project reference                    |
+| Post-production            | Editing, color, sound mixing, captions, storage, and delivery services          | Supplier invoice, service description, payment reference  |
+| Licenses and subscriptions | Music, stock media, fonts, production software, and recurring tools             | License terms, invoice, renewal date                      |
+| Other project costs        | Insurance, bank charges, payment fees, and approved miscellaneous costs         | Policy, statement, invoice, or receipt                    |
+
+A practical project-expense register can include:
+
+- Project code and client or production name.
+- Expense date and supplier or payee.
+- Category and plain-language description.
+- Amount, currency, and payment method or account.
+- Invoice or receipt reference and storage location.
+- Whether the cost was estimated, approved, invoiced, paid, or reimbursed.
+- The person responsible for review and any note explaining an exception.
+
+At the end of each production week, compare actual costs with the approved budget by category. Review equipment extensions, additional crew days, location changes, travel changes, and subscription renewals because these can move the total after the original estimate. Keep supplier deposits, final invoices, refunds, and crew reimbursements identifiable so that the same cost is not counted twice.
+
+For a production company handling several projects, use a separate project code on every record and prepare a separate subtotal before reviewing the overall business expenses. Do not combine amounts in different currencies without a documented conversion method. Ask the business's accountant how specific costs should be classified and retained under the rules that apply in the business's jurisdiction.
 
 # How to Track Cash Expenses
 

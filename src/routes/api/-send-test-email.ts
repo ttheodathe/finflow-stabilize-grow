@@ -1,4 +1,4 @@
-import { render } from "@react-email/render";
+import { renderEmail } from "@/lib/email-renderer";
 import WelcomeEmail from "@/emails/Welcome";
 import { sendEmail } from "@/lib/email";
 
@@ -17,27 +17,25 @@ export async function POST(request: Request) {
           success: false,
           message: "Recipient email is required.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    const appUrl =
-      process.env.APP_URL ?? "https://www.finflowtrack.com";
+    const appUrl = process.env.APP_URL ?? "https://www.finflowtrack.com";
 
-    // IMPORTANT: No JSX in a .ts file
-    const html = await render(
+    // Keep this .ts route JSX-free; the shared renderer accepts the React element.
+    const html = renderEmail(
       WelcomeEmail({
         firstName: body.firstName ?? "User",
         dashboardUrl: `${appUrl}/dashboard`,
-      })
+      }),
     );
 
     const result = await sendEmail({
       to: body.email,
       subject: "✅ FinFlowTrack Email Test",
       html,
-      text:
-        "Congratulations! Your FinFlowTrack email integration is working correctly.",
+      text: "Congratulations! Your FinFlowTrack email integration is working correctly.",
     });
 
     return Response.json({
@@ -51,12 +49,9 @@ export async function POST(request: Request) {
     return Response.json(
       {
         success: false,
-        message:
-          error instanceof Error
-            ? error.message
-            : "Unable to send test email.",
+        message: error instanceof Error ? error.message : "Unable to send test email.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
