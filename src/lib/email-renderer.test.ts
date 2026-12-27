@@ -27,7 +27,7 @@ test("escapes dynamic text rather than treating it as HTML", () => {
   );
 
   assert.doesNotMatch(html, /<script>/);
-  assert.match(html, /&lt;script&gt;alert\('x'\)&lt;\/script&gt; &amp; welcome/);
+  assert.match(html, /&lt;script&gt;alert\(&#x27;x&#x27;\)&lt;\/script&gt; &amp; welcome/);
 });
 
 test("does not include React's image preload hints in email HTML", () => {
