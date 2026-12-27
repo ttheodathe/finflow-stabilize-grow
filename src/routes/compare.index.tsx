@@ -12,14 +12,15 @@ import { ArrowRight, Check, Minus, Users, Building2, Package, Globe, Wallet } fr
 const SITE_URL = "https://www.finflowtrack.com";
 const PAGE_URL = `${SITE_URL}/compare`;
 const REVIEWED_DATE = "2026-11-24";
+const CONTENT_UPDATED_DATE = "2026-12-28";
 const REVIEWED_DATE_LABEL = "November 24, 2026";
 
 export const Route = createFileRoute("/compare/")({
   component: CompareHubPage,
   head: () => {
-    const title = "Accounting Software Comparisons | FinFlow Track";
+    const title = "Accounting Software Comparison: Plans, Features and Limits | FinFlow Track";
     const description =
-      "Compare FinFlow Track with QuickBooks, Xero, Wave, and Zoho Books. Review plans, pricing, features, and product limitations.";
+      "Compare accounting software for small businesses, including ongoing free plans vs. trials, invoicing, expense tracking, reporting, accountant access, and plan limits.";
 
     return {
       meta: [
@@ -61,7 +62,7 @@ export const Route = createFileRoute("/compare/")({
             description,
             url: PAGE_URL,
             datePublished: REVIEWED_DATE,
-            dateModified: REVIEWED_DATE,
+            dateModified: CONTENT_UPDATED_DATE,
             isPartOf: { "@type": "WebSite", name: "FinFlow Track", url: SITE_URL },
             publisher: { "@type": "Organization", name: "FinFlow Track", url: SITE_URL },
           }),
@@ -352,6 +353,14 @@ const popularComparisons = [
 
 const faqs: { q: string; a: string }[] = [
   {
+    q: "Is FinFlow Track's Free plan a time-limited trial?",
+    a: "No. FinFlow Track lists a separate Free plan at $0 per month. It includes one company and up to two team members, with core invoicing, expense tracking, customer management, and basic reports. It has feature limits; compare the current pricing page before choosing. A free plan should not be confused with temporary trial access to paid features.",
+  },
+  {
+    q: "What should a freelancer check before giving an accountant access?",
+    a: "Check for a separate accountant login, read-only or role-based permissions, company-level access, secure account recovery, and exportable invoices, expenses, and reports. Confirm that the permissions you need are included in the specific plan you intend to use; a user-seat limit is not the same as granular accountant access.",
+  },
+  {
     q: "Which accounting software is best for small businesses?",
     a: "It depends on your revenue, team size, and which features you need unlocked at which price. FinFlow Track, Xero, and Zoho Books are all reasonable starting points for a small business — see the use-case breakdown above and the individual comparison pages for the specifics that matter to your situation.",
   },
@@ -398,7 +407,7 @@ function CompareHubPage() {
           </span>
 
           <h1 className="mt-6 text-4xl font-bold tracking-tight lg:text-5xl">
-            Compare FinFlow Track With Leading Accounting Software
+            Compare Accounting Software for Small Businesses
           </h1>
 
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
@@ -595,6 +604,74 @@ function CompareHubPage() {
                 <ArrowRight className="h-4 w-4 text-primary" />
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BUYER CHECKLIST */}
+      <section className="border-y bg-muted/20">
+        <div className="container mx-auto max-w-5xl px-6 py-16">
+          <h2 className="text-3xl font-bold">What to Check When Comparing Accounting Software</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
+            Compare the workflow and plan you will actually use, not just the product name or
+            headline price. A free tier, a temporary trial, and a free invoicing tool are different
+            offers. Check the provider's current terms and local availability before committing
+            financial records.
+          </p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <div className="rounded-xl border bg-background p-6">
+              <h3 className="font-semibold">Free plan or temporary trial?</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Check whether access continues at $0, ends on a stated date, or requires a paid
+                subscription to keep using the full feature set. Record the trial length, payment
+                card requirement, and post-trial price where the provider documents them.
+              </p>
+            </div>
+            <div className="rounded-xl border bg-background p-6">
+              <h3 className="font-semibold">Can your accountant access the records safely?</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Look for a separate login, role-based or read-only permissions, company-level
+                access, user-removal controls, and exportable invoices, expenses, and reports.
+                Confirm which plan includes the permissions you need.
+              </p>
+            </div>
+            <div className="rounded-xl border bg-background p-6">
+              <h3 className="font-semibold">Does it support your daily workflow?</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Check invoicing, customer records, payment status, expenses, reconciliation,
+                financial reports, and any inventory or multi-company needs. A feature that exists
+                only on a higher plan should not be counted as included in the entry plan.
+              </p>
+            </div>
+            <div className="rounded-xl border bg-background p-6">
+              <h3 className="font-semibold">Will it work in your country and as you grow?</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Confirm local plan availability, supported currencies, user and company limits,
+                data export, and the cost of the next tier. Recheck provider terms before making a
+                final decision because product limits can change.
+              </p>
+            </div>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              to="/blog/$slug"
+              params={{ slug: "free-accounting-software-for-small-business" }}
+              className="inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+            >
+              Read the free accounting software guide <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/tools/free-accounting-software-finder"
+              className="inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+            >
+              Compare plans with the free finder <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/pricing"
+              className="inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+            >
+              View FinFlow Track pricing <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
