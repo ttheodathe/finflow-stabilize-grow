@@ -11,7 +11,7 @@ import {
   Preview,
   Section,
   Text,
-} from "@react-email/components";
+} from "./email-components";
 
 interface WelcomeEmailProps {
   firstName?: string;
