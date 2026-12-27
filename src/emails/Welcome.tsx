@@ -18,10 +18,7 @@ interface WelcomeEmailProps {
   dashboardUrl: string;
 }
 
-export default function WelcomeEmail({
-  firstName = "there",
-  dashboardUrl,
-}: WelcomeEmailProps) {
+export default function WelcomeEmail({ firstName = "there", dashboardUrl }: WelcomeEmailProps) {
   return (
     <Html>
       <Head />
@@ -31,8 +28,7 @@ export default function WelcomeEmail({
       <Body
         style={{
           backgroundColor: "#f5f7fb",
-          fontFamily:
-            "Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif",
+          fontFamily: "Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif",
           margin: 0,
           padding: "40px 20px",
         }}
@@ -116,8 +112,7 @@ export default function WelcomeEmail({
                 lineHeight: "28px",
               }}
             >
-              You now have access to a powerful accounting platform designed to
-              help you:
+              You now have access to a powerful accounting platform designed to help you:
             </Text>
 
             <ul
@@ -177,9 +172,7 @@ export default function WelcomeEmail({
               }}
             >
               Contact us anytime at{" "}
-              <Link href="mailto:support@finflowtrack.com">
-                support@finflowtrack.com
-              </Link>
+              <Link href="mailto:support@finflowtrack.com">support@finflowtrack.com</Link>
             </Text>
           </Section>
 
@@ -195,16 +188,10 @@ export default function WelcomeEmail({
             }}
           >
             © {new Date().getFullYear()} FinFlowTrack
-
             <br />
-
             Kigali, Rwanda
-
             <br />
-
-            <Link href="https://www.finflowtrack.com">
-              www.finflowtrack.com
-            </Link>
+            <Link href="https://www.finflowtrack.com">www.finflowtrack.com</Link>
           </Section>
         </Container>
       </Body>
