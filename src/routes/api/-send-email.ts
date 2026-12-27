@@ -1,4 +1,4 @@
-import { render } from "@react-email/render";
+import { renderEmail } from "@/lib/email-renderer";
 import WelcomeEmail from "@/emails/Welcome";
 import { sendEmail } from "@/lib/email";
 
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const html = await render(
+    const html = renderEmail(
       WelcomeEmail({
         firstName: body.firstName,
         dashboardUrl:
