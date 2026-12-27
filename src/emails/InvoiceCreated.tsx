@@ -41,8 +41,7 @@ export default function InvoiceCreated({
       <Body
         style={{
           backgroundColor: "#f6f8fb",
-          fontFamily:
-            "Inter, Arial, sans-serif",
+          fontFamily: "Inter, Arial, sans-serif",
           padding: "40px 0",
         }}
       >
@@ -60,13 +59,8 @@ export default function InvoiceCreated({
               textAlign: "center",
             }}
           >
-            <Img
-              src="https://www.finflowtrack.com/logo.png"
-              width="120"
-              alt="FinFlowTrack"
-            />
+            <Img src="https://www.finflowtrack.com/logo.png" width="120" alt="FinFlowTrack" />
           </Section>
-
 
           <Text
             style={{
@@ -78,17 +72,9 @@ export default function InvoiceCreated({
             New Invoice Received
           </Text>
 
+          <Text>Hi {customerName},</Text>
 
-          <Text>
-            Hi {customerName},
-          </Text>
-
-
-          <Text>
-            {companyName} has sent you a new invoice
-            through FinFlowTrack.
-          </Text>
-
+          <Text>{companyName} has sent you a new invoice through FinFlowTrack.</Text>
 
           <Section
             style={{
@@ -99,10 +85,7 @@ export default function InvoiceCreated({
           >
             <Text>
               Invoice Number:
-              <strong>
-                {" "}
-                {invoiceNumber}
-              </strong>
+              <strong> {invoiceNumber}</strong>
             </Text>
 
             <Text>
@@ -116,14 +99,10 @@ export default function InvoiceCreated({
             {dueDate && (
               <Text>
                 Due Date:
-                <strong>
-                  {" "}
-                  {dueDate}
-                </strong>
+                <strong> {dueDate}</strong>
               </Text>
             )}
           </Section>
-
 
           <Section
             style={{
@@ -146,7 +125,6 @@ export default function InvoiceCreated({
             </Button>
           </Section>
 
-
           <Hr />
 
           <Text
@@ -155,10 +133,8 @@ export default function InvoiceCreated({
               color: "#6b7280",
             }}
           >
-            If you have questions about this invoice,
-            please contact the sender.
+            If you have questions about this invoice, please contact the sender.
           </Text>
-
 
           <Text
             style={{
@@ -167,10 +143,8 @@ export default function InvoiceCreated({
               textAlign: "center",
             }}
           >
-            © {new Date().getFullYear()} FinFlowTrack.
-            All rights reserved.
+            © {new Date().getFullYear()} FinFlowTrack. All rights reserved.
           </Text>
-
         </Container>
       </Body>
     </Html>
