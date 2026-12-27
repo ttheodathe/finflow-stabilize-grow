@@ -493,9 +493,9 @@ function PricingPage() {
                 No. The Free plan is a separate $0/month plan, not a short trial that requires
                 upgrading to keep the basic plan. It includes one company and up to two team
                 members, with basic accounting, invoice creation, expense tracking, customer
-                management, and basic reports. Inventory, bank reconciliation, advanced reports,
-                and role-based permissions are not included in Free. Review the plan comparison
-                above to confirm the limits that apply to your workflow.
+                management, and basic reports. Inventory, bank reconciliation, advanced reports, and
+                role-based permissions are not included in Free. Review the plan comparison above to
+                confirm the limits that apply to your workflow.
               </p>
             </div>
 
