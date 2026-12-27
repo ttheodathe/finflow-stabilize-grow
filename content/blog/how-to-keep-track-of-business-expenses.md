@@ -543,16 +543,16 @@ Project-level tracking is particularly useful when management needs to understan
 
 Video production costs are easier to review when each transaction is linked to the production or client project it belongs to. Use a consistent project code and record the supplier, payment date, amount, currency, payment account, and receipt or invoice reference. The category list below is a recordkeeping aid; it does not decide the accounting or tax treatment of a cost.
 
-| Expense area | Examples to record | Supporting record to keep |
-| --- | --- | --- |
-| Equipment and rentals | Camera, lighting, audio, grip, storage media, and equipment hire | Rental agreement, supplier invoice, return record |
-| Crew and contractors | Camera operators, sound technicians, editors, assistants, and other contractors | Contract or purchase order, invoice, payment confirmation |
-| Locations and permissions | Studio hire, location fees, permits, and access costs | Booking confirmation, permit, receipt |
-| Travel and accommodation | Transport, mileage records, lodging, and approved travel costs | Receipts, itinerary, reimbursement record |
-| Production supplies | Props, set materials, wardrobe, consumables, and expendables | Supplier receipt and project reference |
-| Post-production | Editing, color, sound mixing, captions, storage, and delivery services | Supplier invoice, service description, payment reference |
-| Licenses and subscriptions | Music, stock media, fonts, production software, and recurring tools | License terms, invoice, renewal date |
-| Other project costs | Insurance, bank charges, payment fees, and approved miscellaneous costs | Policy, statement, invoice, or receipt |
+| Expense area               | Examples to record                                                              | Supporting record to keep                                 |
+| -------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Equipment and rentals      | Camera, lighting, audio, grip, storage media, and equipment hire                | Rental agreement, supplier invoice, return record         |
+| Crew and contractors       | Camera operators, sound technicians, editors, assistants, and other contractors | Contract or purchase order, invoice, payment confirmation |
+| Locations and permissions  | Studio hire, location fees, permits, and access costs                           | Booking confirmation, permit, receipt                     |
+| Travel and accommodation   | Transport, mileage records, lodging, and approved travel costs                  | Receipts, itinerary, reimbursement record                 |
+| Production supplies        | Props, set materials, wardrobe, consumables, and expendables                    | Supplier receipt and project reference                    |
+| Post-production            | Editing, color, sound mixing, captions, storage, and delivery services          | Supplier invoice, service description, payment reference  |
+| Licenses and subscriptions | Music, stock media, fonts, production software, and recurring tools             | License terms, invoice, renewal date                      |
+| Other project costs        | Insurance, bank charges, payment fees, and approved miscellaneous costs         | Policy, statement, invoice, or receipt                    |
 
 A practical project-expense register can include:
 
