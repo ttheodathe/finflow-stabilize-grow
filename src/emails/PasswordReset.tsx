@@ -16,23 +16,17 @@ interface PasswordResetProps {
   resetUrl: string;
 }
 
-export default function PasswordReset({
-  userName = "there",
-  resetUrl,
-}: PasswordResetProps) {
+export default function PasswordReset({ userName = "there", resetUrl }: PasswordResetProps) {
   return (
     <Html>
       <Head />
 
-      <Preview>
-        Reset your FinFlowTrack account password
-      </Preview>
+      <Preview>Reset your FinFlowTrack account password</Preview>
 
       <Body
         style={{
           backgroundColor: "#f6f8fb",
-          fontFamily:
-            "Inter, Arial, Helvetica, sans-serif",
+          fontFamily: "Inter, Arial, Helvetica, sans-serif",
           margin: 0,
           padding: "40px 0",
         }}
@@ -44,11 +38,9 @@ export default function PasswordReset({
             padding: "40px",
             maxWidth: "520px",
             margin: "0 auto",
-            boxShadow:
-              "0 4px 12px rgba(0,0,0,0.05)",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
           }}
         >
-
           {/* Logo */}
           <Section
             style={{
@@ -66,7 +58,6 @@ export default function PasswordReset({
             />
           </Section>
 
-
           {/* Title */}
           <Text
             style={{
@@ -78,7 +69,6 @@ export default function PasswordReset({
           >
             Reset your password
           </Text>
-
 
           {/* Message */}
           <Text
@@ -98,8 +88,7 @@ export default function PasswordReset({
               color: "#4b5563",
             }}
           >
-            We received a request to reset the password
-            for your FinFlowTrack account.
+            We received a request to reset the password for your FinFlowTrack account.
           </Text>
 
           <Text
@@ -109,11 +98,9 @@ export default function PasswordReset({
               color: "#4b5563",
             }}
           >
-            Click the button below to create a new
-            password. This link will expire for your
+            Click the button below to create a new password. This link will expire for your
             security.
           </Text>
-
 
           {/* CTA */}
           <Section
@@ -127,8 +114,7 @@ export default function PasswordReset({
               style={{
                 backgroundColor: "#10b981",
                 color: "#ffffff",
-                padding:
-                  "14px 28px",
+                padding: "14px 28px",
                 borderRadius: "8px",
                 fontWeight: "600",
                 fontSize: "16px",
@@ -139,7 +125,6 @@ export default function PasswordReset({
             </Button>
           </Section>
 
-
           {/* Fallback URL */}
           <Text
             style={{
@@ -148,8 +133,7 @@ export default function PasswordReset({
               lineHeight: "20px",
             }}
           >
-            If the button does not work, copy and paste
-            this link into your browser:
+            If the button does not work, copy and paste this link into your browser:
           </Text>
 
           <Text
@@ -162,14 +146,12 @@ export default function PasswordReset({
             {resetUrl}
           </Text>
 
-
           <Hr
             style={{
               borderColor: "#e5e7eb",
               margin: "30px 0",
             }}
           />
-
 
           {/* Security notice */}
           <Text
@@ -179,11 +161,9 @@ export default function PasswordReset({
               color: "#6b7280",
             }}
           >
-            If you did not request this password reset,
-            you can safely ignore this email. Your
+            If you did not request this password reset, you can safely ignore this email. Your
             account remains secure.
           </Text>
-
 
           {/* Footer */}
           <Text
@@ -194,10 +174,8 @@ export default function PasswordReset({
               marginTop: "30px",
             }}
           >
-            © {new Date().getFullYear()} FinFlowTrack.
-            All rights reserved.
+            © {new Date().getFullYear()} FinFlowTrack. All rights reserved.
           </Text>
-
         </Container>
       </Body>
     </Html>
