@@ -4,7 +4,7 @@ description: "See what to write in a daily sales record book, how to total sales
 slug: "daily-sales-record-book-format"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-12-21"
+updatedAt: "2026-12-28"
 category: "small-business-finance"
 tags:
   - daily sales record book format
@@ -101,6 +101,8 @@ Do not subtract expenses from sales and call the result cash received. Profit, c
 A paper sales book can be appropriate where transaction volume is low and one person is responsible for keeping it. Number pages or receipts consistently, write legibly, and keep supporting receipts and invoices in an orderly place.
 
 A spreadsheet can calculate totals and make searching easier, but protect formulas, control access, and make backups. A spreadsheet does not automatically connect sales to payments or stock.
+
+For a ready-to-fill starting register, use the free [Business Book Builder](/tools/business-book-builder). Choose **Daily sales book**, enter the date, reference, description, amount, and payment method, then export an Excel-compatible workbook, PDF, or CSV. The starter register is intentionally simple: add customer, quantity, partial-payment, balance, or location columns after export when your process requires them.
 
 Accounting software may be useful when several people record transactions, customer balances need follow-up, or sales should connect with invoicing and accounting. Review the features and plan limits before moving your records.
 
