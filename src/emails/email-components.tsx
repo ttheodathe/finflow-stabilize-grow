@@ -1,17 +1,8 @@
-import type {
-  AnchorHTMLAttributes,
-  HTMLAttributes,
-  ImgHTMLAttributes,
-  ReactNode,
-} from "react";
+import type { AnchorHTMLAttributes, HTMLAttributes, ImgHTMLAttributes, ReactNode } from "react";
 
 type DivProps = HTMLAttributes<HTMLDivElement>;
 
-export function Html({
-  children,
-  lang = "en",
-  ...props
-}: HTMLAttributes<HTMLHtmlElement>) {
+export function Html({ children, lang = "en", ...props }: HTMLAttributes<HTMLHtmlElement>) {
   return (
     <html lang={lang} {...props}>
       {children}
@@ -19,10 +10,7 @@ export function Html({
   );
 }
 
-export function Head({
-  children,
-  ...props
-}: HTMLAttributes<HTMLHeadElement>) {
+export function Head({ children, ...props }: HTMLAttributes<HTMLHeadElement>) {
   return (
     <head {...props}>
       <meta charSet="utf-8" />
@@ -54,10 +42,7 @@ export function Preview({ children, style, ...props }: DivProps) {
   );
 }
 
-export function Body({
-  children,
-  ...props
-}: HTMLAttributes<HTMLBodyElement>) {
+export function Body({ children, ...props }: HTMLAttributes<HTMLBodyElement>) {
   return <body {...props}>{children}</body>;
 }
 
@@ -73,17 +58,11 @@ export function Section({ children, ...props }: DivProps) {
   return <div {...props}>{children}</div>;
 }
 
-export function Text({
-  children,
-  ...props
-}: HTMLAttributes<HTMLParagraphElement>) {
+export function Text({ children, ...props }: HTMLAttributes<HTMLParagraphElement>) {
   return <p {...props}>{children}</p>;
 }
 
-export function Heading({
-  children,
-  ...props
-}: HTMLAttributes<HTMLHeadingElement>) {
+export function Heading({ children, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return <h1 {...props}>{children}</h1>;
 }
 
