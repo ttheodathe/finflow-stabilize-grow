@@ -29,3 +29,17 @@ test("escapes dynamic text rather than treating it as HTML", () => {
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;alert\('x'\)&lt;\/script&gt; &amp; welcome/);
 });
+
+test("does not include React's image preload hints in email HTML", () => {
+  const html = renderEmail(
+    createElement(
+      "html",
+      null,
+      createElement("head"),
+      createElement("body", null, createElement("img", { src: "https://www.finflowtrack.com/logo.png", alt: "FinFlowTrack" })),
+    ),
+  );
+
+  assert.doesNotMatch(html, /<link[^>]*rel="preload"[^>]*as="image"/i);
+  assert.match(html, /<img[^>]*src="https:\/\/www\.finflowtrack\.com\/logo\.png"/);
+});
