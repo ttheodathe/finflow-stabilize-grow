@@ -49,10 +49,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         success: false,
-        message:
-          error instanceof Error
-            ? error.message
-            : "Unable to send test email.",
+        message: error instanceof Error ? error.message : "Unable to send test email.",
       },
       { status: 500 },
     );
