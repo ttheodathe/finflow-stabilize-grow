@@ -8,9 +8,11 @@ import type { ReactNode } from "react";
  * normal HTML escaping. Callers must still validate user-controlled URLs.
  */
 export function renderEmail(element: ReactNode): string {
-  const markup = renderToStaticMarkup(element).replace(
-    /<link\\b(?=[^>]*\\brel="preload")(?=[^>]*\\bas="image")[^>]*\\/?>/gi,
-    "",
-  );
-  return `<!DOCTYPE html>${markup}`;
+  const markup = renderToStaticMarkup(element).replace(/<link\b[^>]*>/gi, (tag) => {
+    const rel = tag.match(/\brel="([^"]+)"/i)?.[1]?.toLowerCase();
+    const as = tag.match(/\bas="([^"]+)"/i)?.[1]?.toLowerCase();
+    return rel === "preload" && as === "image" ? "" : tag;
+  });
+
+  return "<!DOCTYPE html>" + markup;
 }
