@@ -1,12 +1,12 @@
 # Three-scheduler SEO operations
 
-GitHub Actions cron expressions are UTC. Each workflow uses an `America/New_York` runtime gate and paired UTC cron entries so the daily operating window follows Eastern daylight-saving changes automatically. Scheduled runs are best-effort; GitHub may delay scheduled events, so these times are targets rather than a completion SLA.
+GitHub Actions cron expressions are UTC. These workflows target 5:05 AM, 5:30 AM, and 5:50 AM Africa/Kigali time. Scheduled events are best-effort and may be delayed by GitHub; the workflows intentionally do not apply a wall-clock hour gate, so a delayed scheduled event still performs its work instead of ending as a misleading successful no-op. These times are targets, not a completion SLA.
 
-- **Scheduler 1 — Search intelligence:** 9:05 AM US Eastern. Collects GSC evidence, scores page opportunities, runs selected technical checks, and persists run and opportunity records.
-- **Scheduler 2 — Content operations:** 10:00 AM US Eastern. Requires a successful Scheduler 1 run for the same UTC day. It selects the daily content portfolio, validates targets against the Markdown inventory, creates dry-run editorial drafts, and persists proposal records.
-- **Scheduler 3 — Performance and learning:** 10:50 AM US Eastern. Collects GSC and GA4 aggregates independently, preserves either source when the other fails, reports explicit per-source availability, and persists available performance snapshots.
+- **Scheduler 1 — Search intelligence:** 03:05 UTC (05:05 Kigali). Collects GSC evidence, scores page opportunities, runs selected technical checks, and persists run and opportunity records.
+- **Scheduler 2 — Content operations:** 03:30 UTC (05:30 Kigali). Requires a successful Scheduler 1 run for the same UTC date. It selects the daily content portfolio, validates targets against the Markdown inventory, creates dry-run editorial drafts, and persists proposal records.
+- **Scheduler 3 — Performance and learning:** 03:50 UTC (05:50 Kigali). Collects GSC and GA4 aggregates independently, preserves either source when the other fails, reports explicit per-source availability, and persists available performance snapshots.
 
-For Kigali, the target run times are 15:05, 16:00, and 16:50 during US daylight time, and 16:05, 17:00, and 17:50 during US standard time.
+Kigali is UTC+2 and does not observe daylight-saving time.
 
 These are the only three daily SEO scheduler workflows. The existing `seo-data-collection.yml` remains manual-dispatch only. The general CI workflow is not a scheduler.
 
