@@ -31,11 +31,11 @@ A sales book is not automatically a complete accounting system. It does not repl
 
 The terms **sales book**, **sales register**, and **sales ledger** are sometimes used differently by different businesses. The important thing is to define what each record contains and avoid recording the same sale twice.
 
-| Record name | Typical purpose | Useful details |
-| --- | --- | --- |
-| Sales book | A chronological record or day book of sales | Date, invoice or receipt reference, customer, description, sale amount, and credit details |
-| Daily sales register | A day-by-day operational record of transactions | Date, item or service, quantity where relevant, sale total, payment method, and status |
-| Sales ledger | A customer-focused record of amounts billed, payments, and balances | Customer account, invoice reference, debit or credit entry, payment, and balance |
+| Record name          | Typical purpose                                                     | Useful details                                                                             |
+| -------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Sales book           | A chronological record or day book of sales                         | Date, invoice or receipt reference, customer, description, sale amount, and credit details |
+| Daily sales register | A day-by-day operational record of transactions                     | Date, item or service, quantity where relevant, sale total, payment method, and status     |
+| Sales ledger         | A customer-focused record of amounts billed, payments, and balances | Customer account, invoice reference, debit or credit entry, payment, and balance           |
 
 A **sales register book format** may be transaction-level or item-level. A shop that sells several products in one transaction should retain item quantities and prices, while a service business may only need a clear description and invoice reference. Accounting terminology can vary, so follow the structure your accountant or local recordkeeping rules require.
 
