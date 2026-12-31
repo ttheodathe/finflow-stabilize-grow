@@ -1,10 +1,10 @@
 ---
-title: "Daily Sales Report Template for Small Business"
-description: "Build a useful daily sales report for your small business. See what to include, a worked example, spreadsheet formulas, and end-of-day checks."
+title: "Daily Sales Report Template: Example & Checklist"
+description: "Use a daily sales report template to summarize sales, separate cash and digital payments, track unpaid transactions, and complete end-of-day checks."
 slug: "daily-sales-report-template-small-business"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-11-27"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-31"
 category: "small-business-finance"
 tags:
   - daily sales report
@@ -20,13 +20,13 @@ coverImage: "/images/blog/daily-sales-report-template-small-business.svg"
 coverImageAlt: "A daily sales report with item rows, payment totals, and a summary chart."
 ---
 
-# Daily Sales Report Template for Small Business
+# Daily Sales Report Template: Example & Checklist
 
 A daily sales report gives a business owner a clear summary of what happened during a trading day: how much was sold, which products or services contributed to sales, how customers paid, what remains unpaid, and whether the recorded cash agrees with the amount counted.
 
 It is different from a daily sales register. The register captures individual transactions. The report summarizes those transactions so the owner can review performance and spot problems without reading every line.
 
-This guide explains how to prepare a daily sales report for a small business, what fields to include, how to separate sales from money received, and how to build a practical report in a spreadsheet.
+This guide explains how to prepare a daily sales report for a small business, what fields to include, how to separate sales from money received, and how to build a practical report in a spreadsheet. For the transaction-by-transaction record behind the summary, see [Daily Sales Record Book Format](/blog/daily-sales-record-book-format) and [How to Record Daily Sales for a Small Business](/blog/how-to-record-daily-sales-small-business). For a wider register layout, see [Sales Book Format](/blog/sales-book-format).
 
 ## What Is a Daily Sales Report?
 

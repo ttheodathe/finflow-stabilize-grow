@@ -1,10 +1,10 @@
 ---
-title: "Small Businesses Are Waiting Longer to Get Paid in 2026: 7 Ways to Protect Your Cash Flow"
+title: "Small Business Late Payments: 7 Ways to Protect Cash Flow"
 description: "Late payments are squeezing small businesses in 2026. Learn seven practical ways to track unpaid invoices, improve cash flow, and prepare for 2027."
 slug: "small-business-late-payments-cash-flow-2026"
 author: "FinFlowTrack Editorial Team"
 publishedAt: "2026-12-06"
-updatedAt: "2026-12-06"
+updatedAt: "2026-12-31"
 category: "small-business-finance"
 tags:
   - small business cash flow
@@ -22,7 +22,7 @@ coverImage: "/images/blog/small-business-late-payments-cash-flow-2026.svg"
 coverImageAlt: "Small business owner reviewing unpaid invoices and a cash flow summary at a desk."
 ---
 
-# Small Businesses Are Waiting Longer to Get Paid in 2026: 7 Ways to Protect Your Cash Flow
+# Small Business Late Payments: 7 Ways to Protect Cash Flow
 
 **Late payments are putting pressure on small businesses in 2026. Here is why unpaid invoices matter, how they affect daily operations, and seven practical ways to protect your cash flow before 2027.**
 
