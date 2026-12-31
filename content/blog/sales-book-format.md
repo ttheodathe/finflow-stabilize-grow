@@ -122,7 +122,7 @@ Yes. A spreadsheet can work for a small business when one person maintains it an
 ### What is the difference between a sales book and a sales register?
 
 The names often overlap. A sales book may be used for a chronological sales record or credit-sales day book, while a daily sales register often captures each transaction made during the day. Define the purpose of each record and reconcile it to invoices, receipts, and accounting records.
- 
+
 ## Conclusion
 
 A good sales book format makes it easier to see what the business sold, what customers paid, and what remains outstanding. Start with a small set of consistent fields, record transactions promptly, keep supporting documents, and review the totals on a regular schedule. Create a register, adapt the columns to your process, and reconcile the information to your accounting records. Consistency matters more than complexity.
