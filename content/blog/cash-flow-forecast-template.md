@@ -1,10 +1,10 @@
 ---
-title: "Cash Flow Forecasting for Small Businesses: A Practical Guide"
+title: "Cash Flow Forecast Template for Small Businesses"
 description: "Learn to build a practical cash flow forecast, estimate weekly receipts and payments, and spot potential cash gaps before they become urgent."
 slug: "cash-flow-forecast-template"
 author: "FinFlow Track Editorial Team"
 publishedAt: "2026-12-08"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-31"
 category: "small-business-finance"
 tags:
   - cash flow forecast template
