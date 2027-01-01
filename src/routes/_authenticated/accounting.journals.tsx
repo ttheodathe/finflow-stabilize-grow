@@ -130,10 +130,10 @@ function JournalsPage() {
   // and marks the original as voided — the original stays visible with
   // full history instead of silently disappearing.
   async function voidEntry(entry: Entry) {
-    if (entry.voided_at || entry.source_type !== "manual" || entry.reverses_entry_id) return;
+    if (entry.voided_at || !["manual", "external_payroll"].includes(entry.source_type ?? "") || entry.reverses_entry_id) return;
     if (
       !confirm(
-        "Void this manual entry? This posts a reversing entry and preserves the original for audit history.",
+        "Void this journal entry? This posts a reversing entry and preserves the original for audit history.",
       )
     )
       return;
@@ -218,7 +218,7 @@ function JournalsPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-sm text-muted-foreground">{fmt(total)}</span>
-                    {canManageJournals && !e.voided_at && !e.reverses_entry_id && e.source_type === "manual" && (
+                    {canManageJournals && !e.voided_at && !e.reverses_entry_id && ["manual", "external_payroll"].includes(e.source_type ?? "") && (
                       <Button
                         size="icon"
                         variant="ghost"

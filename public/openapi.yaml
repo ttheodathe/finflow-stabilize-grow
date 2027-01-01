@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  title: FinFlow Track API
+  version: 1.0.0
+  description: Company-scoped API for importing balanced payroll journal entries.
+servers:
+  - url: https://www.finflowtrack.com
+security:
+  - CompanyApiKey: []
+paths:
+  /api/v1/journal-entries:
+    post:
+      operationId: createPayrollJournalEntry
+      summary: Import and post a payroll journal entry
+      description: |
+        Creates a posted, balanced journal in the company attached to the API key.
+        The API key must have the journal_entries:write scope. Account codes must be
+        active in that company's chart of accounts and amounts use its base currency.
+        external_source + external_id provide idempotency.
+      parameters:
+        - in: header
+          name: X-API-Key
+          required: true
+          schema:
+            type: string
+          description: Company API key created in Settings → API access.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayrollJournal'
+            example:
+              entry_date: "2027-01-31"
+              reference: "PAY-2027-01"
+              memo: "January payroll"
+              external_source: "payroll-provider"
+              external_id: "payroll-run-2027-01"
+              currency: "RWF"
+              lines:
+                - account_code: "5000"
+                  description: "Gross wages"
+                  debit: 3500000
+                  credit: 0
+                - account_code: "2100"
+                  description: "Payroll deductions payable"
+                  debit: 0
+                  credit: 500000
+                - account_code: "1010"
+                  description: "Net salaries paid"
+                  debit: 0
+                  credit: 3000000
+      responses:
+        "201":
+          description: Journal created and posted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalResponse'
+        "200":
+          description: Idempotent duplicate; the original journal is returned.
+        "400":
+          description: Malformed JSON.
+        "401":
+          description: Missing or invalid API key.
+        "409":
+          description: External ID reused with different journal content.
+        "413":
+          description: Request body exceeds 256 KB.
+        "415":
+          description: Content-Type must be application/json.
+        "422":
+          description: Journal validation failed.
+        "429":
+          description: Rate limit exceeded.
+        "500":
+          description: Journal import failed.
+        "503":
+          description: Temporary API or database failure.
+components:
+  securitySchemes:
+    CompanyApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    JournalLine:
+      type: object
+      additionalProperties: false
+      required: [account_code]
+      properties:
+        account_code:
+          type: string
+          maxLength: 64
+        description:
+          type: string
+          maxLength: 255
+        debit:
+          type: number
+          minimum: 0
+          default: 0
+        credit:
+          type: number
+          minimum: 0
+          default: 0
+    PayrollJournal:
+      type: object
+      additionalProperties: false
+      required: [entry_date, external_source, external_id, lines]
+      properties:
+        entry_date:
+          type: string
+          format: date
+        reference:
+          type: string
+          maxLength: 120
+        memo:
+          type: string
+          maxLength: 500
+        external_source:
+          type: string
+          maxLength: 80
+        external_id:
+          type: string
+          maxLength: 120
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+        lines:
+          type: array
+          minItems: 2
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/JournalLine'
+    JournalResponse:
+      type: object
+      required: [journal_entry_id, status, duplicate]
+      properties:
+        journal_entry_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [posted]
+        duplicate:
+          type: boolean
