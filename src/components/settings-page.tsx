@@ -5,19 +5,21 @@ import { WorkspaceSettingsForm } from "./workspace-settings-form";
 import { InvoicingSettingsForm } from "./invoicing-settings-form";
 import { NotificationSettingsForm } from "./notification-settings-form";
 import { UpgradeSettingsForm } from "./upgrade-settings-form";
+import { CompanyApiSettings } from "./company-api-settings";
 
 interface SettingsPageProps {
   supabase: SupabaseClient;
   userId: string;
 }
 
-type Tab = "workspace" | "invoicing" | "notifications" | "billing";
+type Tab = "workspace" | "invoicing" | "notifications" | "billing" | "api";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "workspace", label: "Workspace" },
   { id: "invoicing", label: "Invoicing" },
   { id: "notifications", label: "Notifications" },
   { id: "billing", label: "Billing" },
+  { id: "api", label: "API access" },
 ];
 
 export function SettingsPage({ supabase, userId }: SettingsPageProps) {
@@ -70,6 +72,7 @@ export function SettingsPage({ supabase, userId }: SettingsPageProps) {
         {activeTab === "billing" && (
           <UpgradeSettingsForm settings={settings} saving={saving} onSave={updateSettings} />
         )}
+        {activeTab === "api" && <CompanyApiSettings />}
       </div>
     </div>
   );
