@@ -89,9 +89,10 @@ function ApiReferencePage() {
         <div>
           <h2 className="text-2xl font-semibold">1. Create an API key</h2>
           <p className="mt-3 leading-7 text-muted-foreground">
-            Sign in to FinFlow Track, select the target company, then open Settings → API access.
-            Only the company owner or an administrator can create or revoke keys. Copy the secret
-            when it is created; it is stored as a SHA-256 hash and cannot be viewed again.
+            API access is available on active Business and Enterprise plans. Sign in to FinFlow Track,
+            select the target company, then open Settings → API access. Only an active company owner
+            or administrator can create a key. Copy the secret when it is created; it is stored as a
+            SHA-256 hash and cannot be viewed again. Owners and administrators can revoke keys.
           </p>
           <p className="mt-3 leading-7 text-muted-foreground">
             Keep the key in a server-side secret manager. Do not expose it in browser code, public
