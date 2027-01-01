@@ -68,6 +68,7 @@ const platformPrinciples = [
   "Application and project API traffic use HTTPS/TLS",
   "Supabase provides AES-256 encryption at rest for stored customer data",
   "Primary PostgreSQL, Auth, and Storage services are hosted in AWS eu-west-1 (Ireland)",
+  "Vercel application functions currently execute in Washington, D.C., USA (iad1)",
   "External payroll journal writes are isolated behind server-side validation and restricted database functions",
 ];
 
@@ -283,8 +284,10 @@ function SecurityPage() {
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
               FinFlow Track protects financial workflows using managed cloud services, company-scoped
               access controls, row-level security, and encrypted connections. The primary database,
-              Auth service, and Storage are hosted in AWS Ireland. Provider controls and application
-              controls are separate responsibilities, and we do not claim independent certification.
+              Auth service, and Storage are hosted in AWS Ireland. The Vercel application functions
+              currently execute in Washington, D.C., USA, so not all application processing takes
+              place in Ireland. Provider controls and application controls are separate responsibilities,
+              and we do not claim independent certification.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
