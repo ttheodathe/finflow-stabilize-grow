@@ -111,6 +111,19 @@ export const Route = createFileRoute("/api/v1/journal-entries")({
           return json({ error: "Invalid, revoked, or insufficiently scoped API key" }, 401);
         }
 
+        const { data: apiEntitled, error: entitlementError } = await admin.rpc(
+          "company_has_api_access",
+          { p_company_id: keyRow.company_id, p_user_id: keyRow.created_by },
+        );
+
+        if (entitlementError) {
+          console.error("[api/v1/journal-entries] API entitlement check failed", entitlementError.message);
+          return json({ error: "API entitlement could not be verified" }, 503);
+        }
+        if (!apiEntitled) {
+          return json({ error: "API access requires an active Business or Enterprise plan and an active company owner or administrator." }, 403);
+        }
+
         const { data: company, error: companyError } = await admin
           .from("companies")
           .select("id, currency, user_id")
