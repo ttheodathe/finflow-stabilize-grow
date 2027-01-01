@@ -13,7 +13,7 @@ paths:
       operationId: createPayrollJournalEntry
       summary: Import and post a payroll journal entry
       description: |
-        Creates a posted, balanced journal in the company attached to the API key.
+        Available only on active Business and Enterprise plans. Creates a posted, balanced journal in the company attached to the API key.
         The API key must have the journal_entries:write scope. Account codes must be
         active in that company's chart of accounts and amounts use its base currency.
         external_source + external_id provide idempotency.

@@ -33,62 +33,62 @@ export const Route = createFileRoute("/security")({
 const trustCards = [
   {
     icon: Lock,
-    title: "Secure Architecture",
+    title: "Protected Financial Workspaces",
     description:
-      "Every layer of FinFlowTrack, from authentication to data storage, is built around industry-standard security practices designed to keep business information safe.",
+      "FinFlow Track uses company-scoped access controls, role permissions, and database row-level security to help prevent one business from accessing another business's records.",
   },
   {
     icon: UserCheck,
-    title: "Protected Accounts",
+    title: "Managed Authentication",
     description:
-      "Secure sign-in, session management, and role-based permissions ensure that only the right people can access the right financial data.",
+      "User sign-in and credential handling are provided through Supabase Auth. Company owners and administrators manage which team members can access each workspace.",
   },
   {
-    icon: Server,
-    title: "Reliable Infrastructure",
+    icon: Database,
+    title: "Encrypted Cloud Storage",
     description:
-      "FinFlowTrack runs on managed cloud infrastructure with automated backups, monitoring, and recovery planning to keep your business running.",
+      "FinFlow Track's primary database, authentication service, and storage are hosted in the EU West (Ireland) region. Supabase documents AES-256 encryption at rest and TLS encryption in transit.",
   },
   {
     icon: BadgeCheck,
-    title: "Continuous Improvement",
+    title: "Scoped Integrations",
     description:
-      "Our security posture evolves constantly through code review, dependency management, testing, and ongoing operational review.",
+      "FinFlow Track's payroll journal API uses one-company keys, a limited write scope, server-side validation, rate limits, and audit logging.",
   },
 ];
 
 const authenticationPrinciples = [
-  "Secure authentication with hashed and salted credentials",
-  "Role-based permissions applied to every user in every company",
-  "Strict company isolation between customer accounts",
-  "Automatic session expiration and secure session management",
+  "User authentication and password handling are managed by Supabase Auth",
+  "Role-based permissions are applied to company members",
+  "Row-level security and company-scoped policies protect customer records",
+  "External API keys are stored as SHA-256 hashes and shown only once at creation",
 ];
 
 const platformPrinciples = [
-  "HTTPS encryption enforced across the entire application",
-  "Secure, managed cloud infrastructure with hardened configurations",
-  "Automated, regularly tested database backups",
-  "Continuous monitoring of application health and activity",
+  "Application and project API traffic use HTTPS/TLS",
+  "Supabase provides AES-256 encryption at rest for stored customer data",
+  "Primary PostgreSQL, Auth, and Storage services are hosted in AWS eu-west-1 (Ireland)",
+  "External payroll journal writes are isolated behind server-side validation and restricted database functions",
 ];
 
 const dataProtectionCards = [
   {
     icon: Lock,
-    title: "Encryption in Transit",
+    title: "Encryption in Transit and at Rest",
     description:
-      "All data moving between your browser and FinFlowTrack is encrypted using HTTPS, protecting financial information as it travels across the network.",
+      "Supabase states that customer data is encrypted at rest using AES-256 and in transit using TLS. FinFlow Track uses HTTPS for application and API traffic.",
   },
   {
     icon: Database,
-    title: "Secure Data Storage",
+    title: "Primary Data Location",
     description:
-      "Business and financial records are stored in managed, access-controlled databases that are isolated by company and protected by strict permission checks.",
+      "FinFlow Track's production PostgreSQL database, Auth service, and Storage objects are hosted in AWS eu-west-1 (Ireland). This describes the primary project region, not a guarantee that every operational record or support process stays there.",
   },
   {
     icon: ShieldCheck,
-    title: "Continuous Protection",
+    title: "Application-Level Access",
     description:
-      "Security controls are reviewed and updated on an ongoing basis so that protections keep pace with new features and evolving best practices.",
+      "FinFlow Track applies company membership, role permissions, row-level security, scoped API keys, duplicate checks, and audit records to protect financial workflows.",
   },
 ];
 
@@ -172,54 +172,54 @@ const auditCards = [
 const continuityCards = [
   {
     icon: Server,
-    title: "Managed Infrastructure",
+    title: "Managed Cloud Platform",
     description:
-      "FinFlowTrack runs on established cloud providers that offer high availability and industry-standard physical and network security.",
+      "The production application uses Vercel for deployment and Supabase for its primary database, authentication, and storage services.",
   },
   {
     icon: Database,
-    title: "Database Backups",
+    title: "Region-Specific Primary Data",
     description:
-      "Automated backups run on a regular schedule, helping protect against data loss from unexpected failures.",
+      "The primary PostgreSQL database, Auth service, and Storage objects are hosted in the selected Ireland region. Supabase notes that support, account information, telemetry, and some delivery services may involve processing outside that region.",
   },
   {
     icon: ShieldCheck,
-    title: "Recovery Planning",
+    title: "Backup and Recovery Scope",
     description:
-      "Recovery procedures are documented and reviewed so that service can be restored quickly if an incident occurs.",
+      "Backup availability and retention depend on the underlying Supabase plan and project configuration. FinFlow Track does not currently represent a contractual recovery-time or recovery-point SLA on this page.",
   },
   {
     icon: BadgeCheck,
-    title: "Continuous Improvements",
+    title: "Shared Responsibility",
     description:
-      "Business continuity practices are revisited regularly as the platform and its customer base grow.",
+      "Infrastructure-provider controls do not by themselves certify FinFlow Track. FinFlow Track remains responsible for its application permissions, configuration, and customer-data handling.",
   },
 ];
 
 const monitoringCards = [
   {
+    icon: ShieldCheck,
+    title: "Least-Privilege API Access",
+    description:
+      "The payroll journal import functions are restricted to the backend service role; the public API key can write journals only for its linked company.",
+  },
+  {
+    icon: Database,
+    title: "Financial Audit Trail",
+    description:
+      "External payroll journals record their source identifiers and create an audit event. Eligible finance users can reverse a posted import using the ledger's reversal workflow.",
+  },
+  {
     icon: Eye,
-    title: "Application Monitoring",
+    title: "Security Review Status",
     description:
-      "Application performance and error rates are monitored continuously to catch issues before they affect customers.",
+      "FinFlow Track uses database security advisories and code/build checks as part of its review process. The platform does not claim an independent SOC 2 or ISO 27001 certification or an external penetration-test attestation.",
   },
   {
-    icon: Server,
-    title: "Infrastructure Monitoring",
+    icon: Mail,
+    title: "Responsible Reporting",
     description:
-      "Cloud infrastructure is monitored for availability, resource usage, and abnormal activity around the clock.",
-  },
-  {
-    icon: UserCheck,
-    title: "Operational Reviews",
-    description:
-      "The team regularly reviews access, configurations, and operational practices to reduce risk over time.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Continuous Improvements",
-    description:
-      "Monitoring tools and processes are refined as the platform evolves, keeping detection aligned with real usage patterns.",
+      "Suspected vulnerabilities can be reported privately to security@finflowtrack.com. Please avoid accessing or changing data that is not yours.",
   },
 ];
 
@@ -256,7 +256,7 @@ const faqs = [
   {
     question: "Are backups performed?",
     answer:
-      "Yes. Database backups run on a regular automated schedule as part of our broader business continuity and recovery planning.",
+      "Backup availability and retention depend on the underlying Supabase plan and the project's configuration. FinFlow Track does not currently make a contractual recovery-time or recovery-point commitment on this page.",
   },
   {
     question: "How do I report security concerns?",
@@ -278,13 +278,13 @@ function SecurityPage() {
               Security Center
             </span>
             <h1 className="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-              Security Built Into Every Layer
+              Financial Data Protection at FinFlow Track
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
-              FinFlowTrack helps businesses manage their financial operations with confidence. From
-              secure authentication and role-based permissions to encrypted communications and
-              managed cloud infrastructure, protecting your business and financial data is built
-              into how we design, build, and operate the platform.
+              FinFlow Track protects financial workflows using managed cloud services, company-scoped
+              access controls, row-level security, and encrypted connections. The primary database,
+              Auth service, and Storage are hosted in AWS Ireland. Provider controls and application
+              controls are separate responsibilities, and we do not claim independent certification.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
@@ -512,8 +512,8 @@ function SecurityPage() {
             Backup &amp; Business Continuity
           </h2>
           <p className="mt-4 text-slate-600">
-            Your financial data needs to be there when you need it. Our infrastructure and processes
-            are designed to keep FinFlowTrack reliable and recoverable.
+            The primary database, Auth service, and Storage region are configured in Ireland.
+            Backup retention and recovery options depend on the hosting plan and project configuration.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -543,11 +543,11 @@ function SecurityPage() {
               id="monitoring-heading"
               className="text-3xl font-bold tracking-tight text-slate-900"
             >
-              Continuous Monitoring
+              Security Scope &amp; Transparency
             </h2>
             <p className="mt-4 text-slate-600">
-              Security isn't a one-time effort. We continuously monitor the application and its
-              infrastructure to catch issues early and keep improving.
+              These controls describe the current application and provider configuration. They are
+              not an independent security certification or a promise of a contractual service level.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
