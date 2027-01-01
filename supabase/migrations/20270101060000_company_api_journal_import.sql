@@ -29,20 +29,50 @@ grant update (revoked_at) on public.company_api_keys to authenticated;
 
 create policy "company admins can view API keys"
   on public.company_api_keys for select to authenticated
-  using (public.is_company_admin(company_id));
+  using (
+    public.is_company_admin(company_id)
+    or exists (
+      select 1 from public.companies c
+      where c.id = company_api_keys.company_id and c.user_id = auth.uid()
+    )
+  );
 
 create policy "company admins can create API keys"
   on public.company_api_keys for insert to authenticated
   with check (
     created_by = auth.uid()
     and scopes = array['journal_entries:write']::text[]
-    and public.is_company_admin(company_id)
+    and (
+      public.is_company_admin(company_id)
+      or exists (
+        select 1 from public.companies c
+        where c.id = company_api_keys.company_id and c.user_id = auth.uid()
+      )
+    )
   );
 
 create policy "company admins can revoke API keys"
   on public.company_api_keys for update to authenticated
-  using (public.is_company_admin(company_id) and revoked_at is null)
-  with check (public.is_company_admin(company_id) and revoked_at is not null);
+  using (
+    revoked_at is null
+    and (
+      public.is_company_admin(company_id)
+      or exists (
+        select 1 from public.companies c
+        where c.id = company_api_keys.company_id and c.user_id = auth.uid()
+      )
+    )
+  )
+  with check (
+    revoked_at is not null
+    and (
+      public.is_company_admin(company_id)
+      or exists (
+        select 1 from public.companies c
+        where c.id = company_api_keys.company_id and c.user_id = auth.uid()
+      )
+    )
+  );
 
 create table public.company_api_rate_limits (
   api_key_id uuid primary key references public.company_api_keys(id) on delete cascade,
@@ -302,6 +332,19 @@ begin
   )
   values (
     p_company_id, p_api_key_id, v_entry_id, p_external_source, p_external_id, p_payload_hash
+  );
+
+  insert into public.audit_logs (
+    company_id, user_id, action, entity_type, entity_id, metadata
+  ) values (
+    p_company_id, p_created_by, 'external_payroll_journal_imported',
+    'journal_entries', v_entry_id,
+    pg_catalog.jsonb_build_object(
+      'external_source', p_external_source,
+      'external_id', p_external_id,
+      'line_count', v_line_count,
+      'total_debit', round(v_total_debit, 2)
+    )
   );
 
   return pg_catalog.jsonb_build_object(
