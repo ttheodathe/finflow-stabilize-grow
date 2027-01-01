@@ -12,7 +12,7 @@ const JournalLineSchema = z.object({
 }).strict();
 
 const JournalPayloadSchema = z.object({
-  entry_date: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/),
+  entry_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   reference: z.string().trim().max(120).optional(),
   memo: z.string().trim().max(500).optional(),
   external_source: z.string().trim().min(1).max(80).regex(/^[A-Za-z0-9._:-]+$/),
