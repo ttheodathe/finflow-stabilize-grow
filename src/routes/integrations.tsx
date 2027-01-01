@@ -7,12 +7,12 @@ export const Route = createFileRoute("/integrations")({
   head: () => ({
     meta: [
       {
-        title: "FinFlowTrack Integrations | Connect Your Business Tools",
+        title: "FinFlow Track Integrations & Payroll Journal API",
       },
       {
         name: "description",
         content:
-          "Explore FinFlowTrack integrations and future connections designed to help businesses automate workflows, manage data, and improve financial operations.",
+          "Connect payroll systems to FinFlow Track using the company-scoped Payroll Journal Import API, and explore planned integrations.",
       },
     ],
   }),
@@ -32,8 +32,8 @@ function IntegrationsPage() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-            Build a connected business workflow by bringing your financial operations, productivity
-            tools, and business systems together.
+            Connect an external payroll or finance system to FinFlow Track’s accounting ledger using
+            our versioned, company-scoped payroll journal API.
           </p>
 
           <div className="mt-8 flex justify-center gap-4">
@@ -41,8 +41,8 @@ function IntegrationsPage() {
               View Plans
             </Link>
 
-            <Link to="/contact" className="rounded-lg border px-6 py-3">
-              Request Integration
+            <Link to="/api-reference" className="rounded-lg border px-6 py-3">
+              View API documentation
             </Link>
           </div>
         </div>
@@ -109,16 +109,20 @@ function IntegrationsPage() {
           <h2 className="text-3xl font-bold">Available Integrations</h2>
 
           <p className="mt-4 text-muted-foreground">
-            Current integrations will appear here as they become available.
+            FinFlow Track currently supports a limited REST API for importing balanced payroll journal entries into an authorized company ledger.
           </p>
 
           <div className="mt-8 rounded-xl border bg-background p-8">
-            <h3 className="font-semibold">FinFlowTrack Platform</h3>
+            <h3 className="font-semibold">Payroll Journal Import API v1</h3>
 
             <p className="mt-3 text-muted-foreground">
-              Built-in modules including accounting, invoicing, expenses, inventory, reporting, and
-              company management.
+              External payroll systems can post balanced journal entries using company-scoped API keys,
+              account-code validation, duplicate protection, and a controlled rate limit. The API does
+              not expose employee records, payslips, invoices, or general ledger reads.
             </p>
+            <Link to="/api-reference" className="mt-4 inline-block font-medium text-primary underline">
+              Read the API reference
+            </Link>
           </div>
         </div>
       </section>
@@ -135,7 +139,7 @@ function IntegrationsPage() {
               "E-commerce Platforms",
               "CRM Systems",
               "Automation Tools",
-              "Business APIs",
+              "General-purpose accounting API (planned)",
             ].map((item) => (
               <div key={item} className="rounded-xl border p-6">
                 <h3 className="font-semibold">{item}</h3>
@@ -153,16 +157,14 @@ function IntegrationsPage() {
           <h2 className="text-3xl font-bold">Developer & API Ecosystem</h2>
 
           <p className="mt-5 leading-8 text-muted-foreground">
-            Future FinFlowTrack integrations will allow businesses and developers to connect
-            external applications, automate workflows, and build customized financial solutions.
+            FinFlow Track now provides a limited external API for payroll journal imports. Broader read/write endpoints for invoices, customers, balances, reports, and other workflows are not yet available.
           </p>
 
           <div className="mt-6 rounded-xl border bg-background p-6">
             <h3 className="font-semibold">API Access</h3>
 
             <p className="mt-3 text-muted-foreground">
-              Developer tools and API documentation will become available as the platform ecosystem
-              grows.
+              API v1 documentation and an OpenAPI specification are available for the payroll journal import endpoint.
             </p>
           </div>
         </div>
@@ -197,8 +199,8 @@ function IntegrationsPage() {
                 "Yes. Businesses can contact FinFlowTrack with integration requests.",
               ],
               [
-                "Will FinFlowTrack provide an API?",
-                "API capabilities are planned as the platform ecosystem develops.",
+                "Does FinFlow Track have a public API?",
+                "Yes. API v1 currently supports company-scoped payroll journal imports. It is not yet a general-purpose accounting API.",
               ],
             ].map(([q, a]) => (
               <div key={q}>
