@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { Copy, KeyRound, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase as client } from "@/integrations/supabase/client";
 import { useActiveCompanyId } from "@/hooks/useActiveCompanyId";
+import { createCompanyApiKey } from "@/lib/company-api.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,21 +21,9 @@ type CompanyApiKey = {
   created_at: string;
 };
 
-async function sha256Hex(input: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
-  return Array.from(new Uint8Array(digest))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-function createSecret(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(32));
-  const hex = Array.from(bytes).map((byte) => byte.toString(16).padStart(2, "0")).join("");
-  return `ff_live_${hex}`;
-}
-
 export function CompanyApiSettings() {
   const companyId = useActiveCompanyId();
+  const createApiKey = useServerFn(createCompanyApiKey);
   const [keys, setKeys] = useState<CompanyApiKey[]>([]);
   const [keyName, setKeyName] = useState("Payroll integration");
   const [newPlaintextKey, setNewPlaintextKey] = useState<string | null>(null);
@@ -103,22 +93,10 @@ export function CompanyApiSettings() {
     if (!companyId || !canManage || saving) return;
     setSaving(true);
     try {
-      const { data: auth } = await supabase.auth.getUser();
-      const userId = auth.user?.id;
-      if (!userId) throw new Error("Sign in again to create an API key.");
-
-      const plaintextKey = createSecret();
-      const keyHash = await sha256Hex(plaintextKey);
-      const { error } = await supabase.from("company_api_keys").insert({
-        company_id: companyId,
-        created_by: userId,
-        name: keyName.trim() || "Payroll integration",
-        key_prefix: plaintextKey.slice(0, 16),
-        key_hash: keyHash,
-        scopes: ["journal_entries:write"],
+      const result = await createApiKey({
+        data: { companyId, name: keyName.trim() || "Payroll integration" },
       });
-
-      if (error) throw error;
+      const plaintextKey = result.plaintextKey;
       setNewPlaintextKey(plaintextKey);
       setKeyName("Payroll integration");
       await loadKeys();
@@ -157,7 +135,8 @@ export function CompanyApiSettings() {
         </div>
         <p className="mt-2 text-sm text-muted-foreground">
           Create a company-specific key for external payroll systems to send balanced journal entries
-          into this company’s ledger. This key has write access to payroll journals only.
+          into this company’s ledger. API access is available on active Business and Enterprise plans;
+          each key can write payroll journals only.
         </p>
       </div>
 
